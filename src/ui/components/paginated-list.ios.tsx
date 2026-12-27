@@ -1,13 +1,15 @@
-import { Button, Group, HStack, List, Section, Spacer, Text, VStack } from '@expo/ui/swift-ui';
+import { Button, Divider, Group, HStack, Spacer, Text, VStack } from '@expo/ui/swift-ui';
 import {
 	accessibilityElement,
 	accessibilityLabel,
+	background,
 	frame,
-	listStyle,
 	onAppear,
 	padding,
-	scrollDisabled
+	shapes
 } from '@expo/ui/swift-ui/modifiers';
+
+import { colors } from '@/theme/colors';
 
 import { ArcaneLoadingViewSwiftUI } from './arcane-loading-view-swiftui';
 import {
@@ -42,33 +44,52 @@ export function PaginatedListFooter({
 	);
 }
 
+const rowInset = 20;
+
 function ListSkeleton({ label, compact }: Pick<ResourceListContainerProps, 'label' | 'compact'>) {
 	const size = compact ? 28 : 36;
 	return (
 		<SkeletonShimmer>
-			<List
+			<VStack
+				alignment="leading"
+				spacing={14}
 				modifiers={[
-					listStyle('insetGrouped'),
-					scrollDisabled(true),
+					padding({ horizontal: 16, top: 14 }),
+					frame({ maxWidth: Infinity, minHeight: 0, maxHeight: Infinity, alignment: 'top' }),
+					background(colors.systemGroupedBackground),
 					accessibilityElement('ignore'),
 					accessibilityLabel(label)
 				]}
 			>
-				<Section header={<SkeletonRect width={72} height={10} />}>
-					{placeholderWidths.map((width) => (
-						<HStack key={width} spacing={12} modifiers={[padding({ vertical: compact ? 0 : 5 })]}>
-							<SkeletonRect width={size} height={size} cornerRadius={8} />
-							<VStack alignment="leading" spacing={7}>
-								<SkeletonRect width={width} height={13} />
-								{!compact ? (
-									<SkeletonRect width={width + 28} height={10} fillOpacity={0.12} />
-								) : null}
-							</VStack>
-							<Spacer />
-						</HStack>
+				<HStack modifiers={[padding({ horizontal: rowInset })]}>
+					<SkeletonRect width={72} height={10} />
+				</HStack>
+				<VStack
+					spacing={0}
+					modifiers={[
+						background(
+							colors.secondarySystemGroupedBackground,
+							shapes.roundedRectangle({ cornerRadius: 26 })
+						)
+					]}
+				>
+					{placeholderWidths.map((width, index) => (
+						<VStack key={width} spacing={0} modifiers={[padding({ horizontal: rowInset })]}>
+							{index > 0 ? <Divider /> : null}
+							<HStack spacing={12} modifiers={[padding({ vertical: compact ? 15 : 20 })]}>
+								<SkeletonRect width={size} height={size} cornerRadius={8} />
+								<VStack alignment="leading" spacing={7}>
+									<SkeletonRect width={width} height={13} />
+									{!compact ? (
+										<SkeletonRect width={width + 28} height={10} fillOpacity={0.12} />
+									) : null}
+								</VStack>
+								<Spacer />
+							</HStack>
+						</VStack>
 					))}
-				</Section>
-			</List>
+				</VStack>
+			</VStack>
 		</SkeletonShimmer>
 	);
 }
