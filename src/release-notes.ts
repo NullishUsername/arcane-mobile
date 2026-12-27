@@ -15,6 +15,10 @@ export type ReleaseNote = {
 
 export const releaseNotes: ReleaseNote[] = [
 	{
+		version: '0.16.1',
+		fixed: [{ text: 'List titles covering rows while scrolling on iOS.', appliesTo: 'both' }]
+	},
+	{
 		version: '0.16.0',
 		new: [{ text: 'Time left and an End button during the demo.', appliesTo: 'both' }],
 		changed: [
@@ -40,10 +44,7 @@ export const releaseNotes: ReleaseNote[] = [
 			},
 			{ text: 'Logs repeating lines or dropping when returning to the app.', appliesTo: 'both' },
 			{ text: 'Offline agents delaying or blanking dashboard counts.', appliesTo: 'both' },
-			{
-				text: 'List titles covering rows, and Swarm, Podman and job lists blanking on refresh.',
-				appliesTo: 'both'
-			},
+			{ text: 'Swarm, Podman and job lists blanking on every refresh.', appliesTo: 'both' },
 			{ text: 'App not reopening on Android after changing Firebase settings.', appliesTo: 'both' },
 			{
 				text: 'App Lock leaving the keyboard and hidden content reachable on iOS.',
