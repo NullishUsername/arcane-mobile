@@ -22,7 +22,10 @@ export const releaseNotes: ReleaseNote[] = [
 				appliesTo: 'both'
 			}
 		],
-		changed: [{ text: 'Material 3 Expressive menus on Android.', appliesTo: 'both' }],
+		changed: [
+			{ text: 'Material 3 Expressive menus on Android.', appliesTo: 'both' },
+			{ text: 'Local network permission prompt on Android 17.', appliesTo: 'both' }
+		],
 		fixed: [
 			{ text: 'List titles covering rows while scrolling on iOS.', appliesTo: 'both' },
 			{ text: 'Confirmation dialogs opening behind sheets on iOS.', appliesTo: 'both' },
