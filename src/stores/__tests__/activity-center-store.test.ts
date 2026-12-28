@@ -9,7 +9,7 @@ import { createActivityCenterStore } from '@/stores/activity-center-store';
 const activity = (id: string, latestMessage: string) =>
 	({
 		id,
-		environmentID: '0',
+		environmentId: '0',
 		type: 'image_pull',
 		status: 'success',
 		step: '',

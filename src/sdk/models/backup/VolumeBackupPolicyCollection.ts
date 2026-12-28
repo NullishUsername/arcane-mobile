@@ -1,10 +1,12 @@
+import type * as API from '@getarcaneapp/types';
+import type { WithFields } from '../base/compat';
 import { D } from '../base/decoding';
 import { VolumeBackupPolicy } from './VolumeBackupPolicy';
 
-export interface VolumeBackupPolicyCollection {
-	policies: VolumeBackupPolicy[];
-	s3Available: boolean;
-}
+export type VolumeBackupPolicyCollection = WithFields<
+	API.VolumeBackupPolicyCollection,
+	{ policies: VolumeBackupPolicy[] }
+>;
 
 export const VolumeBackupPolicyCollection = {
 	decode(this: void, raw: unknown): VolumeBackupPolicyCollection {

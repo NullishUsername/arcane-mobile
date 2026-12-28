@@ -1,3 +1,5 @@
+import type * as API from '@getarcaneapp/types';
+import type { WithFields } from '../base/compat';
 import { D } from '../base/decoding';
 import type { ImageUpdateInfo } from '../image/ImageUpdateInfo';
 import type { PaginationResponse } from '../base/pagination';
@@ -16,26 +18,7 @@ import {
 	type ContainerSummary
 } from './ContainerSummary';
 
-export interface ContainerDetails {
-	id: string;
-	name: string;
-	image: string;
-	imageId: string;
-	created: string;
-	state: ContainerState;
-	config: ContainerConfig;
-	hostConfig: ContainerHostConfig;
-	networkSettings: ContainerNetworkSettings;
-	ports: ContainerPort[];
-	mounts: ContainerMount[];
-	labels?: Record<string, string>;
-	composeInfo?: ContainerComposeInfo;
-	updateInfo?: ImageUpdateInfo;
-	iconLightUrl?: string;
-	iconDarkUrl?: string;
-	redeployDisabled?: boolean;
-	activityID?: string;
-}
+export type ContainerDetails = WithFields<API.ContainerDetails, { config: ContainerConfig }>;
 
 export const ContainerDetails = {
 	make(
@@ -44,6 +27,7 @@ export const ContainerDetails = {
 	): ContainerDetails {
 		return {
 			...init,
+			autoUpdateEnabled: init.autoUpdateEnabled ?? false,
 			name: init.name ?? '',
 			image: init.image ?? '',
 			imageId: init.imageId ?? '',
@@ -77,13 +61,16 @@ export const ContainerDetails = {
 			iconLightUrl: D.optString(o, 'iconLightUrl'),
 			iconDarkUrl: D.optString(o, 'iconDarkUrl'),
 			redeployDisabled: D.optBoolean(o, 'redeployDisabled'),
-			activityID: D.optString(o, 'activityId')
+			autoUpdateEnabled: D.optBoolean(o, 'autoUpdateEnabled') ?? false,
+			autoUpdateInclude: D.optBoolean(o, 'autoUpdateInclude'),
+			hardened: o['hardened'] as ContainerDetails['hardened'],
+			secretEnvKeys: D.optArray(o, 'secretEnvKeys', D.str),
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 
 	encode(this: void, value: ContainerDetails): Record<string, unknown> {
-		const { activityID, ...rest } = value;
-		return { ...rest, activityId: activityID };
+		return { ...value };
 	}
 } as const;
 

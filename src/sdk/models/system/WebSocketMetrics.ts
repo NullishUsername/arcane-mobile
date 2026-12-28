@@ -1,4 +1,4 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
 
 export type WebSocketKind =
 	| 'project_logs'
@@ -17,22 +17,6 @@ export const WebSocketKind = {
 	serviceLogs: 'service_logs'
 } as const satisfies Record<string, WebSocketKind>;
 
-export interface WebSocketConnectionInfo {
-	id: string;
-	kind: string;
-	envId?: string;
-	resourceId?: string;
-	clientIp?: string;
-	userId?: string;
-	userAgent?: string;
-	startedAt: ISODateString;
-}
+export type WebSocketConnectionInfo = API.WebSocketConnectionInfo;
 
-export interface WebSocketMetricsSnapshot {
-	projectLogsActive: number;
-	containerLogsActive: number;
-	containerStats: number;
-	containerExec: number;
-	systemStats: number;
-	serviceLogsActive: number;
-}
+export type WebSocketMetricsSnapshot = API.WebSocketMetricsSnapshot;

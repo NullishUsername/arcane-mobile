@@ -1,23 +1,8 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
 import { D, mapRecord } from '../base/decoding';
 import type { ContainerRegistryCredential } from '../containerRegistry/ContainerRegistry';
 
-export interface ImageUpdateResponse {
-	hasUpdate: boolean;
-	updateType: string;
-	currentVersion: string;
-	latestVersion?: string;
-	currentDigest?: string;
-	latestDigest?: string;
-	checkTime?: ISODateString;
-	responseTimeMs: number;
-	error?: string;
-	authMethod?: string;
-	authUsername?: string;
-	authRegistry?: string;
-	usedCredential?: boolean;
-	activityID?: string;
-}
+export type ImageUpdateResponse = API.ImageUpdateResponse;
 
 export const ImageUpdateResponse = {
 	make(this: void, init: Partial<ImageUpdateResponse> = {}): ImageUpdateResponse {
@@ -26,6 +11,7 @@ export const ImageUpdateResponse = {
 			hasUpdate: init.hasUpdate ?? false,
 			updateType: init.updateType ?? '',
 			currentVersion: init.currentVersion ?? '',
+			checkTime: init.checkTime ?? '',
 			responseTimeMs: init.responseTimeMs ?? 0
 		};
 	},
@@ -39,29 +25,23 @@ export const ImageUpdateResponse = {
 			latestVersion: D.optString(o, 'latestVersion'),
 			currentDigest: D.optString(o, 'currentDigest'),
 			latestDigest: D.optString(o, 'latestDigest'),
-			checkTime: D.optString(o, 'checkTime'),
+			checkTime: D.optString(o, 'checkTime') ?? '',
 			responseTimeMs: D.int(o, 'responseTimeMs'),
 			error: D.optString(o, 'error'),
 			authMethod: D.optString(o, 'authMethod'),
 			authUsername: D.optString(o, 'authUsername'),
 			authRegistry: D.optString(o, 'authRegistry'),
 			usedCredential: D.optBoolean(o, 'usedCredential'),
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 
 	encode(this: void, value: ImageUpdateResponse): Record<string, unknown> {
-		const { activityID, ...rest } = value;
-		return { ...rest, activityId: activityID };
+		return { ...value };
 	}
 } as const;
 
-export interface ImageUpdateSummary {
-	totalImages: number;
-	imagesWithUpdates: number;
-	digestUpdates: number;
-	errorsCount: number;
-}
+export type ImageUpdateSummary = API.ImageUpdateSummary;
 
 export const ImageUpdateSummary = {
 	make(init: Partial<ImageUpdateSummary> = {}): ImageUpdateSummary {
@@ -74,10 +54,7 @@ export const ImageUpdateSummary = {
 	}
 } as const;
 
-export interface BatchImageUpdateRequest {
-	imageRefs: string[];
-	credentials?: ContainerRegistryCredential[];
-}
+export type BatchImageUpdateRequest = API.BatchImageUpdateRequest;
 
 export interface CheckAllImagesRequest {
 	credentials?: ContainerRegistryCredential[];

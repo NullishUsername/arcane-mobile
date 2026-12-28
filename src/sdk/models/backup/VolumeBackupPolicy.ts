@@ -1,21 +1,9 @@
+import type * as API from '@getarcaneapp/types';
+import type { WithFields } from '../base/compat';
 import { D } from '../base/decoding';
 import { BackupEntry } from '../volume/Backup';
 
-export interface VolumeBackupPolicy {
-	id: string;
-	volumeName: string;
-	enabled: boolean;
-	schedule: string;
-	retentionCount: number;
-	stopContainers: boolean;
-	localEnabled: boolean;
-	s3Enabled: boolean;
-	s3DestinationId?: string;
-	s3DestinationName?: string;
-	s3Available: boolean;
-	s3Bucket?: string;
-	lastRun?: BackupEntry;
-}
+export type VolumeBackupPolicy = WithFields<API.VolumeBackupPolicy, { lastRun?: BackupEntry }>;
 
 export const VolumeBackupPolicy = {
 	decode(this: void, raw: unknown): VolumeBackupPolicy {

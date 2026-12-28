@@ -1,4 +1,3 @@
-export interface ApiKeyPermissionGrant {
-	permission: string;
-	environmentId?: string;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type ApiKeyPermissionGrant = API.ApiKeyPermissionGrant;

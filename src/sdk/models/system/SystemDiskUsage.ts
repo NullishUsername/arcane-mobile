@@ -1,11 +1,7 @@
+import type * as API from '@getarcaneapp/types';
 import { D } from '../base/decoding';
 
-export interface SystemDiskUsage {
-	unusedImagesBytes: number;
-	buildCacheBytes: number;
-	unusedVolumesBytes: number;
-	stoppedContainersBytes: number;
-}
+export type SystemDiskUsage = API.SystemDiskUsage;
 
 export const SystemDiskUsage = {
 	decode(this: void, raw: unknown): SystemDiskUsage {

@@ -28,7 +28,7 @@ export function PortDetailScreen() {
 						<ValueRow title="Exposure" value="Internal only" />
 					)}
 					<ValueRow title="Container Port" value={String(port.containerPort)} />
-					<ValueRow title="Protocol" value={port.protocolName.toUpperCase()} />
+					<ValueRow title="Protocol" value={port.protocol.toUpperCase()} />
 					<ValueRow title="Published" value={port.isPublished ? 'Yes' : 'No'} />
 				</M3Section>
 				<M3Section title="Container">

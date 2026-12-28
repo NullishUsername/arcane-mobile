@@ -1,39 +1,12 @@
-import type { JSONValue } from '../../types/json';
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, WithFields } from '../base/compat';
 import { D } from '../base/decoding';
 
-export interface UpdaterOptions {
-	type?: string;
-	resourceIds?: string[];
-	forceUpdate?: boolean;
-	dryRun?: boolean;
-}
+export type UpdaterOptions = API.UpdaterOptions;
 
-export interface UpdaterResourceResult {
-	resourceId: string;
-	resourceName?: string;
-	resourceType: string;
-	status: string;
-	updateAvailable?: boolean;
-	updateApplied?: boolean;
-	oldImages?: Record<string, string>;
-	newImages?: Record<string, string>;
-	error?: string;
-	details?: Record<string, JSONValue>;
-}
+export type UpdaterResourceResult = API.UpdaterResourceResult;
 
-export interface UpdaterResult {
-	success?: boolean;
-	checked: number;
-	updated: number;
-	skipped: number;
-	failed: number;
-	startTime?: string;
-	endTime?: string;
-	duration: string;
-	items: UpdaterResourceResult[];
-	activityID?: string;
-}
+export type UpdaterResult = API.UpdaterResult;
 
 export const UpdaterResult = {
 	make(this: void, args: Partial<UpdaterResult> = {}): UpdaterResult {
@@ -60,22 +33,16 @@ export const UpdaterResult = {
 			endTime: D.optString(o, 'endTime'),
 			duration: D.string(o, 'duration'),
 			items: D.array(o, 'items', D.cast<UpdaterResourceResult>),
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 
 	encode(this: void, value: UpdaterResult): Record<string, unknown> {
-		const { activityID, ...rest } = value;
-		return { ...rest, activityId: activityID };
+		return { ...value };
 	}
 } as const;
 
-export interface UpdaterStatus {
-	updatingContainers: number;
-	updatingProjects: number;
-	containerIds: string[];
-	projectIds: string[];
-}
+export type UpdaterStatus = API.UpdaterStatus;
 
 export const UpdaterStatus = {
 	make(args: Partial<UpdaterStatus> = {}): UpdaterStatus {
@@ -110,60 +77,20 @@ export const AutoUpdateRecordStatus = {
 	updateAvailable: 'update_available'
 } as const satisfies Record<string, AutoUpdateRecordStatus>;
 
-export interface AutoUpdateRecord {
-	id: string;
-	resourceId: string;
-	resourceType: string;
-	resourceName: string;
-	status: AutoUpdateRecordStatus;
-	startTime: ISODateString;
-	endTime?: ISODateString;
-	updateAvailable: boolean;
-	updateApplied: boolean;
-	oldImageVersions?: Record<string, JSONValue>;
-	newImageVersions?: Record<string, JSONValue>;
-	error?: string;
-	details?: Record<string, JSONValue>;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type AutoUpdateRecord = API.AutoUpdateRecord;
 
-export interface UpdaterOverviewTotals {
-	updated: number;
-	failed: number;
-	blocked: number;
-	containers: number;
-	projects: number;
-}
+export type UpdaterOverviewTotals = API.UpdaterOverviewTotals;
 
-export interface UpdaterTrendPoint {
-	date: string;
-	updated: number;
-	failed: number;
-}
+export type UpdaterTrendPoint = MissingOnOlderServers<API.UpdaterTrendPoint, 'blocked'>;
 
-export interface UpdatedResource {
-	name: string;
-	project?: string;
-	updates: number;
-	lastUpdatedAt: ISODateString;
-}
+export type UpdatedResource = API.UpdatedResource;
 
-export interface RecentUpdate {
-	name: string;
-	project?: string;
-	image?: string;
-	updatedAt: ISODateString;
-}
+export type RecentUpdate = API.RecentUpdate;
 
-export interface UpdaterOverview {
-	totals: UpdaterOverviewTotals;
-	trend: UpdaterTrendPoint[];
-	topContainers: UpdatedResource[];
-	topProjects: UpdatedResource[];
-	recent: RecentUpdate[];
-	projectsUnavailable: boolean;
-}
+export type UpdaterOverview = WithFields<
+	MissingOnOlderServers<API.UpdaterOverview, 'failures'>,
+	{ trend: UpdaterTrendPoint[] }
+>;
 
 const count = (o: Record<string, unknown>, key: string) => D.coerceNumber(o[key]) ?? 0;
 
@@ -192,7 +119,8 @@ function decodeTrendPoint(raw: unknown): UpdaterTrendPoint {
 	return {
 		date: D.optString(o, 'date') ?? '',
 		updated: count(o, 'updated'),
-		failed: count(o, 'failed')
+		failed: count(o, 'failed'),
+		blocked: D.optNumber(o, 'blocked')
 	};
 }
 
@@ -212,6 +140,7 @@ export const UpdaterOverview = {
 			topContainers: D.optArray(o, 'topContainers', decodeUpdatedResource) ?? [],
 			topProjects: D.optArray(o, 'topProjects', decodeUpdatedResource) ?? [],
 			recent: D.optArray(o, 'recent', decodeRecentUpdate) ?? [],
+			failures: D.optArray(o, 'failures', D.cast<API.FailedUpdate>),
 			projectsUnavailable: D.optBoolean(o, 'projectsUnavailable') ?? false
 		};
 	}

@@ -26,7 +26,7 @@ import { useWindowDimensions } from 'react-native';
 import type { SFSymbol } from 'sf-symbols-typescript';
 
 import { parseArcaneDate } from '@/sdk/models/base/date';
-import type { EdgeMTLSCertificate } from '@/sdk/models/environment/EnvironmentModel';
+import type { AgentMTLSCertificate } from '@/sdk/models/environment/EnvironmentModel';
 import { systemColors } from '@/theme/colors';
 import { AdaptiveMetadataGrid, MonospacedValue } from '@/ui/components/resource-detail';
 
@@ -287,18 +287,18 @@ function SessionDetails({
 					<Text date={p.lastPollAt} dateStyle="relative" />
 				</LabeledContent>
 			) : null}
-			{environment.edgeSessionId ? (
-				<SessionValue label="Session ID" value={environment.edgeSessionId} />
+			{environment.agentSessionId ? (
+				<SessionValue label="Session ID" value={environment.agentSessionId} />
 			) : null}
-			{environment.edgeAgentInstance ? (
-				<SessionValue label="Agent Instance" value={environment.edgeAgentInstance} />
+			{environment.agentInstance ? (
+				<SessionValue label="Agent Instance" value={environment.agentInstance} />
 			) : null}
 			{p.capabilities ? <SessionValue label="Capabilities" value={p.capabilities} /> : null}
 		</VStack>
 	);
 }
 
-function CertificateDetails({ certificate }: { certificate: EdgeMTLSCertificate }) {
+function CertificateDetails({ certificate }: { certificate: AgentMTLSCertificate }) {
 	const status = certificateStatus(certificate);
 	const expiry = parseArcaneDate(certificate.expiresAt);
 	return (

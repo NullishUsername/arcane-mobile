@@ -1,5 +1,3 @@
-export interface BackupFileEntry {
-	path: string;
-	name: string;
-	isDirectory: boolean;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type BackupFileEntry = API.BackupFileEntry;

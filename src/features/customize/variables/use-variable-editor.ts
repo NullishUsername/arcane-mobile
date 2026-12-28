@@ -32,7 +32,7 @@ export function useVariableEditor() {
 		variable?.injectIntoContainers ?? false
 	);
 	const [selectedEnvironmentIDs, setSelectedEnvironmentIDs] = useState<ReadonlySet<string>>(
-		() => new Set(variable?.environmentIDs ?? [])
+		() => new Set(variable?.environmentIds ?? [])
 	);
 	const [isSaving, setIsSaving] = useState(false);
 	const [errorMessage, setErrorMessage] = useState<string>();
@@ -84,7 +84,7 @@ export function useVariableEditor() {
 						value: value === '' && variable.isSecret && isSecret ? undefined : value,
 						isSecret,
 						allEnvironments,
-						environmentIDs: scopedIDs,
+						environmentIds: scopedIDs,
 						injectIntoContainers: supportsInjection ? injectIntoContainers : undefined
 					}
 				}
@@ -95,7 +95,7 @@ export function useVariableEditor() {
 						value,
 						isSecret,
 						allEnvironments,
-						environmentIDs: scopedIDs,
+						environmentIds: scopedIDs,
 						injectIntoContainers: supportsInjection ? injectIntoContainers : undefined
 					}
 				};

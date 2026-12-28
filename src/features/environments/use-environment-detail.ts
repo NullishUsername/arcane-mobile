@@ -34,7 +34,7 @@ import {
 	type EnvironmentDetailSection,
 	type EnvironmentDetails
 } from './environment-detail-model';
-import { normalizeV3Environment } from '@/sdk/client/v3Responses';
+import { normalizeEnvironment } from '@/sdk/client/v3Responses';
 
 import { agentCategories, automationRows, comparisonSummary } from './environment-settings';
 import { useAgentComparison } from './use-agent-comparison';
@@ -129,10 +129,7 @@ export function useEnvironmentDetail(environmentID: string, environmentName: str
 				client,
 				`environments/${encodeURIComponent(environmentID)}`,
 				{
-					decode: (raw) =>
-						decodeEnvironmentDetails(
-							client.currentAPIGeneration() === 'v3' ? normalizeV3Environment(raw) : raw
-						)
+					decode: (raw) => decodeEnvironmentDetails(normalizeEnvironment(raw))
 				}
 			);
 			if (stale()) return;

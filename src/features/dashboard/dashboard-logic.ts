@@ -342,9 +342,9 @@ export function attentionButtonAppearance(items: readonly NeedsAttentionItem[]):
 }
 
 export function sourceEnvironmentKey(activity: Activity): string {
-	const source = activity.sourceEnvironmentID?.trim() ?? '';
+	const source = activity.sourceEnvironmentId?.trim() ?? '';
 	if (source) return source;
-	const environment = activity.environmentID.trim();
+	const environment = activity.environmentId.trim();
 	return environment ? environment : '0';
 }
 
@@ -371,7 +371,7 @@ export function mergeFailedActivities(
 	const merged = perEnvironment.flatMap(({ id, name, activities }) =>
 		activities.map((activity) => ({
 			...activity,
-			sourceEnvironmentID: activity.sourceEnvironmentID?.trim() ? activity.sourceEnvironmentID : id,
+			sourceEnvironmentId: activity.sourceEnvironmentId?.trim() ? activity.sourceEnvironmentId : id,
 			sourceEnvironmentName: activity.sourceEnvironmentName?.trim()
 				? activity.sourceEnvironmentName
 				: name
@@ -595,20 +595,23 @@ export function containerIconURL(
 }
 
 export const ResourceMetricsText = {
-	cpu: (sample: { cpuPercent: number }) => percent1(sample.cpuPercent),
+	cpu: (sample: { cpuPercent?: number }) =>
+		sample.cpuPercent === undefined ? '—' : percent1(sample.cpuPercent),
 	memoryUsed: (sample: { memoryUsageBytes: number }) => byteString(sample.memoryUsageBytes),
 	memoryPercent: (sample: { memoryUsageBytes: number; memoryLimitBytes: number }) =>
 		sample.memoryLimitBytes > 0
 			? Math.min(Math.max((sample.memoryUsageBytes / sample.memoryLimitBytes) * 100, 0), 100)
 			: 0,
 	accessibility: (sample: {
-		cpuPercent: number;
+		cpuPercent?: number;
 		memoryUsageBytes: number;
 		memoryLimitBytes: number;
 	}) => {
 		let memory = byteString(sample.memoryUsageBytes);
 		if (sample.memoryLimitBytes > 0) memory += ` of ${byteString(sample.memoryLimitBytes)}`;
-		return `CPU ${percent1(sample.cpuPercent)}, memory ${memory}`;
+		return sample.cpuPercent === undefined
+			? `memory ${memory}`
+			: `CPU ${percent1(sample.cpuPercent)}, memory ${memory}`;
 	}
 } as const;
 

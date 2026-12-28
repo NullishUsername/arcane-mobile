@@ -1,12 +1,9 @@
+import type * as API from '@getarcaneapp/types';
 import type { JSONObject, JSONValue } from '../../types/json';
 import { D } from '../base/decoding';
 import { ArcaneError } from '../../errors/ArcaneError';
 
-export interface ContainerStatsHistorySample {
-	cpuTenths: number;
-	memoryTenths: number;
-	memoryUsageBytes: number;
-}
+export type ContainerStatsHistorySample = API.StatsHistorySample;
 
 export const ContainerStatsHistorySample = {
 	make(init: Partial<ContainerStatsHistorySample> = {}): ContainerStatsHistorySample {

@@ -1,18 +1,12 @@
-export interface DeploymentSnippetFile {
-	name: string;
-	content?: string;
-	downloadUrl?: string;
-	sensitive?: boolean;
-	containerPath: string;
-	permissions: string;
-}
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, WithFields } from '../base/compat';
 
-export interface DeploymentSnippetMTLS {
-	dockerRun: string;
-	dockerCompose: string;
-	files: DeploymentSnippetFile[];
-	hostDirHint: string;
-}
+export type DeploymentSnippetFile = API.DeploymentSnippetFile;
+
+export type DeploymentSnippetMTLS = MissingOnOlderServers<
+	API.DeploymentSnippetMTLS,
+	'installCommand'
+>;
 
 export const DeploymentSnippetMTLS = {
 	make(
@@ -22,8 +16,7 @@ export const DeploymentSnippetMTLS = {
 	}
 } as const;
 
-export interface DeploymentSnippet {
-	dockerRun: string;
-	dockerCompose: string;
-	mtls?: DeploymentSnippetMTLS;
-}
+export type DeploymentSnippet = WithFields<
+	MissingOnOlderServers<API.DeploymentSnippet, 'enrollmentToken' | 'installCommand'>,
+	{ mtls?: DeploymentSnippetMTLS }
+>;

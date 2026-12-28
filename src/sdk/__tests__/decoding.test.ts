@@ -42,7 +42,7 @@ describe('User.decode (v1 / v2 tolerance)', () => {
 			isGlobalAdmin: true
 		});
 		assert.deepEqual(user.roles, ['role_admin', 'role_viewer']);
-		assert.equal(user.serverIsGlobalAdmin, true);
+		assert.equal(user.isGlobalAdmin, true);
 		assert.deepEqual(user.permissionsByEnv?.['1'], ['containers:read']);
 		assert.equal(ServerCapabilities.isSupportedServer(user), true);
 		assert.equal(User.encode(user).isGlobalAdmin, true);

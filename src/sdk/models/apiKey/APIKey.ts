@@ -1,17 +1,7 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { NullsRemoved, RequiredFields } from '../base/compat';
 
-export interface APIKey {
-	id: string;
-	name: string;
-	description?: string;
-	keyPrefix: string;
-	userId?: string;
-	isStatic: boolean;
-	expiresAt?: ISODateString;
-	lastUsedAt?: ISODateString;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type APIKey = NullsRemoved<API.ApiKey>;
 
 export const APIKey = {
 	make(init: Omit<APIKey, 'isStatic'> & { isStatic?: boolean }): APIKey {
@@ -19,19 +9,7 @@ export const APIKey = {
 	}
 } as const;
 
-export interface APIKeyCreated {
-	id: string;
-	name: string;
-	description?: string;
-	keyPrefix: string;
-	userId?: string;
-	isStatic: boolean;
-	expiresAt?: ISODateString;
-	lastUsedAt?: ISODateString;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-	key: string;
-}
+export type APIKeyCreated = NullsRemoved<API.ApiKeyCreatedDto>;
 
 export const APIKeyCreated = {
 	make(init: Omit<APIKeyCreated, 'isStatic'> & { isStatic?: boolean }): APIKeyCreated {
@@ -39,14 +17,6 @@ export const APIKeyCreated = {
 	}
 } as const;
 
-export interface CreateAPIKey {
-	name: string;
-	description?: string;
-	expiresAt?: ISODateString;
-}
+export type CreateAPIKey = RequiredFields<API.ApiKeyBody, 'name'>;
 
-export interface UpdateAPIKey {
-	name?: string;
-	description?: string;
-	expiresAt?: ISODateString;
-}
+export type UpdateAPIKey = API.ApiKeyBody;

@@ -1,47 +1,11 @@
+import type * as API from '@getarcaneapp/types';
 import type { ISODateString } from '../base/date';
 
-export interface JobScheduleConfig {
-	environmentHealthInterval: string;
-	eventCleanupInterval: string;
-	expiredSessionsCleanupInterval: string;
-	autoUpdateInterval: string;
-	dockerClientRefreshInterval: string;
-	pollingInterval: string;
-	scheduledPruneInterval: string;
-	vulnerabilityScanInterval: string;
-	autoHealInterval: string;
-}
+export type JobScheduleConfig = API.JobScheduleConfig;
 
-export interface UpdateJobScheduleConfig {
-	environmentHealthInterval?: string;
-	eventCleanupInterval?: string;
-	expiredSessionsCleanupInterval?: string;
-	autoUpdateInterval?: string;
-	dockerClientRefreshInterval?: string;
-	pollingInterval?: string;
-	scheduledPruneInterval?: string;
-	vulnerabilityScanInterval?: string;
-	autoHealInterval?: string;
-}
+export type UpdateJobScheduleConfig = API.JobScheduleConfigBody;
 
-export interface JobStatus {
-	id: string;
-	name: string;
-	description: string;
-	category: string;
-	schedule: string;
-	nextRun?: ISODateString;
-	enabled: boolean;
-	managerOnly: boolean;
-	isContinuous: boolean;
-	canRunManually: boolean;
-	prerequisites: JobPrerequisite[];
-	settingsKey?: string;
-	currentRun?: JobRunSummary;
-	lastRun?: JobRunSummary;
-	lastError?: string;
-	children?: JobStatus[];
-}
+export type JobStatus = API.JobStatus;
 
 export type JobRunStatus =
 	| 'queued'
@@ -76,19 +40,8 @@ export const JobStatus = {
 	}
 } as const;
 
-export interface JobPrerequisite {
-	settingKey: string;
-	label: string;
-	isMet: boolean;
-	settingsUrl?: string;
-}
+export type JobPrerequisite = API.JobPrerequisite;
 
-export interface JobListResponse {
-	jobs: JobStatus[];
-	isAgent: boolean;
-}
+export type JobListResponse = API.JobListResponse;
 
-export interface JobRunResponse {
-	success: boolean;
-	message: string;
-}
+export type JobRunResponse = API.JobRunResponse;

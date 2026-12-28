@@ -20,6 +20,7 @@
 	"dependencies": {
 		"@bacons/apple-targets": "^5.0.0",
 		"@expo/ui": "~58.2.0",
+		"@getarcaneapp/types": "3.5.1",
 		"@react-native-menu/menu": "^2.4.0",
 		"@shopify/flash-list": "2.3.3",
 		"expo": "~58.1.4",

@@ -52,7 +52,7 @@ export function usePodmanSecrets() {
 
 	useItemDeleteConfirmation(pendingDelete, setPendingDelete, (secret) => ({
 		title: 'Remove Secret',
-		message: `Remove “${secret.name}”? Containers that use it must be recreated first.`,
+		message: `Remove “${secret.spec.name}”? Containers that use it must be recreated first.`,
 		icon: 'trash',
 		actions: [
 			{
@@ -76,7 +76,7 @@ export function usePodmanSecrets() {
 				id: 'replace',
 				title: 'Replace Value',
 				systemImage: 'pencil',
-				onPress: () => podman.openSecretForm(environmentID, secret.name)
+				onPress: () => podman.openSecretForm(environmentID, secret.spec.name)
 			});
 		if (canDelete)
 			actions.push({
@@ -98,7 +98,7 @@ export function usePodmanSecrets() {
 		canDelete,
 		menuActions,
 		subtitle: (secret: PodmanSecret) =>
-			`${secret.driver} · Updated ${podmanDate(secret.updatedAt || secret.createdAt)}`,
+			`${secret.spec.driver.name} · Updated ${podmanDate(secret.updatedAt || secret.createdAt)}`,
 		openCreate: () => podman.openSecretForm(environmentID),
 		requestDelete: (secret: PodmanSecret) => setPendingDelete(secret)
 	};

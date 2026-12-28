@@ -66,7 +66,7 @@ export function topBusiest(
 		)
 	);
 	const value = (sample: ContainerResourceSample) =>
-		sort === 'cpuUsage' ? sample.cpuPercent : sample.memoryUsageBytes;
+		sort === 'cpuUsage' ? (sample.cpuPercent ?? -1) : sample.memoryUsageBytes;
 	return entries
 		.map((entry, index) => ({ entry, index }))
 		.sort((a, b) => value(b.entry.sample) - value(a.entry.sample) || a.index - b.index)

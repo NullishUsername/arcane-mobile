@@ -1,5 +1,6 @@
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields, WithFields } from '../base/compat';
 import type { JSONValue } from '../../types/json';
-import type { ISODateString } from '../base/date';
 import { D } from '../base/decoding';
 
 export type ActivityStatus =
@@ -143,7 +144,6 @@ export type ActivityStreamEventType =
 	| 'snapshot'
 	| 'activity'
 	| 'message'
-	| 'missed'
 	| 'error'
 	| 'heartbeat'
 	| (string & {});
@@ -152,7 +152,6 @@ const activityStreamEventTypeCases = [
 	'snapshot',
 	'activity',
 	'message',
-	'missed',
 	'error',
 	'heartbeat'
 ] as const;
@@ -161,7 +160,6 @@ export const ActivityStreamEventType = {
 	snapshot: 'snapshot',
 	activity: 'activity',
 	message: 'message',
-	missed: 'missed',
 	error: 'error',
 	heartbeat: 'heartbeat',
 	knownCases: activityStreamEventTypeCases,
@@ -182,35 +180,9 @@ export const ActivityStreamEventType = {
 	}
 } as const;
 
-export interface ActivityStartedBy {
-	userId?: string;
-	username: string;
-	displayName?: string;
-}
+export type ActivityStartedBy = API.ActivityStartedBy;
 
-export interface Activity {
-	id: string;
-	environmentID: string;
-	batchID?: string;
-	sourceEnvironmentID?: string;
-	sourceEnvironmentName?: string;
-	type: ActivityType;
-	status: ActivityStatus;
-	resourceType?: string;
-	resourceID?: string;
-	resourceName?: string;
-	progress?: number;
-	step: string;
-	latestMessage: string;
-	startedBy?: ActivityStartedBy;
-	startedAt: ISODateString;
-	endedAt?: ISODateString;
-	durationMs?: number;
-	error?: string;
-	metadata?: Record<string, JSONValue>;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type Activity = RequiredFields<API.Activity, 'environmentId' | 'step' | 'latestMessage'>;
 
 export const Activity = {
 	make(
@@ -220,18 +192,32 @@ export const Activity = {
 		return { ...init, step: init.step ?? '', latestMessage: init.latestMessage ?? '' };
 	},
 
+	placeholder(this: void, id: string, environmentId: string): Activity {
+		return {
+			id,
+			environmentId,
+			sourceEnvironmentId: environmentId,
+			type: '' as Activity['type'],
+			status: '' as Activity['status'],
+			step: '',
+			latestMessage: '',
+			startedAt: '',
+			createdAt: ''
+		};
+	},
+
 	decode(this: void, raw: unknown): Activity {
 		const o = D.object(raw, 'Activity');
 		return {
 			id: D.string(o, 'id'),
-			environmentID: D.string(o, 'environmentId'),
-			batchID: D.optString(o, 'batchId'),
-			sourceEnvironmentID: D.optString(o, 'sourceEnvironmentId'),
+			environmentId: D.string(o, 'environmentId'),
+			batchId: D.optString(o, 'batchId'),
+			sourceEnvironmentId: D.optString(o, 'sourceEnvironmentId'),
 			sourceEnvironmentName: D.optString(o, 'sourceEnvironmentName'),
-			type: D.nested(o, 'type', ActivityType.decode),
-			status: D.nested(o, 'status', ActivityStatus.decode),
+			type: D.nested(o, 'type', ActivityType.decode) as Activity['type'],
+			status: D.nested(o, 'status', ActivityStatus.decode) as Activity['status'],
 			resourceType: D.optString(o, 'resourceType'),
-			resourceID: D.optString(o, 'resourceId'),
+			resourceId: D.optString(o, 'resourceId'),
 			resourceName: D.optString(o, 'resourceName'),
 			progress: D.optInt(o, 'progress'),
 			step: D.optString(o, 'step') ?? '',
@@ -248,33 +234,19 @@ export const Activity = {
 	},
 
 	encode(this: void, value: Activity): Record<string, unknown> {
-		const { environmentID, batchID, sourceEnvironmentID, resourceID, ...rest } = value;
-		return {
-			...rest,
-			environmentId: environmentID,
-			batchId: batchID,
-			sourceEnvironmentId: sourceEnvironmentID,
-			resourceId: resourceID
-		};
+		return { ...value };
 	}
 } as const;
 
-export interface ActivityMessage {
-	id: string;
-	activityID: string;
-	level: ActivityMessageLevel;
-	message: string;
-	payload?: Record<string, JSONValue>;
-	createdAt: ISODateString;
-}
+export type ActivityMessage = API.ActivityMessage;
 
 export const ActivityMessage = {
 	decode(this: void, raw: unknown): ActivityMessage {
 		const o = D.object(raw, 'ActivityMessage');
 		return {
 			id: D.string(o, 'id'),
-			activityID: D.string(o, 'activityId'),
-			level: D.nested(o, 'level', ActivityMessageLevel.decode),
+			activityId: D.string(o, 'activityId'),
+			level: D.nested(o, 'level', ActivityMessageLevel.decode) as ActivityMessage['level'],
 			message: D.string(o, 'message'),
 			payload: D.optRecord(o, 'payload', D.cast<JSONValue>),
 			createdAt: D.string(o, 'createdAt')
@@ -282,15 +254,11 @@ export const ActivityMessage = {
 	},
 
 	encode(this: void, value: ActivityMessage): Record<string, unknown> {
-		const { activityID, ...rest } = value;
-		return { ...rest, activityId: activityID };
+		return { ...value };
 	}
 } as const;
 
-export interface ActivityDetail {
-	activity: Activity;
-	messages: ActivityMessage[];
-}
+export type ActivityDetail = WithFields<API.ActivityDetail, { activity: Activity }>;
 
 export const ActivityDetail = {
 	make(this: void, init: { activity: Activity; messages?: ActivityMessage[] }): ActivityDetail {
@@ -313,16 +281,10 @@ export const ActivityDetail = {
 	}
 } as const;
 
-export interface ActivityStreamEvent {
-	type: ActivityStreamEventType;
-	environmentID?: string;
-	activityID?: string;
-	activity?: Activity;
-	activities: Activity[];
-	message?: ActivityMessage;
-	error?: string;
-	timestamp: ISODateString;
-}
+export type ActivityStreamEvent = WithFields<
+	API.ActivityStreamEvent,
+	{ activity?: Activity; activities: Activity[] }
+>;
 
 export const ActivityStreamEvent = {
 	make(
@@ -339,9 +301,9 @@ export const ActivityStreamEvent = {
 		}
 		const o = envelope;
 		return {
-			type: D.nested(o, 'type', ActivityStreamEventType.decode),
-			environmentID: D.optString(o, 'environmentId'),
-			activityID: D.optString(o, 'activityId'),
+			type: D.nested(o, 'type', ActivityStreamEventType.decode) as ActivityStreamEvent['type'],
+			environmentId: D.optString(o, 'environmentId'),
+			activityId: D.optString(o, 'activityId'),
 			activity: D.optNested(o, 'activity', Activity.decode),
 			activities: D.optArray(o, 'activities', Activity.decode) ?? [],
 			message: D.optNested(o, 'message', ActivityMessage.decode),
@@ -353,8 +315,8 @@ export const ActivityStreamEvent = {
 	encode(this: void, value: ActivityStreamEvent): Record<string, unknown> {
 		return {
 			type: value.type,
-			environmentId: value.environmentID,
-			activityId: value.activityID,
+			environmentId: value.environmentId,
+			activityId: value.activityId,
 			activity: value.activity === undefined ? undefined : Activity.encode(value.activity),
 			activities: value.activities.map(Activity.encode),
 			message: value.message === undefined ? undefined : ActivityMessage.encode(value.message),
@@ -364,6 +326,4 @@ export const ActivityStreamEvent = {
 	}
 } as const;
 
-export interface ClearActivityHistoryResult {
-	deleted: number;
-}
+export type ClearActivityHistoryResult = API.ActivityClearHistoryResult;

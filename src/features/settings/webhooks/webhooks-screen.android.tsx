@@ -16,7 +16,7 @@ import { CenteredMessage } from '../shared/android-material';
 import { AndroidToolbar } from '../shared/android-toolbar';
 import { LongPressMenu } from '../shared/long-press-menu';
 import { capitalized, relativeStyle, useWebhooks, webhookIcon } from './use-webhooks';
-import { webhookOwner, webhookTargetSummary } from './webhook-models';
+import { webhookTargetSummary } from './webhook-models';
 
 function Chip({ icon, text }: { icon: string; text: string }) {
 	return (
@@ -30,7 +30,6 @@ function Chip({ icon, text }: { icon: string; text: string }) {
 function WebhookRow({ webhook }: { webhook: Webhook }) {
 	const triggered = webhook.lastTriggeredAt ? relativeStyle(webhook.lastTriggeredAt) : undefined;
 	const target = webhookTargetSummary(webhook);
-	const owner = webhookOwner(webhook);
 	return (
 		<View style={{ gap: 4, flex: 1 }}>
 			<View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -61,9 +60,6 @@ function WebhookRow({ webhook }: { webhook: Webhook }) {
 			</View>
 			{target ? (
 				<Text style={[m3Type.labelSmall, { color: colors.tertiaryLabel }]}>{target}</Text>
-			) : null}
-			{owner ? (
-				<Text style={[m3Type.labelSmall, { color: colors.tertiaryLabel }]}>{owner}</Text>
 			) : null}
 			<View style={{ flexDirection: 'row', alignItems: 'center' }}>
 				<Text

@@ -1,5 +1,5 @@
+import type * as API from '@getarcaneapp/types';
 import { D, type RawObject } from '../base/decoding';
-import type { ISODateString } from '../base/date';
 import type { WebSocketConnectionInfo } from '../system/WebSocketMetrics';
 
 const count = (o: RawObject, key: string): number => D.optStringOrNumber(o, key) ?? 0;
@@ -21,65 +21,17 @@ const list = <T>(o: RawObject, key: string, element: (raw: unknown) => T): T[] =
 const objectOrEmpty = (o: RawObject, key: string): RawObject =>
 	D.isRecord(o[key]) ? (o[key] as RawObject) : {};
 
-export interface DiagnosticsRuntime {
-	goroutines: number;
-	wsWorkerGoroutines: number;
-	leakedGoroutines: number;
-	leakScannedAt?: ISODateString;
-	gomaxprocs: number;
-	numCpu: number;
-	goVersion: string;
-	os: string;
-	arch: string;
-	numCgoCall: number;
-	uptimeSeconds: number;
-}
+export type DiagnosticsRuntime = API.RuntimeInfo;
 
-export interface DiagnosticsMemory {
-	alloc: number;
-	totalAlloc: number;
-	sys: number;
-	heapAlloc: number;
-	heapSys: number;
-	heapInuse: number;
-	heapIdle: number;
-	heapReleased: number;
-	heapObjects: number;
-	stackInuse: number;
-	nextGc: number;
-	numForcedGc: number;
-	gcCpuFraction: number;
-}
+export type DiagnosticsMemory = API.MemoryInfo;
 
-export interface DiagnosticsGC {
-	lastGc?: ISODateString;
-	numGc: number;
-	pauseTotalNs: number;
-	recentPausesNs: number[];
-}
+export type DiagnosticsGC = API.GCInfo;
 
-export interface DiagnosticsWebSocketCounts {
-	projectLogsActive: number;
-	containerLogsActive: number;
-	containerStats: number;
-	containerExec: number;
-	systemStats: number;
-	serviceLogsActive: number;
-	diagnosticsActive: number;
-}
+export type DiagnosticsWebSocketCounts = API.WebSocketMetricsSnapshot;
 
-export interface DiagnosticsWebSockets {
-	snapshot: DiagnosticsWebSocketCounts;
-	connections: WebSocketConnectionInfo[];
-}
+export type DiagnosticsWebSockets = API.WebSocketDiagnostics;
 
-export interface DiagnosticsSnapshot {
-	timestamp: ISODateString;
-	runtime: DiagnosticsRuntime;
-	memory: DiagnosticsMemory;
-	gc: DiagnosticsGC;
-	websocket: DiagnosticsWebSockets;
-}
+export type DiagnosticsSnapshot = API.Diagnostics;
 
 function decodeConnection(raw: unknown): WebSocketConnectionInfo {
 	const o = D.object(raw, 'WebSocketConnectionInfo');
@@ -130,12 +82,16 @@ export const DiagnosticsSnapshot = {
 				heapReleased: count(memory, 'heapReleased'),
 				heapObjects: count(memory, 'heapObjects'),
 				stackInuse: count(memory, 'stackInuse'),
+				stackSys: count(memory, 'stackSys'),
+				mspanInuse: count(memory, 'mspanInuse'),
+				mcacheInuse: count(memory, 'mcacheInuse'),
+				numGc: count(memory, 'numGc'),
 				nextGc: count(memory, 'nextGc'),
 				numForcedGc: count(memory, 'numForcedGc'),
 				gcCpuFraction: count(memory, 'gcCpuFraction')
 			},
 			gc: {
-				lastGc: optText(gc, 'lastGc'),
+				lastGc: text(gc, 'lastGc'),
 				numGc: count(gc, 'numGc'),
 				pauseTotalNs: count(gc, 'pauseTotalNs'),
 				recentPausesNs: pauses.flatMap((value) => {
@@ -174,54 +130,15 @@ export const DiagnosticsMessage = {
 	}
 } as const;
 
-export interface ActorHostInfo {
-	hostId: string;
-	address: string;
-	lastHealthCheck?: ISODateString;
-}
+export type ActorHostInfo = API.ActorHostInfo;
 
-export interface ActorInstance {
-	actorId: string;
-	name?: string;
-	hostId: string;
-	activatedAt?: ISODateString;
-}
+export type ActorInstance = API.ActorInstance;
 
-export interface ActorJobFailure {
-	jobId: string;
-	actorId: string;
-	name?: string;
-	method: string;
-	attempts: number;
-	lastError?: string;
-	failedAt?: ISODateString;
-}
+export type ActorJobFailure = API.ActorJobFailure;
 
-export interface ActorTypeInfo {
-	actorType: string;
-	concurrencyLimit: number;
-	activeActors: number;
-	storedStates: number;
-	pendingAlarms: number;
-	pendingJobs: number;
-	leasedAlarms: number;
-	completedJobs: number;
-	deadJobs: number;
-	nextAlarmAt?: ISODateString;
-	instances: ActorInstance[];
-	recentFailures: ActorJobFailure[];
-}
+export type ActorTypeInfo = API.ActorTypeInfo;
 
-export interface ActorDiagnostics {
-	environmentId: string;
-	environmentName: string;
-	error?: string;
-	ready: boolean;
-	hosts: ActorHostInfo[];
-	actorTypes: ActorTypeInfo[];
-	runs: Record<string, number>;
-	checkedAt?: ISODateString;
-}
+export type ActorDiagnostics = API.ActorDiagnostics;
 
 function decodeActorType(raw: unknown): ActorTypeInfo {
 	const o = D.object(raw, 'ActorTypeInfo');
@@ -242,7 +159,7 @@ function decodeActorType(raw: unknown): ActorTypeInfo {
 				actorId: D.string(i, 'actorId'),
 				name: optText(i, 'name'),
 				hostId: text(i, 'hostId'),
-				activatedAt: optText(i, 'activatedAt')
+				activatedAt: text(i, 'activatedAt')
 			};
 		}),
 		recentFailures: list(o, 'recentFailures', (item) => {
@@ -254,7 +171,7 @@ function decodeActorType(raw: unknown): ActorTypeInfo {
 				method: text(f, 'method'),
 				attempts: count(f, 'attempts'),
 				lastError: optText(f, 'lastError'),
-				failedAt: optText(f, 'failedAt')
+				failedAt: text(f, 'failedAt')
 			};
 		})
 	};
@@ -283,12 +200,12 @@ export const ActorDiagnostics = {
 				return {
 					hostId: text(h, 'hostId'),
 					address: text(h, 'address'),
-					lastHealthCheck: optText(h, 'lastHealthCheck')
+					lastHealthCheck: text(h, 'lastHealthCheck')
 				};
 			}),
 			actorTypes: list(o, 'actorTypes', decodeActorType),
 			runs: decodeRuns(o),
-			checkedAt: optText(o, 'checkedAt')
+			checkedAt: optText(o, 'checkedAt') ?? ''
 		};
 	},
 
@@ -303,23 +220,11 @@ export const ActorDiagnostics = {
 	}
 } as const;
 
-export interface GoroutineFrame {
-	function: string;
-	file: string;
-	line: number;
-}
+export type GoroutineFrame = API.GoroutineFrame;
 
-export interface GoroutineGroup {
-	count: number;
-	label: string;
-	frames: GoroutineFrame[];
-}
+export type GoroutineGroup = API.GoroutineGroup;
 
-export interface GoroutineProfile {
-	total: number;
-	groups: GoroutineGroup[];
-	capturedAt?: ISODateString;
-}
+export type GoroutineProfile = API.GoroutineProfile;
 
 export const GoroutineProfile = {
 	decode(this: void, raw: unknown): GoroutineProfile {
@@ -341,7 +246,7 @@ export const GoroutineProfile = {
 					})
 				};
 			}),
-			capturedAt: optText(o, 'capturedAt')
+			capturedAt: optText(o, 'capturedAt') ?? ''
 		};
 	},
 
@@ -350,12 +255,7 @@ export const GoroutineProfile = {
 	}
 } as const;
 
-export interface ServerLogEntry {
-	time: string;
-	level: string;
-	message: string;
-	attrs?: Record<string, unknown>;
-}
+export type ServerLogEntry = API.Entry;
 
 export const ServerLogEntry = {
 	decode(this: void, raw: unknown): ServerLogEntry {

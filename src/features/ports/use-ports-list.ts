@@ -41,7 +41,7 @@ export function hostString(port: PortMapping) {
 }
 
 export function protocolTint(port: PortMapping) {
-	switch (port.protocolName.toLowerCase()) {
+	switch (port.protocol.toLowerCase()) {
 		case 'tcp':
 			return systemColors.blue;
 		case 'udp':
@@ -61,7 +61,7 @@ function filteredPorts(ports: PortItem[], query: string) {
 	return ports.filter(
 		({ value: port }) =>
 			has(port.containerName) ||
-			has(port.protocolName) ||
+			has(port.protocol) ||
 			String(port.containerPort).includes(trimmed) ||
 			(port.hostPort === undefined ? '' : String(port.hostPort)).includes(trimmed) ||
 			has(displayHostIP(port.hostIp))

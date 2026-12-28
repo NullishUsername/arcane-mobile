@@ -42,8 +42,8 @@ export const securityFields: SettingFieldDef[] = sectionFields(
 export type EnvironmentDetails = {
 	environment: Environment;
 	edgeDataPlane?: string;
-	edgeRoundTripMs?: number;
-	edgeOpenStreams?: number;
+	agentRoundTripMs?: number;
+	agentOpenStreams?: number;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -60,9 +60,9 @@ export function decodeEnvironmentDetails(raw: unknown): EnvironmentDetails {
 	return {
 		environment,
 		edgeDataPlane: typeof o.edgeDataPlane === 'string' ? o.edgeDataPlane : undefined,
-		edgeRoundTripMs: typeof o.edgeRoundTripMs === 'number' ? o.edgeRoundTripMs : undefined,
-		edgeOpenStreams:
-			typeof o.edgeOpenStreams === 'number' ? Math.trunc(o.edgeOpenStreams) : undefined
+		agentRoundTripMs: typeof o.agentRoundTripMs === 'number' ? o.agentRoundTripMs : undefined,
+		agentOpenStreams:
+			typeof o.agentOpenStreams === 'number' ? Math.trunc(o.agentOpenStreams) : undefined
 	};
 }
 

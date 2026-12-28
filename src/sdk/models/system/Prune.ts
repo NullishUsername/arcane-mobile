@@ -1,3 +1,4 @@
+import type * as API from '@getarcaneapp/types';
 import { D } from '../base/decoding';
 
 export type PruneContainerMode = 'none' | 'stopped' | 'olderThan';
@@ -37,52 +38,19 @@ export const PruneBuildCacheMode = {
 	olderThan: 'olderThan'
 } as const satisfies Record<string, PruneBuildCacheMode>;
 
-export interface PruneContainersOptions {
-	mode: PruneContainerMode;
-	until?: string;
-}
+export type PruneContainersOptions = API.PruneContainersOptions;
 
-export interface PruneImagesOptions {
-	mode: PruneImageMode;
-	until?: string;
-}
+export type PruneImagesOptions = API.PruneImagesOptions;
 
-export interface PruneVolumesOptions {
-	mode: PruneVolumeMode;
-}
+export type PruneVolumesOptions = API.PruneVolumesOptions;
 
-export interface PruneNetworksOptions {
-	mode: PruneNetworkMode;
-	until?: string;
-}
+export type PruneNetworksOptions = API.PruneNetworksOptions;
 
-export interface PruneBuildCacheOptions {
-	mode: PruneBuildCacheMode;
-	until?: string;
-}
+export type PruneBuildCacheOptions = API.PruneBuildCacheOptions;
 
-export interface PruneAllRequest {
-	containers?: PruneContainersOptions;
-	images?: PruneImagesOptions;
-	volumes?: PruneVolumesOptions;
-	networks?: PruneNetworksOptions;
-	buildCache?: PruneBuildCacheOptions;
-}
+export type PruneAllRequest = API.PruneAllRequest;
 
-export interface PruneAllResult {
-	containersPruned?: string[];
-	imagesDeleted?: string[];
-	volumesDeleted?: string[];
-	networksDeleted?: string[];
-	spaceReclaimed: number;
-	containerSpaceReclaimed?: number;
-	imageSpaceReclaimed?: number;
-	volumeSpaceReclaimed?: number;
-	buildCacheSpaceReclaimed?: number;
-	success: boolean;
-	errors?: string[];
-	activityID?: string;
-}
+export type PruneAllResult = API.PruneAllResult;
 
 export const PruneAllResult = {
 	make(this: void, args: Partial<PruneAllResult> = {}): PruneAllResult {
@@ -103,12 +71,11 @@ export const PruneAllResult = {
 			buildCacheSpaceReclaimed: D.optNumber(o, 'buildCacheSpaceReclaimed'),
 			success: D.boolean(o, 'success'),
 			errors: D.optArray(o, 'errors', D.str),
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 
 	encode(this: void, value: PruneAllResult): Record<string, unknown> {
-		const { activityID, ...rest } = value;
-		return { ...rest, activityId: activityID };
+		return { ...value };
 	}
 } as const;

@@ -1,3 +1,5 @@
+import type { CreateProjectBackupRequest } from '@/sdk/models/project/ProjectBackup';
+import type { FormPickerOption } from '@/ui/components/form-fields.types';
 import {
 	isAsciiAlphanumeric,
 	replaceRuns,
@@ -178,12 +180,14 @@ export function mergeRefreshedProjectBackups<T extends { id: string }>(
 
 export type ProjectBackupStorage = 'local' | 's3' | 'local_s3';
 
-export const projectBackupStorageOptions = (s3: boolean) => [
-	{ label: 'Local', value: 'local' },
+export const projectBackupStorageOptions = (
+	s3: boolean
+): FormPickerOption<NonNullable<CreateProjectBackupRequest['destination']>>[] => [
+	{ label: 'Local', value: 'local' as const },
 	...(s3
 		? [
-				{ label: 'S3', value: 's3' },
-				{ label: 'Local and S3', value: 'local_s3' }
+				{ label: 'S3', value: 's3' as const },
+				{ label: 'Local and S3', value: 'local_s3' as const }
 			]
 		: [])
 ];

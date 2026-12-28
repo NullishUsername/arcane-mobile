@@ -1,3 +1,5 @@
+import type * as API from '@getarcaneapp/types';
+import type { NullsRemoved, RequiredFields } from '../base/compat';
 import type { ISODateString } from '../base/date';
 
 export type OidcRoleMappingSource = 'manual' | 'env';
@@ -10,15 +12,7 @@ export const OidcRoleMappingSource = {
 	}
 } as const;
 
-export interface OidcRoleMapping {
-	id: string;
-	claimValue: string;
-	roleId: string;
-	environmentId?: string;
-	source: string;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type OidcRoleMapping = NullsRemoved<API.OidcRoleMapping>;
 
 export const OidcRoleMapping = {
 	make(init: {
@@ -26,7 +20,7 @@ export const OidcRoleMapping = {
 		claimValue: string;
 		roleId: string;
 		environmentId?: string;
-		source?: string;
+		source?: OidcRoleMappingSource;
 		createdAt: ISODateString;
 		updatedAt?: ISODateString;
 	}): OidcRoleMapping {
@@ -46,14 +40,12 @@ export const OidcRoleMapping = {
 	}
 } as const;
 
-export interface CreateOidcRoleMapping {
-	claimValue: string;
-	roleId: string;
-	environmentId?: string;
-}
+export type CreateOidcRoleMapping = RequiredFields<
+	API.OidcRoleMappingBody,
+	'claimValue' | 'roleId'
+>;
 
-export interface UpdateOidcRoleMapping {
-	claimValue: string;
-	roleId: string;
-	environmentId?: string;
-}
+export type UpdateOidcRoleMapping = RequiredFields<
+	API.OidcRoleMappingBody,
+	'claimValue' | 'roleId'
+>;

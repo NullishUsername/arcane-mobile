@@ -39,10 +39,18 @@ Everything public is re-exported from `src/sdk/index.ts`.
 
 ## Swift → TypeScript naming rules
 
-1. **Types keep their Swift names and property names.** `ContainerSummary.imageId` stays
-   `imageId`. Where a Swift `CodingKeys` renames a JSON key, the TS property uses the **Swift
-   property name** and the model's `decode`/`encode` maps the key (e.g. `MessageResponse.activityID`
-   ↔ JSON `activityId`, `User.serverIsGlobalAdmin` ↔ `isGlobalAdmin`).
+1. **Types and property names come from Arcane.** `@getarcaneapp/types` holds the types Arcane
+   generates from its API. Models point at it (`export type Webhook = API.Webhook`) and use its
+   property names (`activityId`, `environmentId`). To update them, install a newer version of the
+   package and fix what `pnpm check` reports.
+   The generated types describe v3, so differences are written on the model with the helpers in
+   `models/base/compat.ts`:
+   - `MissingOnOlderServers<T, K>`: fields that v2 or an older v3 server does not send.
+   - `NullsRemoved<T>`: nullable fields, which the transport strips while parsing.
+   - `RequiredFields<T, K>`: optional fields that `decode` always fills in or a request needs.
+   - `WithFields<T, F>`: replaces the type of some fields.
+     Fields that only v2 sends are added with `&`. v2 environments are converted to Arcane's `agent*`
+     names in `client/v3Responses.ts`.
 2. **Structs → `interface`.** `T?` → optional property `field?: T`. The transport strips `null`
    object properties while parsing (`parseArcaneJSON`), so optional fields are `undefined`, never
    `null`. Non-optional Swift properties are required.

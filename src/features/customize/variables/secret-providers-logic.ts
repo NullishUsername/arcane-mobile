@@ -30,7 +30,7 @@ export function initialChoice(
 	provider: SecretProvider | undefined,
 	presets: SecretProviderPreset[]
 ): string {
-	if (provider) return provider.presetID || customDefinitionChoice;
+	if (provider) return provider.presetId || customDefinitionChoice;
 	return presets[0]?.definition.id ?? customDefinitionChoice;
 }
 
@@ -47,9 +47,9 @@ export function initialDraft(provider: SecretProvider | undefined): SecretProvid
 		enabled: provider?.enabled ?? true,
 		injectIntoContainers: provider?.injectIntoContainers ?? false,
 		allEnvironments: provider
-			? provider.allEnvironments || provider.environmentIDs.length === 0
+			? provider.allEnvironments || provider.environmentIds.length === 0
 			: true,
-		environmentIDs: [...(provider?.environmentIDs ?? [])]
+		environmentIDs: [...(provider?.environmentIds ?? [])]
 	};
 }
 
@@ -63,13 +63,13 @@ export function activeDefinition(args: {
 	const { choice, provider, presets, customDefinition, customYAML } = args;
 	if (choice === customDefinitionChoice) {
 		if (customDefinition) return customDefinition;
-		return provider && !provider.presetID && customYAML.trim() === ''
+		return provider && !provider.presetId && customYAML.trim() === ''
 			? provider.definition
 			: undefined;
 	}
 	const preset = presets.find((entry) => entry.definition.id === choice);
 	if (preset) return preset.definition;
-	return provider?.presetID === choice ? provider.definition : undefined;
+	return provider?.presetId === choice ? provider.definition : undefined;
 }
 
 export function effectiveInputValue(
@@ -79,7 +79,7 @@ export function effectiveInputValue(
 ): string {
 	const raw = (inputs[key] ?? '').trim();
 	if (raw !== '') return raw;
-	return definition.inputs.find((field) => field.key === key)?.defaultValue ?? '';
+	return definition.inputs.find((field) => field.key === key)?.default ?? '';
 }
 
 export function fieldVisible(
@@ -110,7 +110,7 @@ export function dropsSavedCredentials(args: {
 }): boolean {
 	const { provider, choice, customYAML, inputs, definition } = args;
 	if (!provider) return false;
-	if (choice !== (provider.presetID || customDefinitionChoice)) return true;
+	if (choice !== (provider.presetId || customDefinitionChoice)) return true;
 	if (choice === customDefinitionChoice && customYAML.trim() !== '') return true;
 	if (inputChanged(provider, inputs, 'baseUrl')) return true;
 	return (
@@ -152,7 +152,7 @@ export function validateDraft(args: {
 		const empty = (draft.credentials[field.key] ?? '') === '';
 		const saved = credentialIsSaved(provider, field);
 		const cleared = draft.clearedCredentials[field.key] === true;
-		if (field.required && !field.defaultValue && !(saved && !drops) && empty) {
+		if (field.required && !field.default && !(saved && !drops) && empty) {
 			errors[fieldErrorKey('credential', field.key)] = `${field.label} is required.`;
 		} else if (drops && saved && empty && !cleared) {
 			errors[fieldErrorKey('credential', field.key)] =
@@ -166,7 +166,7 @@ export function buildProviderInput(
 	draft: SecretProviderDraft,
 	choice: string,
 	definition: SecretProviderDefinition
-): Required<SecretProviderInput> {
+): Required<Omit<SecretProviderInput, 'refreshInterval'>> {
 	const inputs: Record<string, string> = {};
 	for (const field of definition.inputs) {
 		const value = draft.inputs[field.key]?.trim();
@@ -183,13 +183,13 @@ export function buildProviderInput(
 	const isCustom = choice === customDefinitionChoice;
 	return {
 		name: draft.name.trim(),
-		presetID: isCustom ? '' : choice,
+		presetId: isCustom ? '' : choice,
 		definition: isCustom ? draft.customYAML : '',
 		inputs,
 		credentials,
 		path: draft.path.trim(),
 		keyPrefix: draft.keyPrefix.trim(),
-		environmentIDs: draft.allEnvironments ? [] : [...draft.environmentIDs].sort(),
+		environmentIds: draft.allEnvironments ? [] : [...draft.environmentIDs].sort(),
 		allEnvironments: draft.allEnvironments,
 		injectIntoContainers: draft.injectIntoContainers,
 		enabled: draft.enabled
@@ -211,11 +211,11 @@ function sameRecord(lhs: Record<string, string>, rhs: Record<string, string>): b
 
 export function providerUpdateRequest(
 	provider: SecretProvider,
-	input: Required<SecretProviderInput>
+	input: Required<Omit<SecretProviderInput, 'refreshInterval'>>
 ): SecretProviderInput {
 	const request: SecretProviderInput = {};
 	if (input.name !== provider.name) request.name = input.name;
-	if (input.presetID !== (provider.presetID ?? '')) request.presetID = input.presetID;
+	if (input.presetId !== (provider.presetId ?? '')) request.presetId = input.presetId;
 	if (input.definition.trim() !== '') request.definition = input.definition;
 	if (!sameRecord(input.inputs, provider.inputs)) request.inputs = input.inputs;
 	if (Object.keys(input.credentials).length > 0) request.credentials = input.credentials;
@@ -223,8 +223,8 @@ export function providerUpdateRequest(
 	if (input.keyPrefix !== (provider.keyPrefix ?? '')) request.keyPrefix = input.keyPrefix;
 	if (input.allEnvironments !== provider.allEnvironments)
 		request.allEnvironments = input.allEnvironments;
-	if (!sameStrings(input.environmentIDs, provider.environmentIDs))
-		request.environmentIDs = input.environmentIDs;
+	if (!sameStrings(input.environmentIds, provider.environmentIds))
+		request.environmentIds = input.environmentIds;
 	if (input.injectIntoContainers !== provider.injectIntoContainers)
 		request.injectIntoContainers = input.injectIntoContainers;
 	if (input.enabled !== provider.enabled) request.enabled = input.enabled;

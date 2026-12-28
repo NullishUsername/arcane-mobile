@@ -70,7 +70,7 @@ export function usePodmanHub(environmentID: EnvironmentID) {
 		errorMessage,
 		load,
 		details,
-		podCountText: status ? plural(status.podCount, 'pod') : '',
+		podCountText: status ? plural(status.podCount ?? 0, 'pod') : '',
 		systemdReason: status?.systemdAvailable ? undefined : status?.systemdReason,
 		canPods,
 		canQuadlets,

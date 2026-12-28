@@ -1,55 +1,17 @@
+import type * as API from '@getarcaneapp/types';
 import type { ISODateString } from '../../models/base/date';
 
-export interface GitRepositorySync {
-	id: string;
-	name: string;
-	url: string;
-	authType: string;
-	username?: string;
-	token?: string;
-	sshKey?: string;
-	sshHostKeyVerification?: string;
-	description?: string;
-	enabled: boolean;
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-}
+export type GitRepositorySync = API.GitRepositorySync;
 
-export interface GitRepositorySyncRequest {
-	repositories: GitRepositorySync[];
-}
+export type GitRepositorySyncRequest = API.GitRepositorySyncRequest;
 
-export interface ImportGitOpsSyncRequest {
-	syncName: string;
-	gitRepo: string;
-	branch: string;
-	dockerComposePath: string;
-	autoSync: boolean;
-	syncInterval: number;
-	syncDirectory?: boolean;
-	maxSyncFiles?: number;
-	maxSyncTotalSize?: number;
-	maxSyncBinarySize?: number;
-}
+export type ImportGitOpsSyncRequest = API.ImportGitOpsSyncRequest;
 
-export interface ImportGitOpsSyncResponse {
-	successCount: number;
-	failedCount: number;
-	errors: string[];
-}
+export type ImportGitOpsSyncResponse = API.ImportGitOpsSyncResponse;
 
-export interface GitBackupFileChange {
-	path: string;
-	change: string;
-}
+export type GitBackupFileChange = API.GitOpsBackupFileChange;
 
-export interface GitBackupPreview {
-	state: string;
-	remoteCommit?: string;
-	changes: GitBackupFileChange[];
-	conflicts: GitBackupFileChange[];
-	files: string[];
-}
+export type GitBackupPreview = API.GitOpsBackupPreview;
 
 export const GitBackupPreview = {
 	make(args: {
@@ -60,7 +22,7 @@ export const GitBackupPreview = {
 		files?: string[];
 	}): GitBackupPreview {
 		return {
-			state: args.state,
+			state: args.state as GitBackupPreview['state'],
 			remoteCommit: args.remoteCommit,
 			changes: args.changes ?? [],
 			conflicts: args.conflicts ?? [],
@@ -69,13 +31,7 @@ export const GitBackupPreview = {
 	}
 } as const;
 
-export interface GitBackupHistoryEntry {
-	commit: string;
-	author: string;
-	message: string;
-	date: ISODateString;
-	files: string[];
-}
+export type GitBackupHistoryEntry = API.GitOpsBackupHistoryEntry;
 
 export const GitBackupHistoryEntry = {
 	make(args: {
@@ -89,9 +45,7 @@ export const GitBackupHistoryEntry = {
 	}
 } as const;
 
-export interface GitBackupHistoryResponse {
-	entries: GitBackupHistoryEntry[];
-}
+export type GitBackupHistoryResponse = API.GitOpsBackupHistoryResponse;
 
 export const GitBackupHistoryResponse = {
 	make(args: { entries?: GitBackupHistoryEntry[] } = {}): GitBackupHistoryResponse {
@@ -99,15 +53,9 @@ export const GitBackupHistoryResponse = {
 	}
 } as const;
 
-export interface GitBackupFileDiff {
-	path: string;
-	patch: string;
-}
+export type GitBackupFileDiff = API.GitOpsBackupFileDiff;
 
-export interface GitBackupRevision {
-	entry: GitBackupHistoryEntry;
-	diffs: GitBackupFileDiff[];
-}
+export type GitBackupRevision = API.GitOpsBackupRevision;
 
 export const GitBackupRevision = {
 	make(args: { entry: GitBackupHistoryEntry; diffs?: GitBackupFileDiff[] }): GitBackupRevision {
@@ -117,9 +65,7 @@ export const GitBackupRevision = {
 
 export type GitBackupConflictStrategy = 'use_arcane' | 'use_repository';
 
-export interface ResolveGitBackupConflictRequest {
-	strategy: GitBackupConflictStrategy;
-}
+export type ResolveGitBackupConflictRequest = API.GitOpsResolveBackupConflictRequest;
 
 export const ResolveGitBackupConflictRequest = {
 	make(args: { strategy?: GitBackupConflictStrategy } = {}): ResolveGitBackupConflictRequest {

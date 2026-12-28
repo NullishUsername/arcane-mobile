@@ -111,7 +111,7 @@ function VariableSyncStatusRow({ status }: { status: EnvironmentSyncStatus }) {
 			<Image systemName={icon as SFSymbol} modifiers={[tintStyle, accessibilityHidden(true)]} />
 			<VStack alignment="leading" spacing={2}>
 				<Text modifiers={[font({ textStyle: 'subheadline', weight: 'medium' })]}>
-					{status.environmentName || status.environmentID}
+					{status.environmentName || status.environmentId}
 				</Text>
 				{status.error ? (
 					<Text modifiers={[font({ textStyle: 'caption' }), foregroundStyle(systemColors.red)]}>
@@ -394,7 +394,7 @@ function VariableList({ model }: { model: VariablesModel }) {
 							/>
 						</DisclosureGroup.Label>
 						{snapshot.syncStatuses.map((status) => (
-							<VariableSyncStatusRow key={status.environmentID} status={status} />
+							<VariableSyncStatusRow key={status.environmentId} status={status} />
 						))}
 					</DisclosureGroup>
 				</Section>

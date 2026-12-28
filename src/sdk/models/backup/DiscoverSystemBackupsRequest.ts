@@ -1,4 +1,3 @@
-export interface DiscoverSystemBackupsRequest {
-	s3DestinationId: string;
-	recoveryKey: string;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type DiscoverSystemBackupsRequest = API.DiscoverSystemBackupsRequest;

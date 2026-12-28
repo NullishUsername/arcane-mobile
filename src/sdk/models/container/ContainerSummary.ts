@@ -1,3 +1,5 @@
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, WithFields } from '../base/compat';
 import { parseArcaneDate, type ISODateString } from '../base/date';
 import { D, DecodingError, type RawObject } from '../base/decoding';
 import type { ImageUpdateInfo } from '../image/ImageUpdateInfo';
@@ -9,27 +11,10 @@ import {
 	type ContainerPort
 } from './Container';
 
-export interface ContainerSummary {
-	id: string;
-	names: string[];
-	image: string;
-	imageId: string;
-	command: string;
-	created: number;
-	ports: ContainerPort[];
-	labels: Record<string, string>;
-	state: string;
-	status: string;
-	hostConfig: ContainerHostConfig;
-	networkSettings: ContainerNetworkSettings;
-	mounts: ContainerMount[];
-	iconLightUrl?: string;
-	iconDarkUrl?: string;
-	updateInfo?: ImageUpdateInfo;
-	redeployDisabled?: boolean;
-	hidden?: boolean;
-	resourceSample?: ContainerResourceSample;
-}
+export type ContainerSummary = WithFields<
+	API.ContainerSummary,
+	{ resourceSample?: ContainerResourceSample }
+>;
 
 export const ContainerSummary = {
 	make(
@@ -39,6 +24,7 @@ export const ContainerSummary = {
 	): ContainerSummary {
 		return {
 			...init,
+			autoUpdateEnabled: init.autoUpdateEnabled ?? false,
 			names: init.names ?? [],
 			command: init.command ?? '',
 			created: init.created ?? 0,
@@ -71,6 +57,9 @@ export const ContainerSummary = {
 			updateInfo: D.optNested(o, 'updateInfo', D.cast<ImageUpdateInfo>),
 			redeployDisabled: D.optBoolean(o, 'redeployDisabled'),
 			hidden: D.optBoolean(o, 'hidden'),
+			autoUpdateEnabled: D.optBoolean(o, 'autoUpdateEnabled') ?? false,
+			autoUpdateInclude: D.optBoolean(o, 'autoUpdateInclude'),
+			updateStrategy: D.optString(o, 'updateStrategy') as ContainerSummary['updateStrategy'],
 			resourceSample: D.attempt(() =>
 				D.optNested(o, 'resourceSample', ContainerResourceSample.decode)
 			)
@@ -86,12 +75,10 @@ export const ContainerResourceSort = {
 	allCases: ['cpuUsage', 'memoryUsage'] as const
 } as const;
 
-export interface ContainerResourceSample {
-	cpuPercent: number;
-	memoryUsageBytes: number;
-	memoryLimitBytes: number;
-	sampleTime?: ISODateString;
-}
+export type ContainerResourceSample = MissingOnOlderServers<
+	API.ContainerResourceSample,
+	'blockReadBytes' | 'blockWriteBytes' | 'networkRxBytes' | 'networkTxBytes' | 'pids' | 'sampleTime'
+>;
 
 function optValidDate(o: RawObject, key: string): ISODateString | undefined {
 	const value = D.optString(o, key);
@@ -104,7 +91,7 @@ function optValidDate(o: RawObject, key: string): ISODateString | undefined {
 export const ContainerResourceSample = {
 	make(this: void, init: Partial<ContainerResourceSample> = {}): ContainerResourceSample {
 		return {
-			cpuPercent: init.cpuPercent ?? 0,
+			cpuPercent: init.cpuPercent,
 			memoryUsageBytes: init.memoryUsageBytes ?? 0,
 			memoryLimitBytes: init.memoryLimitBytes ?? 0,
 			sampleTime: init.sampleTime
@@ -119,18 +106,25 @@ export const ContainerResourceSample = {
 	decode(this: void, raw: unknown): ContainerResourceSample {
 		const o = D.object(raw, 'ContainerResourceSample');
 		return {
-			cpuPercent: D.number(o, 'cpuPercent'),
+			cpuPercent: D.optNumber(o, 'cpuPercent'),
 			memoryUsageBytes: D.int(o, 'memoryUsageBytes'),
 			memoryLimitBytes: D.int(o, 'memoryLimitBytes'),
-			sampleTime: D.attempt(() => optValidDate(o, 'sampleTime'))
+			sampleTime: D.attempt(() => optValidDate(o, 'sampleTime')),
+			networkRxBytesPerSecond: D.optNumber(o, 'networkRxBytesPerSecond'),
+			networkTxBytesPerSecond: D.optNumber(o, 'networkTxBytesPerSecond'),
+			networkRxBytes: D.optNumber(o, 'networkRxBytes'),
+			networkTxBytes: D.optNumber(o, 'networkTxBytes'),
+			blockReadBytes: D.optNumber(o, 'blockReadBytes'),
+			blockWriteBytes: D.optNumber(o, 'blockWriteBytes'),
+			pids: D.optNumber(o, 'pids')
 		};
 	}
 } as const;
 
-export interface ContainerSummaryGroup {
-	groupName: string;
-	items: ContainerSummary[];
-}
+export type ContainerSummaryGroup = WithFields<
+	API.ContainerSummaryGroup,
+	{ items: ContainerSummary[] }
+>;
 
 export const ContainerSummaryGroup = {
 	make(
@@ -159,13 +153,10 @@ export function decodeLossyContainerSummaryArray(raw: unknown): ContainerSummary
 	return elements;
 }
 
-export interface ContainerStatusCounts {
-	runningContainers: number;
-	stoppedContainers: number;
-	totalContainers: number;
-	unhealthyContainers?: number;
-	updatesAvailable?: number;
-}
+export type ContainerStatusCounts = MissingOnOlderServers<
+	API.ContainerStatusCounts,
+	'unhealthyContainers' | 'updatesAvailable'
+>;
 
 export const ContainerStatusCounts = {
 	make(init: Partial<ContainerStatusCounts> = {}): ContainerStatusCounts {
@@ -179,14 +170,7 @@ export const ContainerStatusCounts = {
 	}
 } as const;
 
-export interface ContainerActionResult {
-	started?: string[];
-	stopped?: string[];
-	failed?: string[];
-	success: boolean;
-	errors?: string[];
-	activityID?: string;
-}
+export type ContainerActionResult = API.ContainerActionResult;
 
 export const ContainerActionResult = {
 	make(init: Partial<ContainerActionResult> = {}): ContainerActionResult {
@@ -201,7 +185,7 @@ export const ContainerActionResult = {
 			failed: D.optArray(o, 'failed', D.str),
 			success: D.boolean(o, 'success'),
 			errors: D.optArray(o, 'errors', D.str),
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 
@@ -212,15 +196,9 @@ export const ContainerActionResult = {
 			failed: value.failed,
 			success: value.success,
 			errors: value.errors,
-			activityId: value.activityID
+			activityId: value.activityId
 		};
 	}
 } as const;
 
-export interface ContainerCreated {
-	id: string;
-	name: string;
-	image: string;
-	status: string;
-	created: string;
-}
+export type ContainerCreated = API.ContainerCreated;

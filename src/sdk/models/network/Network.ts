@@ -1,22 +1,11 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields } from '../base/compat';
 import type { PaginationResponse } from '../base/pagination';
 import { D } from '../base/decoding';
 import { JSONValue, type JSONObject } from '../../types/json';
 import type { NetworkPeer, NetworkServiceAttachment } from './NetworkDetailTypes';
 
-const jsonValue = (raw: unknown): JSONValue => (raw ?? null) as JSONValue;
-
-export interface NetworkSummary {
-	id: string;
-	name: string;
-	driver: string;
-	scope: string;
-	created: ISODateString;
-	options: Record<string, string>;
-	labels: Record<string, string>;
-	inUse: boolean;
-	isDefault: boolean;
-}
+export type NetworkSummary = API.NetworkSummary;
 
 export const NetworkSummary = {
 	make(
@@ -29,7 +18,8 @@ export const NetworkSummary = {
 			options: init.options ?? {},
 			labels: init.labels ?? {},
 			inUse: init.inUse ?? false,
-			isDefault: init.isDefault ?? false
+			isDefault: init.isDefault ?? false,
+			ipam: init.ipam ?? {}
 		};
 	},
 	decode(this: void, raw: unknown): NetworkSummary {
@@ -43,38 +33,19 @@ export const NetworkSummary = {
 			options: D.optRecord(o, 'options', D.str) ?? {},
 			labels: D.optRecord(o, 'labels', D.str) ?? {},
 			inUse: D.boolean(o, 'inUse'),
-			isDefault: D.boolean(o, 'isDefault')
+			isDefault: D.boolean(o, 'isDefault'),
+			ipam: D.optNested(o, 'ipam', D.cast<NetworkIPAM>) ?? {}
 		};
 	}
 } as const;
 
-export interface NetworkUsageCounts {
-	inuse: number;
-	unused: number;
-	total: number;
-}
+export type NetworkUsageCounts = API.NetworkUsageCounts;
 
-export interface IPAMConfig {
-	subnet?: string;
-	gateway?: string;
-	ipRange?: string;
-	auxAddress?: Record<string, string>;
-}
+export type NetworkIPAMConfig = API.NetworkIPAMConfig;
 
-export interface IPAM {
-	driver?: string;
-	options?: Record<string, string>;
-	config?: IPAMConfig[];
-}
+export type NetworkIPAM = API.NetworkIPAM;
 
-export interface NetworkContainerEndpoint {
-	id: string;
-	name: string;
-	endpointId: string;
-	ipv4Address: string;
-	ipv6Address: string;
-	macAddress: string;
-}
+export type NetworkContainerEndpoint = API.NetworkContainerEndpoint;
 
 export const NetworkContainerEndpoint = {
 	make(
@@ -90,27 +61,7 @@ export const NetworkContainerEndpoint = {
 	}
 } as const;
 
-export interface NetworkInspect {
-	id: string;
-	name: string;
-	driver: string;
-	scope: string;
-	created: ISODateString;
-	enableIPv4: boolean;
-	enableIPv6: boolean;
-	ipam: IPAM;
-	internal: boolean;
-	attachable: boolean;
-	ingress: boolean;
-	configFrom?: Record<string, JSONValue>;
-	configOnly: boolean;
-	containers: Record<string, JSONValue>;
-	options: Record<string, string>;
-	labels: Record<string, string>;
-	peers?: JSONValue[];
-	services?: Record<string, JSONValue>;
-	containersList: NetworkContainerEndpoint[];
-}
+export type NetworkInspect = API.NetworkInspect;
 
 function stringInternal(object: JSONObject, keys: string[]): string | undefined {
 	for (const key of keys) {
@@ -143,6 +94,7 @@ export const NetworkInspect = {
 			internal: init.internal ?? false,
 			attachable: init.attachable ?? false,
 			ingress: init.ingress ?? false,
+			configFrom: init.configFrom ?? { Network: '' },
 			configOnly: init.configOnly ?? false,
 			containers: init.containers ?? {},
 			options: init.options ?? {},
@@ -160,17 +112,17 @@ export const NetworkInspect = {
 			created: D.string(o, 'created'),
 			enableIPv4: D.boolean(o, 'enableIPv4'),
 			enableIPv6: D.boolean(o, 'enableIPv6'),
-			ipam: D.nested(o, 'ipam', (v) => D.cast<IPAM>(D.object(v, 'IPAM'))),
+			ipam: D.nested(o, 'ipam', (v) => D.cast<NetworkIPAM>(D.object(v, 'IPAM'))),
 			internal: D.boolean(o, 'internal'),
 			attachable: D.boolean(o, 'attachable'),
 			ingress: D.boolean(o, 'ingress'),
-			configFrom: D.optRecord(o, 'configFrom', jsonValue),
+			configFrom: o['configFrom'] as NetworkInspect['configFrom'],
 			configOnly: D.boolean(o, 'configOnly'),
-			containers: D.optRecord(o, 'containers', jsonValue) ?? {},
+			containers: D.optRecord(o, 'containers', D.cast<API.EndpointResource>) ?? {},
 			options: D.optRecord(o, 'options', D.str) ?? {},
 			labels: D.optRecord(o, 'labels', D.str) ?? {},
-			peers: D.optArray(o, 'peers', jsonValue),
-			services: D.optRecord(o, 'services', jsonValue),
+			peers: D.optArray(o, 'peers', D.cast<API.PeerInfo>),
+			services: D.optRecord(o, 'services', D.cast<API.ServiceInfo>),
 			containersList: D.array(o, 'containersList', D.cast<NetworkContainerEndpoint>)
 		};
 	},
@@ -204,22 +156,9 @@ export const NetworkInspect = {
 	}
 } as const;
 
-export interface NetworkCreateOptions {
-	driver?: string;
-	checkDuplicate?: boolean;
-	internal?: boolean;
-	attachable?: boolean;
-	ingress?: boolean;
-	ipam?: IPAM;
-	enableIPv6?: boolean;
-	options?: Record<string, string>;
-	labels?: Record<string, string>;
-}
+export type NetworkCreateOptions = API.NetworkCreateOptions;
 
-export interface NetworkCreateRequest {
-	name: string;
-	options: NetworkCreateOptions;
-}
+export type NetworkCreateRequest = RequiredFields<API.Network, 'name' | 'options'>;
 
 export const NetworkCreateRequest = {
 	make(init: { name: string; options?: NetworkCreateOptions }): NetworkCreateRequest {
@@ -227,11 +166,7 @@ export const NetworkCreateRequest = {
 	}
 } as const;
 
-export interface NetworkCreateResponse {
-	id: string;
-	warning?: string;
-	activityID?: string;
-}
+export type NetworkCreateResponse = API.NetworkCreateResponse;
 
 export const NetworkCreateResponse = {
 	decode(this: void, raw: unknown): NetworkCreateResponse {
@@ -239,19 +174,15 @@ export const NetworkCreateResponse = {
 		return {
 			id: D.string(o, 'id'),
 			warning: D.optString(o, 'warning'),
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 	encode(this: void, value: NetworkCreateResponse): Record<string, unknown> {
-		return { id: value.id, warning: value.warning, activityId: value.activityID };
+		return { id: value.id, warning: value.warning, activityId: value.activityId };
 	}
 } as const;
 
-export interface NetworkPruneReport {
-	networksDeleted: string[];
-	spaceReclaimed: number;
-	activityID?: string;
-}
+export type NetworkPruneReport = API.NetworkPruneReport;
 
 export const NetworkPruneReport = {
 	decode(this: void, raw: unknown): NetworkPruneReport {
@@ -259,14 +190,14 @@ export const NetworkPruneReport = {
 		return {
 			networksDeleted: D.array(o, 'networksDeleted', D.str),
 			spaceReclaimed: D.number(o, 'spaceReclaimed'),
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 	encode(this: void, value: NetworkPruneReport): Record<string, unknown> {
 		return {
 			networksDeleted: value.networksDeleted,
 			spaceReclaimed: value.spaceReclaimed,
-			activityId: value.activityID
+			activityId: value.activityId
 		};
 	}
 } as const;

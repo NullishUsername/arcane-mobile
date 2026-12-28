@@ -1,3 +1,4 @@
+import type * as API from '@getarcaneapp/types';
 import { D } from '../base/decoding';
 
 export type ProjectTransferMode = 'copy' | 'move';
@@ -6,51 +7,24 @@ export type ProjectTransferSeverity = 'error' | 'warning' | (string & {});
 
 export type ProjectTransferResourceKind = 'volume' | 'network';
 
-export interface ProjectTransferRequest {
-	targetEnvironmentId: string;
-	mode: ProjectTransferMode;
-	name: string;
-	includeVolumes: boolean;
-	start: boolean;
-}
+export type ProjectTransferRequest = API.ProjectTransferRequest;
 
-export interface ProjectTransferCheck {
-	code: string;
-	severity: ProjectTransferSeverity;
-	message: string;
-	resource?: string;
-}
+export type ProjectTransferCheck = API.ProjectTransferCheck;
 
-export interface ProjectTransferVolume {
-	key: string;
-	sourceName: string;
-	targetName: string;
-}
+export type ProjectTransferVolume = API.ProjectTransferVolume;
 
-export interface ProjectTransferPreflight {
-	projectName: string;
-	volumes: ProjectTransferVolume[];
-	checks: ProjectTransferCheck[];
-	sourceRunning: boolean;
-	allowed: boolean;
-}
+export type ProjectTransferPreflight = API.ProjectTransferPreflight;
 
-export interface ProjectTransferResource {
-	targetEnvironmentId: string;
-	kind: ProjectTransferResourceKind;
-	name: string;
-}
+export type ProjectTransferResource = API.ProjectTransferResource;
 
-export interface ProjectTransferStarted {
-	activityID: string;
-}
+export type ProjectTransferStarted = API.ProjectTransferStarted;
 
 export const ProjectTransferCheck = {
 	decode(this: void, raw: unknown): ProjectTransferCheck {
 		const o = D.object(raw, 'ProjectTransferCheck');
 		return {
 			code: D.optString(o, 'code') ?? '',
-			severity: D.optString(o, 'severity') ?? 'warning',
+			severity: (D.optString(o, 'severity') ?? 'warning') as ProjectTransferCheck['severity'],
 			message: D.optString(o, 'message') ?? '',
 			resource: D.optString(o, 'resource')
 		};
@@ -84,6 +58,6 @@ export const ProjectTransferPreflight = {
 export const ProjectTransferStarted = {
 	decode(this: void, raw: unknown): ProjectTransferStarted {
 		const o = D.object(raw, 'ProjectTransferStarted');
-		return { activityID: D.optString(o, 'activityId') ?? '' };
+		return { activityId: D.optString(o, 'activityId') ?? '' };
 	}
 } as const;

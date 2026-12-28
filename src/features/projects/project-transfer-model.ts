@@ -25,13 +25,13 @@ export const transferTargetPermissions = [
 
 export function projectTransferTargets<Environment extends TransferEnvironment>(
 	environments: readonly Environment[],
-	sourceEnvironmentID: string,
+	sourceEnvironmentId: string,
 	can: PermissionCheck
 ): Environment[] {
 	return environments.filter(
 		(environment) =>
 			environment.enabled &&
-			environment.id !== sourceEnvironmentID &&
+			environment.id !== sourceEnvironmentId &&
 			environment.status.trim().toLowerCase() === 'online' &&
 			transferTargetPermissions.every((perm) => can(perm, environment.id))
 	);

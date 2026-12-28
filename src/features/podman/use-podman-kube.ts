@@ -47,8 +47,8 @@ async function downKube(environmentID: EnvironmentID, request: KubeDownRequest) 
 	if (!client) return undefined;
 	const report = await client.podman.kubeDown({ request, envID: environmentID });
 	podmanChanged(environmentID);
-	showToast(Toasts.success(`Removed ${plural(report.removed.length, 'pod')}`));
-	return report.removed.map((id) => `Removed pod ${id.slice(0, 12)}`);
+	showToast(Toasts.success(`Removed ${plural(report.rmReport.length, 'pod')}`));
+	return report.rmReport.map(({ id }) => `Removed pod ${id.slice(0, 12)}`);
 }
 
 export function usePodmanKube() {

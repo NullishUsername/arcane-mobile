@@ -1,20 +1,8 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, RequiredFields, WithFields } from '../base/compat';
 import { D } from '../base/decoding';
 
-export interface ContainerRegistry {
-	id: string;
-	url: string;
-	username: string;
-	description?: string;
-	insecure: boolean;
-	enabled: boolean;
-	registryType: string;
-	awsAccessKeyId?: string;
-	awsRegion?: string;
-	repositoryNames: string[];
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-}
+export type ContainerRegistry = MissingOnOlderServers<API.ContainerRegistry, 'host' | 'namespace'>;
 
 export const ContainerRegistry = {
 	make(
@@ -43,72 +31,18 @@ export const ContainerRegistry = {
 	}
 } as const;
 
-export interface CreateContainerRegistry {
-	url: string;
-	username?: string;
-	token?: string;
-	description?: string;
-	insecure?: boolean;
-	enabled?: boolean;
-	registryType?: string;
-	awsAccessKeyId?: string;
-	awsSecretAccessKey?: string;
-	awsRegion?: string;
-	repositoryNames?: string[];
-}
+export type CreateContainerRegistry = RequiredFields<API.ContainerRegistryBody, 'url'>;
 
-export interface UpdateContainerRegistry {
-	url?: string;
-	username?: string;
-	token?: string;
-	description?: string;
-	insecure?: boolean;
-	enabled?: boolean;
-	registryType?: string;
-	awsAccessKeyId?: string;
-	awsSecretAccessKey?: string;
-	awsRegion?: string;
-	repositoryNames?: string[];
-}
+export type UpdateContainerRegistry = API.ContainerRegistryBody;
 
-export interface ContainerRegistryPullUsageResponse {
-	registries: ContainerRegistryPullUsage[];
-}
+export type ContainerRegistryPullUsageResponse = API.ContainerRegistryPullUsageResponse;
 
-export interface ContainerRegistryPullUsage {
-	registryId: string;
-	provider: string;
-	registry: string;
-	displayName: string;
-	repository?: string;
-	limit?: number;
-	remaining?: number;
-	used?: number;
-	windowSeconds?: number;
-	observedPulls: number;
-	authMethod: string;
-	authUsername?: string;
-	source?: string;
-	checkedAt: ISODateString;
-	error?: string;
-}
+export type ContainerRegistryPullUsage = API.ContainerRegistryPullUsage;
 
-export interface ContainerRegistrySync {
-	id: string;
-	url: string;
-	username: string;
-	token: string;
-	description?: string;
-	insecure: boolean;
-	enabled: boolean;
-	registryType: string;
-	awsAccessKeyId?: string;
-	awsSecretAccessKey?: string;
-	awsRegion?: string;
-	repositoryNames?: string[];
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-}
+export type ContainerRegistrySync = MissingOnOlderServers<
+	API.ContainerRegistrySync,
+	'repositoryNames'
+>;
 
 export const ContainerRegistrySync = {
 	decode(this: void, raw: unknown): ContainerRegistrySync {
@@ -153,9 +87,10 @@ export const ContainerRegistrySync = {
 	}
 } as const;
 
-export interface ContainerRegistrySyncRequest {
-	registries: ContainerRegistrySync[];
-}
+export type ContainerRegistrySyncRequest = WithFields<
+	API.ContainerRegistrySyncRequest,
+	{ registries: ContainerRegistrySync[] }
+>;
 
 export const ContainerRegistrySyncRequest = {
 	decode(raw: unknown): ContainerRegistrySyncRequest {
@@ -168,9 +103,4 @@ export const ContainerRegistrySyncRequest = {
 	}
 } as const;
 
-export interface ContainerRegistryCredential {
-	url: string;
-	username: string;
-	token: string;
-	enabled: boolean;
-}
+export type ContainerRegistryCredential = API.ContainerRegistryCredential;

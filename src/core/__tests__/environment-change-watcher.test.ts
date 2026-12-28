@@ -7,8 +7,8 @@ import { useResourceMutationStore } from '@/stores/resource-mutation-store';
 
 const ids = Array.from({ length: 50 }, (_, i) => String(i));
 const frame = (revision: number) => ({
-	changes: ids.map((environmentID) => ({
-		environmentID,
+	changes: ids.map((environmentId) => ({
+		environmentId,
 		epoch: 'same',
 		kinds: { container: revision, image_update: revision, lifecycle: revision }
 	}))

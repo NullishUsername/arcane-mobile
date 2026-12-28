@@ -1,54 +1,19 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields } from '../base/compat';
 
-export interface FederatedCredential {
-	id: string;
-	name: string;
-	description?: string;
-	enabled: boolean;
-	issuerUrl: string;
-	audiences: string[];
-	subjectClaim: string;
-	subjectMatch: string;
-	matchType: string;
-	roleId: string;
-	environmentId?: string;
-	tokenTtlSeconds: number;
-	expiresAt?: ISODateString;
-	identityUserId: string;
-	lastUsedAt?: ISODateString;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-	serviceUsername?: string;
-	roleName?: string;
-	environmentName?: string;
-}
+export type FederatedCredential = API.FederatedCredential;
 
-export interface CreateFederatedCredential {
-	name: string;
-	description?: string;
-	enabled: boolean;
-	issuerUrl: string;
-	audiences: string[];
-	subjectClaim: string;
-	subjectMatch: string;
-	matchType: string;
-	roleId: string;
-	environmentId?: string;
-	tokenTtlSeconds: number;
-	expiresAt?: ISODateString;
-}
+export type CreateFederatedCredential = RequiredFields<
+	API.FederatedCredentialBody,
+	| 'audiences'
+	| 'enabled'
+	| 'issuerUrl'
+	| 'matchType'
+	| 'name'
+	| 'roleId'
+	| 'subjectClaim'
+	| 'subjectMatch'
+	| 'tokenTtlSeconds'
+>;
 
-export interface UpdateFederatedCredential {
-	name?: string;
-	description?: string;
-	enabled?: boolean;
-	issuerUrl?: string;
-	audiences?: string[];
-	subjectClaim?: string;
-	subjectMatch?: string;
-	matchType?: string;
-	roleId?: string;
-	environmentId?: string;
-	tokenTtlSeconds?: number;
-	expiresAt?: ISODateString;
-}
+export type UpdateFederatedCredential = API.FederatedCredentialBody;

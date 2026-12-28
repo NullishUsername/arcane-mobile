@@ -104,7 +104,7 @@ describe('secret providers', () => {
 	it('encodes inputs with server key names and omits unset fields', () => {
 		const body = JSON.parse(
 			JSON.stringify(
-				SecretProviderInput.encode({ presetID: 'vault', environmentIDs: ['e1'], enabled: false })
+				SecretProviderInput.encode({ presetId: 'vault', environmentIds: ['e1'], enabled: false })
 			)
 		) as Record<string, unknown>;
 		expect(body).toEqual({ presetId: 'vault', environmentIds: ['e1'], enabled: false });
@@ -123,7 +123,7 @@ describe('secret providers', () => {
 		});
 		expect(preset.definition.inputs[0]).toMatchObject({
 			key: 'project',
-			defaultValue: 'x',
+			default: 'x',
 			when: { mode: 'a' },
 			options: []
 		});
@@ -136,6 +136,6 @@ describe('secret providers', () => {
 			syncResults: [{ environmentId: 'e1', status: 'error', error: 'boom' }]
 		});
 		expect(response.provider).toBeUndefined();
-		expect(response.syncResults[0]?.environmentID).toBe('e1');
+		expect(response.syncResults[0]?.environmentId).toBe('e1');
 	});
 });

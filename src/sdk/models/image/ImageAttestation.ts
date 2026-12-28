@@ -1,21 +1,8 @@
-import type { JSONValue } from '../../types/json';
+import type * as API from '@getarcaneapp/types';
 
-export interface ImageAttestationSubject {
-	name: string;
-	digest: Record<string, string>;
-}
+export type ImageAttestationSubject = API.ImageAttestationSubject;
 
-export interface ImageAttestation {
-	digest: string;
-	mediaType: string;
-	artifactType?: string;
-	predicateType: string;
-	statementType?: string;
-	subject?: ImageAttestationSubject[];
-	platform?: string;
-	size: number;
-	statement?: JSONValue;
-}
+export type ImageAttestation = API.ImageAttestation;
 
 export const ImageAttestation = {
 	id(value: ImageAttestation): string {
@@ -23,9 +10,4 @@ export const ImageAttestation = {
 	}
 } as const;
 
-export interface ImageAttestationList {
-	imageRef: string;
-	subjectDigest: string;
-	platform?: string;
-	attestations: ImageAttestation[];
-}
+export type ImageAttestationList = API.ImageAttestationList;

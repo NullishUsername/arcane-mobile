@@ -49,7 +49,7 @@ export function PortDetailScreen() {
 							<Value label="Exposure" value="Internal only" />
 						)}
 						<Value label="Container Port" value={String(port.containerPort)} />
-						<Value label="Protocol" value={port.protocolName.toUpperCase()} />
+						<Value label="Protocol" value={port.protocol.toUpperCase()} />
 						<Value label="Published" value={port.isPublished ? 'Yes' : 'No'} />
 					</Section>
 					<Section title="Container">

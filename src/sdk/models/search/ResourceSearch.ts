@@ -1,3 +1,4 @@
+import type * as API from '@getarcaneapp/types';
 import { D, decodeArray, object } from '../base/decoding';
 import type { EnvironmentFailure } from '../../pagination/PaginatedResponse';
 
@@ -31,16 +32,7 @@ export type ResourceSearchType =
 	| 'api-key'
 	| (string & {});
 
-export interface ResourceSearchResult {
-	type: ResourceSearchType;
-	id: string;
-	name: string;
-	detail?: string;
-	environmentId?: string;
-	targetType?: string;
-	targetId?: string;
-	createdAt?: string;
-}
+export type ResourceSearchResult = API.ResourceSearchResult;
 
 export interface ResourceSearchResponse {
 	results: ResourceSearchResult[];

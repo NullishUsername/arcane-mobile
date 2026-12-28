@@ -1,3 +1,5 @@
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields, MissingOnOlderServers, WithFields } from '../base/compat';
 import { D } from '../base/decoding';
 import { User } from '../user/User';
 
@@ -11,18 +13,15 @@ export const PermissionResourceScope = {
 	}
 } as const;
 
-export interface PermissionsManifest {
-	resources: PermissionResource[];
-	presets: PermissionPreset[];
-	accessSurfaces: AccessSurface[];
-}
+export type PermissionsManifest = WithFields<
+	API.PermissionsManifest,
+	{ resources: PermissionResource[]; presets: PermissionPreset[]; accessSurfaces: AccessSurface[] }
+>;
 
-export interface PermissionResource {
-	key: string;
-	label: string;
-	scope: string;
-	actions: PermissionAction[];
-}
+export type PermissionResource = WithFields<
+	MissingOnOlderServers<API.PermissionResource, 'description'>,
+	{ actions: PermissionAction[] }
+>;
 
 export const PermissionResource = {
 	decode(this: void, raw: unknown): PermissionResource {
@@ -30,7 +29,8 @@ export const PermissionResource = {
 		return {
 			key: D.string(o, 'key'),
 			label: D.string(o, 'label'),
-			scope: D.string(o, 'scope'),
+			description: D.optString(o, 'description'),
+			scope: D.string(o, 'scope') as PermissionResource['scope'],
 			actions: D.array(o, 'actions', PermissionAction.decode)
 		};
 	},
@@ -44,13 +44,7 @@ export const PermissionResource = {
 	}
 } as const;
 
-export interface PermissionAction {
-	key: string;
-	permission: string;
-	label: string;
-	description?: string;
-	requires: string[];
-}
+export type PermissionAction = RequiredFields<API.PermissionAction, 'requires'>;
 
 export const PermissionAction = {
 	make(
@@ -88,12 +82,7 @@ export const PermissionAction = {
 	}
 } as const;
 
-export interface PermissionPreset {
-	key: string;
-	label: string;
-	description?: string;
-	permissions: string[];
-}
+export type PermissionPreset = API.PermissionPreset;
 
 export const PermissionPreset = {
 	make(
@@ -225,18 +214,7 @@ export const AccessSurfaceScopeMode = {
 	}
 } as const;
 
-export interface AccessSurface {
-	id: string;
-	kind: AccessSurfaceKind;
-	url?: string;
-	label: string;
-	accessMode: AccessSurfaceAccessMode;
-	matchMode: AccessSurfaceMatchMode;
-	scopeMode: AccessSurfaceScopeMode;
-	permissions: string[];
-	children: string[];
-	fallbackOrder?: number;
-}
+export type AccessSurface = RequiredFields<API.AccessSurface, 'permissions' | 'children'>;
 
 export const AccessSurface = {
 	make(
@@ -256,12 +234,12 @@ export const AccessSurface = {
 	): AccessSurface {
 		return {
 			id: init.id,
-			kind: init.kind,
+			kind: init.kind as AccessSurface['kind'],
 			url: init.url,
 			label: init.label,
-			accessMode: init.accessMode,
-			matchMode: init.matchMode,
-			scopeMode: init.scopeMode,
+			accessMode: init.accessMode as AccessSurface['accessMode'],
+			matchMode: init.matchMode as AccessSurface['matchMode'],
+			scopeMode: init.scopeMode as AccessSurface['scopeMode'],
 			permissions: init.permissions ?? [],
 			children: init.children ?? [],
 			fallbackOrder: init.fallbackOrder
@@ -272,12 +250,16 @@ export const AccessSurface = {
 		const o = D.object(raw, 'AccessSurface');
 		return {
 			id: D.string(o, 'id'),
-			kind: D.optString(o, 'kind') ?? AccessSurfaceKind.unknown(''),
+			kind: (D.optString(o, 'kind') ?? AccessSurfaceKind.unknown('')) as AccessSurface['kind'],
 			url: D.optString(o, 'url'),
 			label: D.optString(o, 'label') ?? '',
-			accessMode: D.optString(o, 'accessMode') ?? AccessSurfaceAccessMode.unknown(''),
-			matchMode: D.optString(o, 'matchMode') ?? AccessSurfaceMatchMode.unknown(''),
-			scopeMode: AccessSurfaceScopeMode.normalized(D.optString(o, 'scopeMode') ?? ''),
+			accessMode: (D.optString(o, 'accessMode') ??
+				AccessSurfaceAccessMode.unknown('')) as AccessSurface['accessMode'],
+			matchMode: (D.optString(o, 'matchMode') ??
+				AccessSurfaceMatchMode.unknown('')) as AccessSurface['matchMode'],
+			scopeMode: AccessSurfaceScopeMode.normalized(
+				D.optString(o, 'scopeMode') ?? ''
+			) as AccessSurface['scopeMode'],
 			permissions: D.optArray(o, 'permissions', D.str) ?? [],
 			children: D.optArray(o, 'children', D.str) ?? [],
 			fallbackOrder: D.optInt(o, 'fallbackOrder')

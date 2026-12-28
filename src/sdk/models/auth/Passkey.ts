@@ -1,3 +1,4 @@
+import type * as API from '@getarcaneapp/types';
 import type { JSONValue } from '../../types/json';
 import type { ISODateString } from '../base/date';
 
@@ -10,45 +11,15 @@ export interface PasskeyChallenge {
 	expiresAt: ISODateString;
 }
 
-export interface PasskeySummary {
-	id: string;
-	name: string;
-	rpId: string;
-	aaguid?: string;
-	transports?: string[];
-	backupEligible: boolean;
-	backupState: boolean;
-	cloneWarning: boolean;
-	authenticatorAttachment?: string;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-	lastUsedAt?: ISODateString;
-}
+export type PasskeySummary = API.PasskeySummary;
 
-export interface PasskeyCapabilities {
-	passkeyMfaEnabled: boolean;
-	passkeyCount: number;
-	hasLocalPassword: boolean;
-	hasOidcFallback: boolean;
-	canEnrollWithActiveSession: boolean;
-	canDeleteLastPasskey: boolean;
-	requiresStepUp: boolean;
-}
+export type PasskeyCapabilities = API.PasskeyCapabilities;
 
-export interface MFAStatus {
-	enabled: boolean;
-	passkeyCount: number;
-	recoveryCodesRemaining: number;
-}
+export type MFAStatus = API.MFAStatus;
 
-export interface RecoveryCodesResponse {
-	codes: string[];
-}
+export type RecoveryCodesResponse = API.RecoveryCodesResponse;
 
-export interface StepUpGrant {
-	token: string;
-	expiresAt: ISODateString;
-}
+export type StepUpGrant = API.StepUpGrant;
 
 export interface PasskeyFinishRequest {
 	ceremonyId: string;
@@ -56,29 +27,17 @@ export interface PasskeyFinishRequest {
 	name?: string;
 }
 
-export interface MobilePasskeyExchangeRequest {
-	transactionId: string;
-	codeVerifier: string;
-}
+export type MobilePasskeyExchangeRequest = API.MobilePasskeyExchangeBody;
 
-export interface MFAStartRequest {
-	transactionId: string;
-}
+export type MFAStartRequest = API.MfaBeginBody;
 
 export interface MFAFinishRequest {
 	transactionId: string;
 	credential: PasskeyCredential;
 }
 
-export interface RecoveryCodeRequest {
-	transactionId: string;
-	code: string;
-}
+export type RecoveryCodeRequest = API.RecoveryBody;
 
-export interface RenamePasskeyRequest {
-	name: string;
-}
+export type RenamePasskeyRequest = API.RenamePasskeyBody;
 
-export interface PasswordStepUpRequest {
-	password: string;
-}
+export type PasswordStepUpRequest = API.PasswordReauthBody;

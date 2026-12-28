@@ -93,7 +93,7 @@ function ToastCapsule({ toast, inset }: { toast: Toast; inset: number }) {
 	const segments = useSegments() as string[];
 	const tapAction =
 		toast.tapAction ??
-		(toast.activityID !== undefined && segments[0] === '(tabs)'
+		(toast.activityId !== undefined && segments[0] === '(tabs)'
 			? () => router.push(`/(tabs)/${segments[1] ?? '(dashboard)'}/activity-center` as never)
 			: undefined);
 	const accent = useAccentColor();

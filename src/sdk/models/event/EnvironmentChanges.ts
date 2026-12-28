@@ -1,10 +1,7 @@
+import type * as API from '@getarcaneapp/types';
 import { D } from '../base/decoding';
 
-export interface EnvironmentChanges {
-	environmentID: string;
-	epoch: string;
-	kinds: Record<string, number>;
-}
+export type EnvironmentChanges = API.EnvironmentChanges;
 
 export const EnvironmentChanges = {
 	decode(this: void, raw: unknown): EnvironmentChanges {
@@ -17,7 +14,7 @@ export const EnvironmentChanges = {
 			}
 		}
 		return {
-			environmentID: D.string(o, 'environmentId'),
+			environmentId: D.string(o, 'environmentId'),
 			epoch: D.optString(o, 'epoch') ?? '',
 			kinds
 		};

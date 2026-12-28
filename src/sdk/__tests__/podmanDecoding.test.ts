@@ -116,7 +116,7 @@ describe('PodInspect.decode', () => {
 				memoryLimit: 0
 			})
 		);
-		assert.deepEqual(inspect.networks, ['podman']);
+		assert.deepEqual(inspect.infraConfig?.networks, ['podman']);
 		assert.deepEqual(inspect.sharedNamespaces, []);
 		assert.equal(inspect.memoryLimit, undefined);
 		assert.equal(inspect.containers.length, 2);
@@ -245,16 +245,16 @@ describe('Kube reports', () => {
 		const report = KubeDownReport.decode(
 			parse({ stopReport: [{ id: 'a' }], rmReport: [{ id: 'a' }, { id: 'b' }] })
 		);
-		assert.deepEqual(report, { stopped: ['a'], removed: ['a', 'b'] });
+		assert.deepEqual(report, { stopReport: [{ id: 'a' }], rmReport: [{ id: 'a' }, { id: 'b' }] });
 		assert.deepEqual(KubeDownReport.decode(parse({ stopReport: null, rmReport: null })), {
-			stopped: [],
-			removed: []
+			stopReport: [],
+			rmReport: []
 		});
 	});
 });
 
 describe('PodmanSecret.decode', () => {
-	it('flattens the spec', () => {
+	it('decodes the spec', () => {
 		const secret = PodmanSecret.decode(
 			parse({
 				id: 'f00dfeedbeefcafe1234',
@@ -263,15 +263,15 @@ describe('PodmanSecret.decode', () => {
 				spec: { name: 'db_password', driver: { name: 'file' }, labels: { app: 'db' } }
 			})
 		);
-		assert.equal(secret.name, 'db_password');
-		assert.equal(secret.driver, 'file');
-		assert.deepEqual(secret.labels, { app: 'db' });
+		assert.equal(secret.spec.name, 'db_password');
+		assert.equal(secret.spec.driver.name, 'file');
+		assert.deepEqual(secret.spec.labels, { app: 'db' });
 	});
 
 	it('falls back to the short ID and file driver', () => {
 		const secret = PodmanSecret.decode(parse({ id: 'f00dfeedbeefcafe1234', spec: {} }));
-		assert.equal(secret.name, 'f00dfeedbeef');
-		assert.equal(secret.driver, 'file');
+		assert.equal(secret.spec.name, 'f00dfeedbeef');
+		assert.equal(secret.spec.driver.name, 'file');
 	});
 });
 

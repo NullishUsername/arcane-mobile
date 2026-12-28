@@ -1,12 +1,10 @@
+import type * as API from '@getarcaneapp/types';
 import type { JSONValue } from '../../types/json';
 import type { ISODateString } from '../base/date';
 import { D, DecodingError } from '../base/decoding';
 import { User } from '../user/User';
 
-export interface LoginRequest {
-	username: string;
-	password: string;
-}
+export type LoginRequest = API.AuthLogin;
 
 export interface LoginResponse {
 	token: string;
@@ -27,12 +25,7 @@ export const LoginResponse = {
 	}
 } as const;
 
-export interface MFAChallenge {
-	transactionId: string;
-	method: string;
-	options: Record<string, JSONValue>;
-	expiresAt: ISODateString;
-}
+export type MFAChallenge = API.MFAChallenge;
 
 export const MFAChallenge = {
 	decode(this: void, raw: unknown): MFAChallenge {
@@ -101,11 +94,7 @@ export interface RefreshRequest {
 	refreshToken: string;
 }
 
-export interface TokenRefreshResponse {
-	token: string;
-	refreshToken: string;
-	expiresAt: ISODateString;
-}
+export type TokenRefreshResponse = API.TokenRefreshResponse;
 
 export const TokenRefreshResponse = {
 	decode(raw: unknown): TokenRefreshResponse {
@@ -118,12 +107,6 @@ export const TokenRefreshResponse = {
 	}
 } as const;
 
-export interface PasswordChange {
-	currentPassword: string;
-	newPassword: string;
-}
+export type PasswordChange = API.PasswordChange;
 
-export interface AutoLoginConfig {
-	enabled: boolean;
-	username: string;
-}
+export type AutoLoginConfig = API.AutoLoginConfig;

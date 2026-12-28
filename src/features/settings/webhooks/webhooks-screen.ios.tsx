@@ -44,7 +44,7 @@ import {
 	webhookIcon,
 	type WebhooksModel
 } from './use-webhooks';
-import { webhookOwner, webhookTargetSummary } from './webhook-models';
+import { webhookTargetSummary } from './webhook-models';
 
 const tertiary = { type: 'hierarchical', style: 'tertiary' } as const;
 
@@ -53,7 +53,6 @@ function WebhookRow({ webhook }: { webhook: Webhook }) {
 	const secondary = secondaryHex[isDark ? 'dark' : 'light'];
 	const triggered = webhook.lastTriggeredAt ? relativeStyle(webhook.lastTriggeredAt) : undefined;
 	const target = webhookTargetSummary(webhook);
-	const owner = webhookOwner(webhook);
 	return (
 		<VStack
 			alignment="leading"
@@ -105,11 +104,6 @@ function WebhookRow({ webhook }: { webhook: Webhook }) {
 					{target}
 				</Text>
 			) : null}
-			{owner ? (
-				<Text modifiers={[font({ textStyle: 'caption2' }), foregroundStyle(tertiary)]}>
-					{owner}
-				</Text>
-			) : null}
 			<HStack>
 				<Text
 					modifiers={[
@@ -131,7 +125,6 @@ function WebhookRow({ webhook }: { webhook: Webhook }) {
 function WebhookPreview({ webhook }: { webhook: Webhook }) {
 	const isDark = useIsDark();
 	const target = webhookTargetSummary(webhook);
-	const owner = webhookOwner(webhook);
 	return (
 		<RowPreviewCard
 			icon={webhookIcon(webhook.targetType)}
@@ -147,8 +140,7 @@ function WebhookPreview({ webhook }: { webhook: Webhook }) {
 			details={[
 				...(target ? [{ icon: 'scope', label: 'Target', value: target }] : []),
 				{ icon: 'arrow.right.circle', label: 'Action', value: capitalized(webhook.actionType) },
-				{ icon: 'key', label: 'Token', value: `${webhook.tokenPrefix}…` },
-				...(owner ? [{ icon: 'person', label: 'Owner', value: owner }] : [])
+				{ icon: 'key', label: 'Token', value: `${webhook.tokenPrefix}…` }
 			]}
 		/>
 	);

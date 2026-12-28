@@ -1,11 +1,8 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, WithFields } from '../base/compat';
 import { D } from '../base/decoding';
 
-export interface UpgradeCheckResult {
-	canUpgrade: boolean;
-	error: boolean;
-	message: string;
-}
+export type UpgradeCheckResult = API.UpgradeCheckResult;
 
 export type EnvironmentUpdateJobStatus =
 	| 'running'
@@ -74,19 +71,10 @@ export const EnvironmentUpdateResultStatus = {
 	}
 } as const;
 
-export interface EnvironmentUpdateResult {
-	environmentId: string;
-	environmentName: string;
-	status: EnvironmentUpdateResultStatus;
-	fromVersion?: string;
-	fromDigest?: string;
-	toVersion?: string;
-	error?: string;
-	stage?: EnvironmentUpdateStage;
-	stageStartedAt?: ISODateString;
-	percent?: number;
-	logs?: string[];
-}
+export type EnvironmentUpdateResult = WithFields<
+	MissingOnOlderServers<API.UpgradeJobResult, 'percent'>,
+	{ status: EnvironmentUpdateResultStatus }
+>;
 
 export type EnvironmentUpdateStage =
 	| 'checking'
@@ -133,7 +121,7 @@ export const EnvironmentUpdateResult = {
 			fromDigest: D.optString(o, 'fromDigest'),
 			toVersion: D.optString(o, 'toVersion'),
 			error: D.optString(o, 'error'),
-			stage: D.optString(o, 'stage'),
+			stage: D.optString(o, 'stage') as EnvironmentUpdateResult['stage'],
 			stageStartedAt: D.optString(o, 'stageStartedAt'),
 			percent: D.optInt(o, 'percent'),
 			logs: D.optArray(o, 'logs', D.str)
@@ -141,20 +129,18 @@ export const EnvironmentUpdateResult = {
 	}
 } as const;
 
-export interface EnvironmentUpdateJob {
-	id: string;
-	createdAt?: ISODateString;
-	updatedAt?: ISODateString;
-	status: EnvironmentUpdateJobStatus;
-	userId?: string;
-	username?: string;
-	managerVersionAtStart?: string;
-	managerDigestAtStart?: string;
-	managerTargetVersion?: string;
-	results?: EnvironmentUpdateResult[];
-	error?: string;
-	completedAt?: ISODateString;
-}
+export type EnvironmentUpdateJob = WithFields<
+	MissingOnOlderServers<
+		API.UpgradeJob,
+		| 'createdAt'
+		| 'userId'
+		| 'username'
+		| 'managerVersionAtStart'
+		| 'managerDigestAtStart'
+		| 'managerTargetVersion'
+	>,
+	{ status: EnvironmentUpdateJobStatus; results?: EnvironmentUpdateResult[] }
+>;
 
 export const EnvironmentUpdateJob = {
 	managerResult(this: void, value: EnvironmentUpdateJob): EnvironmentUpdateResult | undefined {
@@ -218,7 +204,7 @@ export interface SystemContainerActionResult {
 	failed?: string[];
 	success: boolean;
 	errors?: string[];
-	activityID?: string;
+	activityId?: string;
 }
 
 export const SystemContainerActionResult = {
@@ -234,27 +220,18 @@ export const SystemContainerActionResult = {
 			failed: D.optArray(o, 'failed', D.str),
 			success: D.boolean(o, 'success'),
 			errors: D.optArray(o, 'errors', D.str),
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 
 	encode(this: void, value: SystemContainerActionResult): Record<string, unknown> {
-		const { activityID, ...rest } = value;
-		return { ...rest, activityId: activityID };
+		return { ...value };
 	}
 } as const;
 
 export type UpgradeProgressEventType = 'stage' | 'progress' | 'log' | 'done' | (string & {});
 
-export interface UpgradeProgressEvent {
-	type: UpgradeProgressEventType;
-	percent: number;
-	message?: string;
-	fromVersion?: string;
-	toVersion?: string;
-	at?: ISODateString;
-	replay?: boolean;
-}
+export type UpgradeProgressEvent = API.UpgradeProgressEvent;
 
 export const UpgradeProgressEvent = {
 	isDone(this: void, value: UpgradeProgressEvent): boolean {
@@ -264,12 +241,12 @@ export const UpgradeProgressEvent = {
 	decode(this: void, raw: unknown): UpgradeProgressEvent {
 		const o = D.object(raw, 'UpgradeProgressEvent');
 		return {
-			type: D.optString(o, 'type') ?? 'progress',
+			type: (D.optString(o, 'type') ?? 'progress') as UpgradeProgressEvent['type'],
 			percent: D.optInt(o, 'percent') ?? 0,
 			message: D.optString(o, 'message'),
 			fromVersion: D.optString(o, 'fromVersion'),
 			toVersion: D.optString(o, 'toVersion'),
-			at: D.optString(o, 'at'),
+			at: D.optString(o, 'at') ?? '',
 			replay: D.optBoolean(o, 'replay')
 		};
 	}

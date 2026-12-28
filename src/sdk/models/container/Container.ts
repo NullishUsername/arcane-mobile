@@ -1,45 +1,13 @@
-import type { JSONValue } from '../../types/json';
+import type * as API from '@getarcaneapp/types';
 import { D } from '../base/decoding';
 
-export interface ContainerPort {
-	ip?: string;
-	privatePort: number;
-	publicPort?: number;
-	type: string;
-}
+export type ContainerPort = API.ContainerPort;
 
-export interface ContainerMount {
-	type: string;
-	name?: string;
-	source?: string;
-	destination: string;
-	driver?: string;
-	mode?: string;
-	rw?: boolean;
-	propagation?: string;
-}
+export type ContainerMount = API.ContainerMount;
 
-export interface ContainerNetworkEndpoint {
-	ipamConfig?: JSONValue;
-	links?: string[];
-	aliases?: string[];
-	macAddress?: string;
-	driverOpts?: Record<string, string>;
-	gwPriority?: number;
-	networkId?: string;
-	endpointId?: string;
-	gateway?: string;
-	ipAddress?: string;
-	ipPrefixLen?: number;
-	ipv6Gateway?: string;
-	globalIPv6Address?: string;
-	globalIPv6PrefixLen?: number;
-	dnsNames?: string[];
-}
+export type ContainerNetworkEndpoint = API.ContainerNetworkEndpoint;
 
-export interface ContainerNetworkSettings {
-	networks: Record<string, ContainerNetworkEndpoint>;
-}
+export type ContainerNetworkSettings = API.ContainerNetworkSettings;
 
 export const ContainerNetworkSettings = {
 	make(this: void, init: Partial<ContainerNetworkSettings> = {}): ContainerNetworkSettings {
@@ -54,11 +22,4 @@ export const ContainerNetworkSettings = {
 	}
 } as const;
 
-export interface ContainerHostConfig {
-	networkMode?: string;
-	restartPolicy?: string;
-	privileged?: boolean;
-	autoRemove?: boolean;
-	nanoCpus?: number;
-	memory?: number;
-}
+export type ContainerHostConfig = API.ContainerHostConfig;

@@ -13,7 +13,7 @@ export type BackupPolicyDraft = {
 	localEnabled: boolean;
 	s3Enabled: boolean;
 	s3DestinationId: string;
-	selectionMode: string;
+	selectionMode: UpdateSystemVolumeBackupPolicy['selectionMode'];
 	volumeNames: string;
 	ignoreAnonymous: boolean;
 };

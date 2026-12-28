@@ -1,3 +1,3 @@
-export interface DeleteSystemBackupRequest {
-	recoveryKey?: string;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type DeleteSystemBackupRequest = API.DeleteSystemBackupRequest;

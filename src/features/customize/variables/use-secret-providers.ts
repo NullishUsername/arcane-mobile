@@ -57,7 +57,7 @@ export function providerBatchOptions(): ArcaneRequestOptions {
 export function failedSyncMessage(statuses: EnvironmentSyncStatus[]): string | undefined {
 	const failed = statuses.filter((status) => status.status === 'error');
 	if (failed.length === 0) return undefined;
-	const names = failed.map((status) => status.environmentName || status.environmentID).join(', ');
+	const names = failed.map((status) => status.environmentName || status.environmentId).join(', ');
 	return `Sync failed on ${names}`;
 }
 

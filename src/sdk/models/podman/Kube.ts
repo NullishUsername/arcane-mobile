@@ -1,28 +1,15 @@
+import type * as API from '@getarcaneapp/types';
 import { D, object } from '../base/decoding';
 
 export type KubeGenerateType = 'pod' | 'deployment' | 'daemonset' | 'job';
 
-export interface KubePlayRequest {
-	yaml: string;
-	start?: boolean;
-	replace?: boolean;
-	networks?: string[];
-}
+export type KubePlayRequest = API.KubePlayRequest;
 
-export interface KubeDownRequest {
-	yaml: string;
-	force?: boolean;
-}
+export type KubeDownRequest = API.KubeDownRequest;
 
-export interface KubeGenerateRequest {
-	names: string[];
-	type?: KubeGenerateType;
-	service?: boolean;
-}
+export type KubeGenerateRequest = API.KubeGenerateRequest;
 
-export interface KubeGenerateResponse {
-	yaml: string;
-}
+export type KubeGenerateResponse = API.KubeGenerateResponse;
 
 export const KubeGenerateResponse = {
 	decode(this: void, raw: unknown): KubeGenerateResponse {
@@ -31,13 +18,7 @@ export const KubeGenerateResponse = {
 	}
 } as const;
 
-export interface KubePlayPod {
-	id: string;
-	containers: string[];
-	initContainers: string[];
-	logs: string[];
-	containerErrors: string[];
-}
+export type KubePlayPod = API.KubePlayPod;
 
 const strings = (o: Record<string, unknown>, key: string) => D.optArray(o, key, D.str) ?? [];
 
@@ -54,12 +35,7 @@ export const KubePlayPod = {
 	}
 } as const;
 
-export interface KubePlayReport {
-	pods: KubePlayPod[];
-	volumes: string[];
-	serviceContainerId?: string;
-	exitCode?: number;
-}
+export type KubePlayReport = API.KubePlayReport;
 
 export const KubePlayReport = {
 	decode(this: void, raw: unknown): KubePlayReport {
@@ -67,8 +43,9 @@ export const KubePlayReport = {
 		return {
 			pods: D.optArray(o, 'pods', KubePlayPod.decode) ?? [],
 			volumes:
-				D.optArray(o, 'volumes', (volume) => D.optString(object(volume, 'volume'), 'name') ?? '') ??
-				[],
+				D.optArray(o, 'volumes', (volume) => ({
+					name: D.optString(object(volume, 'volume'), 'name') ?? ''
+				})) ?? [],
 			serviceContainerId: D.optString(o, 'serviceContainerId') || undefined,
 			exitCode: D.optStringOrNumber(o, 'exitCode')
 		};
@@ -82,21 +59,18 @@ export const KubePlayReport = {
 				`Pod ${pod.id.slice(0, 12)}: ${pod.containers.length} ${pod.containers.length === 1 ? 'container' : 'containers'}`,
 				...pod.containerErrors
 			]),
-			...report.volumes.filter((name) => name !== '').map((name) => `Volume ${name}`)
+			...report.volumes.filter(({ name }) => name !== '').map(({ name }) => `Volume ${name}`)
 		];
 	}
 } as const;
 
-export interface KubeDownReport {
-	stopped: string[];
-	removed: string[];
-}
+export type KubeDownReport = API.KubeDownReport;
 
 export const KubeDownReport = {
 	decode(this: void, raw: unknown): KubeDownReport {
 		const o = object(raw, 'KubeDownReport');
-		const ids = (key: string) =>
-			D.optArray(o, key, (pod) => D.optString(object(pod, key), 'id') ?? '') ?? [];
-		return { stopped: ids('stopReport'), removed: ids('rmReport') };
+		const pods = (key: string) =>
+			D.optArray(o, key, (pod) => ({ id: D.optString(object(pod, key), 'id') ?? '' })) ?? [];
+		return { stopReport: pods('stopReport'), rmReport: pods('rmReport') };
 	}
 } as const;

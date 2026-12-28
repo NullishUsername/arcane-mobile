@@ -1,3 +1,5 @@
+import type * as API from '@getarcaneapp/types';
+
 export interface DockerRunCommand {
 	image: string;
 	name?: string;
@@ -21,13 +23,6 @@ export interface DockerRunCommand {
 	cpuLimit?: string;
 }
 
-export interface ConvertDockerRunRequest {
-	dockerRunCommand: string;
-}
+export type ConvertDockerRunRequest = API.ConvertDockerRunRequest;
 
-export interface ConvertDockerRunResponse {
-	success: boolean;
-	dockerCompose: string;
-	envVars: string;
-	serviceName: string;
-}
+export type ConvertDockerRunResponse = API.ConvertDockerRunResponse;

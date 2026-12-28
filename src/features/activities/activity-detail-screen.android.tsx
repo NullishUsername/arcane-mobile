@@ -118,7 +118,7 @@ export function ActivityDetailScreen({
 	const [refreshing, setRefreshing] = useState(false);
 	const error = activity.error;
 	const source = activity.sourceEnvironmentName;
-	const resourceID = activity.resourceID;
+	const resourceId = activity.resourceId;
 	const messageEntries = messages.map((message, index) => ({
 		key: message.id,
 		type: 'message',
@@ -281,8 +281,8 @@ export function ActivityDetailScreen({
 									source !== undefined && source !== '' ? (
 										<ValueRow key="source" title="Source" value={source} />
 									) : null,
-									resourceID !== undefined && resourceID !== '' ? (
-										<ValueRow key="resource" title="Resource ID" value={resourceID} />
+									resourceId !== undefined && resourceId !== '' ? (
+										<ValueRow key="resource" title="Resource ID" value={resourceId} />
 									) : null
 								]}
 							</Group>

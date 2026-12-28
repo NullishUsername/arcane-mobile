@@ -1,7 +1,6 @@
-export interface EnvVariable {
-	key: string;
-	value: string;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type EnvVariable = API.EnvVariable;
 
 export interface EnvVariables {
 	variables: EnvVariable[];

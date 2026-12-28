@@ -79,10 +79,10 @@ async function startTransfer(args: {
 	envID: EnvironmentID;
 	projectID: string;
 	request: ProjectTransferRequest;
-}): Promise<{ activityID: string } | { error: string }> {
+}): Promise<{ activityId: string } | { error: string }> {
 	try {
 		const started = await args.client.projects.startTransfer(args);
-		return { activityID: started.activityID };
+		return { activityId: started.activityId };
 	} catch (error) {
 		return { error: friendlyErrorMessage(error) };
 	}
@@ -200,7 +200,7 @@ export function useProjectTransfer() {
 		}
 		showToast(Toasts.success(transferStartedMessage(mode)));
 		dismiss();
-		payload?.onStarted(result.activityID, mode);
+		payload?.onStarted(result.activityId, mode);
 	};
 
 	const create = async (resource: ProjectTransferResource) => {

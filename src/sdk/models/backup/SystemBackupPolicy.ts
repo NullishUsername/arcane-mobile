@@ -1,13 +1,7 @@
-import type { SystemBackupRun } from './SystemBackupRun';
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers } from '../base/compat';
 
-export interface SystemBackupPolicy {
-	id: string;
-	enabled: boolean;
-	schedule: string;
-	retentionCount: number;
-	localEnabled: boolean;
-	s3Enabled: boolean;
-	s3DestinationId?: string;
-	s3DestinationName?: string;
-	lastRun?: SystemBackupRun;
-}
+export type SystemBackupPolicy = MissingOnOlderServers<
+	API.SystemBackupPolicy,
+	'environmentIds' | 'selectionMode'
+>;

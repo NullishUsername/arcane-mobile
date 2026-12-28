@@ -1,79 +1,40 @@
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, NullsRemoved, RequiredFields } from '../base/compat';
 import { D } from '../base/decoding';
 import { Permission, permissionForGeneration, type PermissionGeneration } from '../role/Permission';
 import { ResourceScopeType } from '../role/ResourceScope';
 import { Role } from '../role/Role';
 import type { RoleAssignmentSummary } from '../role/RoleAssignment';
 
-export interface DashboardWidgetLayout {
-	id: string;
-	x?: number;
-	y?: number;
-	w?: number;
-	h?: number;
-	hidden?: boolean;
-}
+export type DashboardWidgetLayout = API.DashboardWidgetLayout;
 
-export interface TablePreferences {
-	hiddenColumns?: string[];
-	[key: string]: unknown;
-}
+export type TablePreferences = API.TablePreferences;
 
-export interface UserPreferences {
-	themeMode?: string;
-	applicationTheme?: string;
-	accentColor?: string;
-	iconCatalog?: string;
-	oledMode?: boolean;
-	glassEffectsEnabled?: boolean;
-	animationsEnabled?: boolean;
+export type UserPreferences = API.UserPreferences & {
 	sidebarHoverExpansion?: boolean;
-	keyboardShortcutsEnabled?: boolean;
 	mobileNavigationMode?: string;
-	mobileNavigationShowLabels?: boolean;
-	defaultLandingPage?: string;
-	defaultProjectEditorLayout?: string;
-	dashboardLayout?: DashboardWidgetLayout[];
-	tablePreferences?: Record<string, TablePreferences>;
-}
+};
 
-export interface ResourceGrant {
-	type: string;
-	id: string;
-	permissions: string[];
-}
+export type ResourceGrant = API.ResourceGrant;
 
-export interface UserGroupSummary {
-	id: string;
-	name: string;
-	source: string;
-}
+export type UserGroupSummary = API.UserGroupSummary;
 
 export interface ResourceRef {
 	type: string;
 	id: string;
 }
 
-export interface User {
-	id: string;
-	username: string;
-	displayName?: string;
-	email?: string;
-	roles: string[];
-	canDelete: boolean;
-	oidcSubjectId?: string;
-	ldapId?: string;
-	disabled?: boolean;
-	groups?: UserGroupSummary[];
-	locale?: string;
-	createdAt?: string;
-	updatedAt?: string;
-	requiresPasswordChange: boolean;
-	roleAssignments?: RoleAssignmentSummary[];
-	permissionsByEnv?: Record<string, string[]>;
-	resourcePermissionsByEnv?: Record<string, ResourceGrant[]>;
-	serverIsGlobalAdmin?: boolean;
-	preferences?: UserPreferences;
-}
+export type User = NullsRemoved<
+	MissingOnOlderServers<
+		API.User,
+		| 'disabled'
+		| 'isGlobalAdmin'
+		| 'permissionsByEnv'
+		| 'preferences'
+		| 'roleAssignments'
+		| 'timeFormat'
+	>
+> & { roles: string[] };
 
 function decodeRoleAssignmentSummary(raw: unknown): RoleAssignmentSummary {
 	const o = D.object(raw, 'RoleAssignmentSummary');
@@ -81,16 +42,16 @@ function decodeRoleAssignmentSummary(raw: unknown): RoleAssignmentSummary {
 		roleId: D.string(o, 'roleId'),
 		roleName: D.optString(o, 'roleName'),
 		environmentId: D.optString(o, 'environmentId'),
-		resourceType: D.optString(o, 'resourceType'),
+		resourceType: D.optString(o, 'resourceType') as RoleAssignmentSummary['resourceType'],
 		resourceId: D.optString(o, 'resourceId'),
-		source: D.string(o, 'source')
+		source: D.string(o, 'source') as RoleAssignmentSummary['source']
 	};
 }
 
 function decodeResourceGrant(raw: unknown): ResourceGrant {
 	const o = D.object(raw, 'ResourceGrant');
 	return {
-		type: D.string(o, 'type'),
+		type: D.string(o, 'type') as ResourceGrant['type'],
 		id: D.string(o, 'id'),
 		permissions: D.optArray(o, 'permissions', D.str) ?? []
 	};
@@ -101,7 +62,7 @@ function decodeGroupSummary(raw: unknown): UserGroupSummary {
 	return {
 		id: D.string(o, 'id'),
 		name: D.optString(o, 'name') ?? '',
-		source: D.optString(o, 'source') ?? 'manual'
+		source: (D.optString(o, 'source') ?? 'manual') as UserGroupSummary['source']
 	};
 }
 
@@ -185,20 +146,24 @@ export const User = {
 			roleAssignments: decodedAssignments,
 			permissionsByEnv: decodedPerms,
 			resourcePermissionsByEnv: decodedResourcePerms,
-			serverIsGlobalAdmin: D.optBoolean(o, 'isGlobalAdmin'),
-			preferences: D.optNested(o, 'preferences', D.cast<UserPreferences>)
+			isGlobalAdmin: D.optBoolean(o, 'isGlobalAdmin'),
+			preferences: D.optNested(o, 'preferences', D.cast<UserPreferences>),
+			avatarUrl: D.optString(o, 'avatarUrl'),
+			backdropUrl: D.optString(o, 'backdropUrl'),
+			fontSize: D.optNumber(o, 'fontSize'),
+			lastLogin: D.optString(o, 'lastLogin'),
+			timeFormat: D.optString(o, 'timeFormat') as User['timeFormat']
 		};
 	},
 
 	encode(this: void, user: User): Record<string, unknown> {
-		const { serverIsGlobalAdmin, ...rest } = user;
-		return { ...rest, isGlobalAdmin: serverIsGlobalAdmin };
+		return { ...user };
 	},
 
 	globalPermissionsKey: 'global',
 
 	isGlobalAdmin(this: void, user: User): boolean {
-		if (user.serverIsGlobalAdmin !== undefined) return user.serverIsGlobalAdmin;
+		if (user.isGlobalAdmin !== undefined) return user.isGlobalAdmin;
 		if (user.roleAssignments !== undefined) {
 			const adminGlobally = user.roleAssignments.some(
 				(assignment) =>
@@ -301,20 +266,8 @@ export const User = {
 	}
 } as const;
 
-export interface CreateUser {
-	username: string;
-	password: string;
-	displayName?: string;
-	email?: string;
+export type CreateUser = RequiredFields<API.UserBody, 'username' | 'password'> & {
 	roles?: string[];
-	locale?: string;
-}
+};
 
-export interface UpdateUser {
-	username?: string;
-	displayName?: string;
-	email?: string;
-	roles?: string[];
-	locale?: string;
-	password?: string;
-}
+export type UpdateUser = API.UserBody & { roles?: string[] };

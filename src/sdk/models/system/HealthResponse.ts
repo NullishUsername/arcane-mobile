@@ -1,3 +1,3 @@
-export interface HealthResponse {
-	status: string;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type HealthResponse = API.HealthResponse;

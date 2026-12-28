@@ -88,8 +88,8 @@ function createInvalidator() {
 		apply(changes: EnvironmentChanges[]) {
 			const due = Date.now() + batchDelayMs;
 			for (const change of changes) {
-				const known = revisions.get(change.environmentID);
-				revisions.set(change.environmentID, change);
+				const known = revisions.get(change.environmentId);
+				revisions.set(change.environmentId, change);
 				if (!seeded) continue;
 				const kinds =
 					known && known.epoch !== change.epoch
@@ -98,7 +98,7 @@ function createInvalidator() {
 								(kind) => (change.kinds[kind] ?? 0) > (known?.kinds[kind] ?? 0)
 							);
 				for (const kind of kinds) {
-					const key = `${change.environmentID}\u001f${kind}`;
+					const key = `${change.environmentId}\u001f${kind}`;
 					if (pending.has(key)) continue;
 					pending.set(key, Math.max(due, (lastRun.get(key) ?? 0) + minimumGapMs));
 				}

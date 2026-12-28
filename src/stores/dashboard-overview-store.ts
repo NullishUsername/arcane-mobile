@@ -137,9 +137,9 @@ async function loadActivities(client: ArcaneClient, environmentIDs: readonly str
 	const activities = values
 		.flatMap(({ environmentID, value }) =>
 			value.data.map((activity) =>
-				activity.sourceEnvironmentID?.trim() || environmentID.includes(',')
+				activity.sourceEnvironmentId?.trim() || environmentID.includes(',')
 					? activity
-					: { ...activity, sourceEnvironmentID: environmentID }
+					: { ...activity, sourceEnvironmentId: environmentID }
 			)
 		)
 		.sort(

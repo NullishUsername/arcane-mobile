@@ -1,6 +1,3 @@
-export interface RestoreSystemBackupFilesRequest {
-	paths?: string[];
-	selectAll?: boolean;
-	search?: string;
-	recoveryKey: string;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type RestoreSystemBackupFilesRequest = API.RestoreSystemBackupFilesRequest;

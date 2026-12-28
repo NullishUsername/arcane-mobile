@@ -4,7 +4,7 @@ vi.mock('@/theme/colors', () => ({
 	systemColors: new Proxy({}, { get: (_target, key) => String(key) })
 }));
 
-import { Environment } from '@/sdk/models/environment/EnvironmentModel';
+import { Environment, type AgentTunnelStats } from '@/sdk/models/environment/EnvironmentModel';
 
 import { connectionPresentation } from '../environment-connection-logic';
 
@@ -16,8 +16,8 @@ const agent = (connected: boolean) =>
 		status: connected ? 'online' : 'offline',
 		isEdge: true,
 		connected,
-		edgeTransport: 'grpc',
-		agentTunnelStats: { dedicatedListenerPort: '3553' }
+		agentTransport: 'grpc',
+		agentTunnelStats: { dedicatedListenerPort: '3553' } as AgentTunnelStats
 	});
 
 describe('environment connection', () => {

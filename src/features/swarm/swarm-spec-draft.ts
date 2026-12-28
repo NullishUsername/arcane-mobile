@@ -121,7 +121,7 @@ export function splitArguments(line: string): string[] {
 	return args;
 }
 
-export function draftFromSpec(spec: JSONValue): SwarmServiceSpecDraft {
+export function draftFromSpec(spec: unknown): SwarmServiceSpecDraft {
 	const object = swarmObject(spec) ?? {};
 	const containerSpec =
 		swarmObject(swarmField(swarmField(spec, 'TaskTemplate'), 'ContainerSpec')) ?? {};
@@ -224,10 +224,7 @@ export function draftPortsError(draft: SwarmServiceSpecDraft): string | undefine
 	return undefined;
 }
 
-export function applyDraft(
-	draft: SwarmServiceSpecDraft,
-	original: JSONValue | undefined
-): JSONValue {
+export function applyDraft(draft: SwarmServiceSpecDraft, original: unknown): JSONValue {
 	const object: JSONObject = { ...swarmObject(original) };
 	object.Name = trimmed(draft.name);
 	object.Labels = objectFromPairs(draft.labels);

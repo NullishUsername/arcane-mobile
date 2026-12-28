@@ -63,3 +63,4 @@ minimumReleaseAgeExclude:
   - expo-status-bar@58.0.5
   - expo-symbols@58.0.5
   - expo-web-browser@58.0.8
+  - '@getarcaneapp/types@3.5.1'

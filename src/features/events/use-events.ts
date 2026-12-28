@@ -8,7 +8,6 @@ import { friendlyErrorMessage } from '@/core/errors';
 import { parseArcaneDate } from '@/sdk/models/base/date';
 import type { Event, EventSeverityCounts } from '@/sdk/models/event/Event';
 import { Permission } from '@/sdk/models/role/Permission';
-import type { JSONValue } from '@/sdk/types/json';
 import { useClientManager } from '@/stores/client-manager';
 import { systemColors } from '@/theme/colors';
 import { useItemDeleteConfirmation } from '@/ui/components/delete-confirmation';
@@ -82,7 +81,7 @@ export function metadataMap(event: Event): Record<string, string> {
 	return out;
 }
 
-function metadataString(value: JSONValue): string {
+function metadataString(value: unknown): string {
 	if (typeof value === 'string') return value;
 	if (typeof value === 'number') return Number.isInteger(value) ? String(value) : String(value);
 	if (typeof value === 'boolean') return value ? 'true' : 'false';

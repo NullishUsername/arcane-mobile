@@ -1,15 +1,7 @@
+import type * as API from '@getarcaneapp/types';
 import { D } from '../base/decoding';
 
-export interface PortMapping {
-	id: string;
-	containerId: string;
-	containerName: string;
-	hostIp?: string;
-	hostPort?: number;
-	containerPort: number;
-	protocolName: string;
-	isPublished: boolean;
-}
+export type PortMapping = API.PortMapping;
 
 export const PortMapping = {
 	make(
@@ -27,20 +19,11 @@ export const PortMapping = {
 			hostIp: D.optString(o, 'hostIp'),
 			hostPort: D.optInt(o, 'hostPort'),
 			containerPort: D.int(o, 'containerPort'),
-			protocolName: D.string(o, 'protocol'),
+			protocol: D.string(o, 'protocol'),
 			isPublished: D.boolean(o, 'isPublished')
 		};
 	},
 	encode(this: void, value: PortMapping): Record<string, unknown> {
-		return {
-			id: value.id,
-			containerId: value.containerId,
-			containerName: value.containerName,
-			hostIp: value.hostIp,
-			hostPort: value.hostPort,
-			containerPort: value.containerPort,
-			protocol: value.protocolName,
-			isPublished: value.isPublished
-		};
+		return { ...value };
 	}
 } as const;

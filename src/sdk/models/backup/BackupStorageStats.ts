@@ -1,42 +1,27 @@
+import type * as API from '@getarcaneapp/types';
 import { D } from '../base/decoding';
-import type { ISODateString } from '../base/date';
-import type { BackupHistoryEntry } from './BackupHistoryEntry';
 
 export type BackupRepositoryKind = 'system' | 'volumes' | (string & {});
 
-export interface BackupRepositoryStats {
-	id: string;
-	kind: BackupRepositoryKind;
-	destination: string;
-	s3DestinationId?: string;
-	s3DestinationName?: string;
-	snapshotCount: number;
-	storedBytes: number;
-	rawBytes: number;
-	logicalBytes: number;
-	updatedAt?: ISODateString;
-}
+export type BackupRepositoryStats = API.BackupRepositoryStats;
 
-export interface BackupStorageStats {
-	lastBackup?: BackupHistoryEntry;
-	repositories: BackupRepositoryStats[];
-	failedEnvironmentCount: number;
-}
+export type BackupStorageStats = API.BackupStorageStats & { failedEnvironmentCount: number };
 
 export const BackupRepositoryStats = {
 	decode(this: void, raw: unknown): BackupRepositoryStats {
 		const o = D.object(raw, 'BackupRepositoryStats');
 		return {
 			id: D.optString(o, 'id') ?? '',
-			kind: D.optString(o, 'kind') ?? 'system',
-			destination: D.optString(o, 'destination') ?? 'local',
+			kind: (D.optString(o, 'kind') ?? 'system') as BackupRepositoryStats['kind'],
+			destination: (D.optString(o, 'destination') ??
+				'local') as BackupRepositoryStats['destination'],
 			s3DestinationId: D.optString(o, 's3DestinationId') || undefined,
 			s3DestinationName: D.optString(o, 's3DestinationName') || undefined,
 			snapshotCount: D.optStringOrNumber(o, 'snapshotCount') ?? 0,
 			storedBytes: D.optStringOrNumber(o, 'storedBytes') ?? 0,
 			rawBytes: D.optStringOrNumber(o, 'rawBytes') ?? 0,
 			logicalBytes: D.optStringOrNumber(o, 'logicalBytes') ?? 0,
-			updatedAt: D.optString(o, 'updatedAt')
+			updatedAt: D.optString(o, 'updatedAt') ?? ''
 		};
 	}
 } as const;
@@ -50,7 +35,7 @@ export const BackupStorageStats = {
 		if (raw === undefined || raw === null) return BackupStorageStats.empty();
 		const o = D.object(raw, 'BackupStorageStats');
 		return {
-			lastBackup: D.optNested(o, 'lastBackup', D.cast<BackupHistoryEntry>),
+			lastBackup: D.optNested(o, 'lastBackup', D.cast<API.SystemVolumeBackupHistoryEntry>),
 			repositories: D.optArray(o, 'repositories', BackupRepositoryStats.decode) ?? [],
 			failedEnvironmentCount: 0
 		};

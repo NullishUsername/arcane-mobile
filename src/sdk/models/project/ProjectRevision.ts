@@ -1,11 +1,8 @@
+import type * as API from '@getarcaneapp/types';
+import type { NullsRemoved } from '../base/compat';
 import { D } from '../base/decoding';
 
-export interface ProjectRevision {
-	id: string;
-	createdAt: string;
-	createdBy: string;
-	source: string;
-}
+export type ProjectRevision = API.ProjectRevision;
 
 export const ProjectRevision = {
 	decode(this: void, raw: unknown): ProjectRevision {
@@ -14,7 +11,7 @@ export const ProjectRevision = {
 			id: D.string(o, 'id'),
 			createdAt: D.string(o, 'createdAt'),
 			createdBy: D.string(o, 'createdBy'),
-			source: D.string(o, 'source')
+			source: D.string(o, 'source') as ProjectRevision['source']
 		};
 	}
 };
@@ -27,9 +24,7 @@ export interface ComposeSnapshot {
 	multiFile?: boolean;
 }
 
-export interface ProjectRevisionDetail extends ProjectRevision, ComposeSnapshot {
-	restoreSupported: boolean;
-}
+export type ProjectRevisionDetail = NullsRemoved<API.ProjectRevisionDetail>;
 
 export const ProjectRevisionDetail = {
 	decode(this: void, raw: unknown): ProjectRevisionDetail {

@@ -1,29 +1,6 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
 
-export interface ImageBuildRequest {
-	contextDir: string;
-	dockerfile?: string;
-	dockerfileInline?: string;
-	tags?: string[];
-	target?: string;
-	buildArgs?: Record<string, string>;
-	labels?: Record<string, string>;
-	cacheFrom?: string[];
-	cacheTo?: string[];
-	noCache?: boolean;
-	pull?: boolean;
-	network?: string;
-	isolation?: string;
-	shmSize?: number;
-	ulimits?: Record<string, string>;
-	entitlements?: string[];
-	privileged?: boolean;
-	extraHosts?: string[];
-	platforms?: string[];
-	push?: boolean;
-	load?: boolean;
-	provider?: string;
-}
+export type ImageBuildRequest = API.BuildRequest;
 
 export interface ImageBuildResult {
 	provider: string;
@@ -37,41 +14,7 @@ export const ImageBuildResult = {
 	}
 } as const;
 
-export interface ImageBuildRecord {
-	id: string;
-	environmentId: string;
-	userId?: string;
-	username?: string;
-	status: string;
-	provider?: string;
-	contextDir: string;
-	dockerfile?: string;
-	target?: string;
-	tags?: string[];
-	platforms?: string[];
-	buildArgs?: Record<string, string>;
-	labels?: Record<string, string>;
-	cacheFrom?: string[];
-	cacheTo?: string[];
-	noCache: boolean;
-	pull: boolean;
-	network?: string;
-	isolation?: string;
-	shmSize?: number;
-	ulimits?: Record<string, string>;
-	entitlements?: string[];
-	privileged: boolean;
-	extraHosts?: string[];
-	push: boolean;
-	load: boolean;
-	digest?: string;
-	errorMessage?: string;
-	output?: string;
-	outputTruncated: boolean;
-	completedAt?: ISODateString;
-	durationMs?: number;
-	createdAt: ISODateString;
-}
+export type ImageBuildRecord = API.ImageBuildRecord;
 
 export const ImageBuildRecord = {
 	make(

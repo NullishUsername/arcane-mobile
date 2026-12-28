@@ -1,14 +1,11 @@
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, WithFields } from '../base/compat';
 import { D } from '../base/decoding';
-import type { UpdateBackupPolicy } from '../backup/UpdateBackupPolicy';
 import { ProjectBackup, ProjectVolume } from './ProjectBackup';
 
-export type GlobalProjectSelectionMode = 'all' | 'allowlist' | 'blocklist' | (string & {});
+export type GlobalProjectSelectionMode = API.GlobalProjectBackupPolicy['selectionMode'];
 
-export interface GlobalProjectVolume {
-	environmentId?: string;
-	projectId: string;
-	key: string;
-}
+export type GlobalProjectVolume = API.GlobalProjectVolume;
 
 export const GlobalProjectVolume = {
 	decode(this: void, raw: unknown): GlobalProjectVolume {
@@ -21,22 +18,10 @@ export const GlobalProjectVolume = {
 	}
 } as const;
 
-export interface GlobalProjectBackupPolicy {
-	id: string;
-	schedule: string;
-	s3DestinationId?: string;
-	s3DestinationName?: string;
-	selectionMode: GlobalProjectSelectionMode;
-	projectIds: string[];
-	volumeSelectionMode?: GlobalProjectSelectionMode;
-	volumes: GlobalProjectVolume[];
-	retentionCount: number;
-	enabled: boolean;
-	stopContainers: boolean;
-	localEnabled: boolean;
-	s3Enabled: boolean;
-	lastRun?: ProjectBackup;
-}
+export type GlobalProjectBackupPolicy = MissingOnOlderServers<
+	API.GlobalProjectBackupPolicy,
+	'volumeSelectionMode'
+>;
 
 export const GlobalProjectBackupPolicy = {
 	decode(this: void, raw: unknown): GlobalProjectBackupPolicy {
@@ -46,9 +31,11 @@ export const GlobalProjectBackupPolicy = {
 			schedule: D.optString(o, 'schedule') ?? '',
 			s3DestinationId: D.optString(o, 's3DestinationId'),
 			s3DestinationName: D.optString(o, 's3DestinationName'),
-			selectionMode: D.optString(o, 'selectionMode') || 'all',
+			selectionMode: (D.optString(o, 'selectionMode') || 'all') as GlobalProjectSelectionMode,
 			projectIds: D.optArray(o, 'projectIds', D.str) ?? [],
-			volumeSelectionMode: D.optString(o, 'volumeSelectionMode') || undefined,
+			volumeSelectionMode: (D.optString(o, 'volumeSelectionMode') || undefined) as
+				| GlobalProjectSelectionMode
+				| undefined,
 			volumes: D.optArray(o, 'volumes', GlobalProjectVolume.decode) ?? [],
 			retentionCount: D.optInt(o, 'retentionCount') ?? 0,
 			enabled: D.optBoolean(o, 'enabled') ?? false,
@@ -60,9 +47,10 @@ export const GlobalProjectBackupPolicy = {
 	}
 } as const;
 
-export interface GlobalProjectBackupPolicyCollection {
-	policies: GlobalProjectBackupPolicy[];
-}
+export type GlobalProjectBackupPolicyCollection = WithFields<
+	API.GlobalProjectBackupPolicyCollection,
+	{ policies: GlobalProjectBackupPolicy[] }
+>;
 
 export const GlobalProjectBackupPolicyCollection = {
 	decode(this: void, raw: unknown): GlobalProjectBackupPolicyCollection {
@@ -71,21 +59,9 @@ export const GlobalProjectBackupPolicyCollection = {
 	}
 } as const;
 
-export type UpdateGlobalProjectBackupPolicy = UpdateBackupPolicy & {
-	selectionMode: GlobalProjectSelectionMode;
-	projectIds: string[];
-	volumeSelectionMode?: GlobalProjectSelectionMode;
-	volumes?: GlobalProjectVolume[];
-};
+export type UpdateGlobalProjectBackupPolicy = API.UpdateGlobalProjectBackupPolicy;
 
-export interface GlobalProjectBackupOption {
-	environmentId?: string;
-	environmentName?: string;
-	id: string;
-	name: string;
-	volumes: ProjectVolume[];
-	available: boolean;
-}
+export type GlobalProjectBackupOption = API.GlobalProjectBackupOption;
 
 export const GlobalProjectBackupOption = {
 	decode(this: void, raw: unknown): GlobalProjectBackupOption {

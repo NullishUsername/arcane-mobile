@@ -9,7 +9,6 @@ import type { Event } from '@/sdk/models/event/Event';
 import type { JobRunStatus, JobStatus } from '@/sdk/models/jobSchedule/JobSchedule';
 import { SystemDiskUsage } from '@/sdk/models/system/SystemDiskUsage';
 import type { VersionInfo } from '@/sdk/models/version/VersionInfo';
-import type { JSONValue } from '@/sdk/types/json';
 import type {
 	VulnerabilityRiskDrivers,
 	VulnerabilityRiskFinding,
@@ -117,7 +116,7 @@ export function relativeTime(ms: number, now = Date.now()): string {
 }
 
 export function activityEnvironmentID(activity: Activity): string {
-	return activity.sourceEnvironmentID?.trim() || activity.environmentID;
+	return activity.sourceEnvironmentId?.trim() || activity.environmentId;
 }
 
 export function activityTitle(activity: Activity): string {
@@ -138,7 +137,7 @@ export function collapseActivities(activities: readonly Activity[]): CollapsedAc
 		const key = [
 			activity.type,
 			activity.resourceType ?? '',
-			activity.resourceID || activity.resourceName || '',
+			activity.resourceId || activity.resourceName || '',
 			activity.status,
 			activityEnvironmentID(activity)
 		].join('|');
@@ -262,7 +261,7 @@ export function totalReclaimable(usage: readonly EnvironmentDiskUsage[]): number
 	return usage.reduce((sum, entry) => sum + SystemDiskUsage.totalBytes(entry.usage), 0);
 }
 
-function metadataText(value: JSONValue | undefined): string {
+function metadataText(value: unknown): string {
 	return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean'
 		? String(value)
 		: '';

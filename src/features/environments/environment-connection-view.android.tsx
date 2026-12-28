@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, Text, View, useWindowDimensions } from 'react-native';
 
 import { parseArcaneDate } from '@/sdk/models/base/date';
-import type { EdgeMTLSCertificate } from '@/sdk/models/environment/EnvironmentModel';
+import type { AgentMTLSCertificate } from '@/sdk/models/environment/EnvironmentModel';
 import { colors, systemColors } from '@/theme/colors';
 import { AdaptiveMetadataGrid, MonospacedValue } from '@/ui/components/resource-detail';
 import { m3Type } from '@/ui/components/type-scale';
@@ -215,18 +215,18 @@ function SessionDetails({
 			{p.lastPollAt ? (
 				<LabeledRow label="Last Poll" value={relativeText(p.lastPollAt, now)} />
 			) : null}
-			{environment.edgeSessionId ? (
-				<SessionValue label="Session ID" value={environment.edgeSessionId} />
+			{environment.agentSessionId ? (
+				<SessionValue label="Session ID" value={environment.agentSessionId} />
 			) : null}
-			{environment.edgeAgentInstance ? (
-				<SessionValue label="Agent Instance" value={environment.edgeAgentInstance} />
+			{environment.agentInstance ? (
+				<SessionValue label="Agent Instance" value={environment.agentInstance} />
 			) : null}
 			{p.capabilities ? <SessionValue label="Capabilities" value={p.capabilities} /> : null}
 		</View>
 	);
 }
 
-function CertificateDetails({ certificate }: { certificate: EdgeMTLSCertificate }) {
+function CertificateDetails({ certificate }: { certificate: AgentMTLSCertificate }) {
 	const status = certificateStatus(certificate);
 	const expiry = parseArcaneDate(certificate.expiresAt);
 	return (

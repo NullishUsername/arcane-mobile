@@ -16,15 +16,7 @@ export function ActivityDetailRoute() {
 	const [payload] = useState(
 		() =>
 			activityRoutePayloads.get(token) ?? {
-				activity: Activity.make({
-					id,
-					environmentID: envID,
-					sourceEnvironmentID: envID,
-					type: '',
-					status: '',
-					startedAt: '',
-					createdAt: ''
-				}),
+				activity: Activity.placeholder(id, envID),
 				sharedStore: undefined
 			}
 	);

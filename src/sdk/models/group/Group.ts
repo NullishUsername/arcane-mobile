@@ -1,7 +1,7 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields } from '../base/compat';
 import { D } from '../base/decoding';
 import type { PermissionsManifest } from '../role/PermissionsManifest';
-import type { UserAssignmentInput } from '../role/RoleAssignment';
 
 export type GroupMemberSource = 'manual' | 'oidc' | 'ldap' | (string & {});
 
@@ -28,15 +28,7 @@ export const GroupMemberSource = {
 	}
 } as const;
 
-export interface Group {
-	id: string;
-	name: string;
-	description?: string;
-	memberCount: number;
-	roleAssignmentCount: number;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type Group = API.Group;
 
 export const Group = {
 	decode(this: void, raw: unknown): Group {
@@ -63,50 +55,17 @@ export const Group = {
 	}
 } as const;
 
-export interface GroupMember {
-	id: string;
-	groupId: string;
-	userId: string;
-	username: string;
-	displayName?: string;
-	email?: string;
-	source: GroupMemberSource;
-	createdAt: ISODateString;
-}
+export type GroupMember = API.GroupMember;
 
-export interface GroupRoleAssignment {
-	id: string;
-	groupId: string;
-	roleId: string;
-	environmentId?: string;
-	resourceType?: string;
-	resourceId?: string;
-	source: string;
-	createdAt: ISODateString;
-}
+export type GroupRoleAssignment = API.GroupRoleAssignment;
 
-export interface GroupIdpMapping {
-	id: string;
-	claimValue: string;
-	groupId: string;
-	source: string;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type GroupIdpMapping = API.GroupIdpMapping;
 
-export interface CreateGroup {
-	name: string;
-	description?: string;
-	memberUserIds?: string[];
-	roleAssignments?: UserAssignmentInput[];
-}
+export type CreateGroup = RequiredFields<API.GroupBody, 'name'>;
 
-export interface UpdateGroup {
-	name?: string;
-	description?: string;
-}
+export type UpdateGroup = API.GroupBody;
 
-export interface CreateGroupIdpMapping {
-	claimValue: string;
-	groupId: string;
-}
+export type CreateGroupIdpMapping = RequiredFields<
+	API.GroupIdpMappingBody,
+	'claimValue' | 'groupId'
+>;

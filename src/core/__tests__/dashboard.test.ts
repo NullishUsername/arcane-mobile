@@ -1,3 +1,4 @@
+import type { VersionInfo } from '@/sdk/models/version/VersionInfo';
 import assert from 'node:assert/strict';
 import { describe, it } from 'vite-plus/test';
 
@@ -60,16 +61,17 @@ import {
 	availableWidgets
 } from '@/features/dashboard/dashboard-widgets';
 import type { Activity } from '@/sdk/models/activity/Activity';
+import type { Environment } from '@/sdk/models/environment/EnvironmentModel';
 import type { JobStatus } from '@/sdk/models/jobSchedule/JobSchedule';
 
 const env = (
 	id: string,
-	extra: Partial<{ name: string; enabled: boolean; status: string }> = {}
+	extra: Partial<{ name: string; enabled: boolean; status: Environment['status'] }> = {}
 ) => ({
 	id,
 	name: extra.name ?? `Env ${id}`,
 	enabled: extra.enabled ?? true,
-	status: extra.status ?? 'online'
+	status: extra.status ?? ('online' as const)
 });
 
 function snapshot(args: {
@@ -391,7 +393,7 @@ describe('dashboard view logic', () => {
 			merged.map((a) => (a as { id: string }).id),
 			['b', 'c', 'd']
 		);
-		assert.equal((merged[1] as { sourceEnvironmentID?: string }).sourceEnvironmentID, '2');
+		assert.equal((merged[1] as { sourceEnvironmentId?: string }).sourceEnvironmentId, '2');
 		assert.equal(retainingActiveActivities(merged, new Set(['2'])).length, 1);
 	});
 
@@ -605,10 +607,10 @@ describe('dashboard overview', () => {
 	const now = Date.parse('2026-10-30T12:00:00Z');
 	const activity = (id: string, extra: Partial<Activity> = {}): Activity => ({
 		id,
-		environmentID: '0',
+		environmentId: '0',
 		type: 'project_deploy',
 		status: 'success',
-		resourceID: 'p1',
+		resourceId: 'p1',
 		resourceName: 'web',
 		step: '',
 		latestMessage: '',
@@ -757,7 +759,11 @@ describe('dashboard overview', () => {
 					{
 						environmentID: '0',
 						job: job('auto-update', {
-							lastRun: { id: 'r1', status: 'failed', finishedAt: '2026-10-30T11:00:00Z' },
+							lastRun: {
+								id: 'r1',
+								status: 'failed',
+								finishedAt: '2026-10-30T11:00:00Z'
+							} as JobStatus['lastRun'],
 							lastError: 'boom'
 						})
 					}
@@ -773,7 +779,7 @@ describe('dashboard overview', () => {
 						isSemverVersion: true,
 						updateAvailable: true,
 						newestVersion: 'v3.1.0'
-					}
+					} as VersionInfo
 				},
 				upgradable: new Set(['0'])
 			})

@@ -1,3 +1,4 @@
+import type { FormPickerOption } from '@/ui/components/form-fields.types';
 import { useCallback, useEffect, useState } from 'react';
 
 import { withCleanup } from '@/core/with-cleanup';
@@ -22,11 +23,12 @@ import {
 } from './backup-scope';
 import { useDismiss } from './use-backup-forms';
 
-export const policyVolumeSelectionOptions = [
-	{ label: 'All', value: 'all' },
-	{ label: 'Only listed', value: 'allowlist' },
-	{ label: 'Except listed', value: 'blocklist' }
-];
+export const policyVolumeSelectionOptions: FormPickerOption<BackupPolicyDraft['selectionMode']>[] =
+	[
+		{ label: 'All', value: 'all' },
+		{ label: 'Only listed', value: 'allowlist' },
+		{ label: 'Except listed', value: 'blocklist' }
+	];
 
 export function useBackupPolicyEditor(target: BackupPolicyEditorTarget) {
 	const client = useClientManager((s) => s.client);

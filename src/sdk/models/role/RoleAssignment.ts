@@ -1,3 +1,4 @@
+import type * as API from '@getarcaneapp/types';
 import type { ISODateString } from '../base/date';
 
 export type RoleAssignmentSource = 'manual' | 'oidc' | 'ldap';
@@ -11,16 +12,7 @@ export const RoleAssignmentSource = {
 	}
 } as const;
 
-export interface RoleAssignment {
-	id: string;
-	userId: string;
-	roleId: string;
-	environmentId?: string;
-	resourceType?: string;
-	resourceId?: string;
-	source: string;
-	createdAt: ISODateString;
-}
+export type RoleAssignment = API.RoleAssignment;
 
 export const RoleAssignment = {
 	make(init: {
@@ -28,7 +20,7 @@ export const RoleAssignment = {
 		userId: string;
 		roleId: string;
 		environmentId?: string;
-		source?: string;
+		source?: RoleAssignmentSource;
 		createdAt: ISODateString;
 	}): RoleAssignment {
 		return {
@@ -46,17 +38,14 @@ export const RoleAssignment = {
 	}
 } as const;
 
-export interface RoleAssignmentSummary {
-	roleId: string;
-	roleName?: string;
-	environmentId?: string;
-	resourceType?: string;
-	resourceId?: string;
-	source: string;
-}
+export type RoleAssignmentSummary = API.RoleAssignmentSummary;
 
 export const RoleAssignmentSummary = {
-	make(init: { roleId: string; environmentId?: string; source?: string }): RoleAssignmentSummary {
+	make(init: {
+		roleId: string;
+		environmentId?: string;
+		source?: RoleAssignmentSource;
+	}): RoleAssignmentSummary {
 		return {
 			roleId: init.roleId,
 			environmentId: init.environmentId,
@@ -69,13 +58,6 @@ export const RoleAssignmentSummary = {
 	}
 } as const;
 
-export interface UserAssignmentInput {
-	roleId: string;
-	environmentId?: string;
-	resourceType?: string;
-	resourceId?: string;
-}
+export type UserAssignmentInput = API.UserRoleAssignmentInput;
 
-export interface SetUserAssignments {
-	assignments: UserAssignmentInput[];
-}
+export type SetUserAssignments = API.SetUserRoleAssignments;

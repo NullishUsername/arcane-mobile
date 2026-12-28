@@ -1,16 +1,9 @@
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields } from '../base/compat';
 import type { ISODateString } from '../base/date';
 import { D } from '../base/decoding';
 
-export interface Role {
-	id: string;
-	name: string;
-	description?: string;
-	permissions: string[];
-	builtIn: boolean;
-	assignedUserCount: number;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type Role = API.Role;
 
 export const Role = {
 	make(
@@ -62,14 +55,6 @@ export const Role = {
 	}
 } as const;
 
-export interface CreateRole {
-	name: string;
-	description?: string;
-	permissions: string[];
-}
+export type CreateRole = RequiredFields<API.RoleBody, 'name' | 'permissions'>;
 
-export interface UpdateRole {
-	name: string;
-	description?: string;
-	permissions: string[];
-}
+export type UpdateRole = RequiredFields<API.RoleBody, 'name' | 'permissions'>;

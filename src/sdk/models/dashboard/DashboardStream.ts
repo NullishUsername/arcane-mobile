@@ -52,7 +52,7 @@ export const DashboardStreamErrorCode = {
 
 export interface DashboardStreamEvent {
 	type: DashboardStreamEventType;
-	environmentID?: string;
+	environmentId?: string;
 	snapshot?: DashboardSnapshot;
 	error?: string;
 	errorCode?: DashboardStreamErrorCode;
@@ -61,7 +61,7 @@ export interface DashboardStreamEvent {
 
 export const DashboardStreamEvent = {
 	resolvedEnvironmentID(this: void, value: DashboardStreamEvent): string {
-		return value.environmentID ? value.environmentID : EnvironmentID.localDocker;
+		return value.environmentId ? value.environmentId : EnvironmentID.localDocker;
 	},
 
 	decode(this: void, raw: unknown): DashboardStreamEvent {
@@ -71,7 +71,7 @@ export const DashboardStreamEvent = {
 		}
 		return {
 			type: D.nested(o, 'type', DashboardStreamEventType.decode),
-			environmentID: D.optString(o, 'environmentId'),
+			environmentId: D.optString(o, 'environmentId'),
 			snapshot: D.optNested(o, 'snapshot', DashboardSnapshot.decode),
 			error: D.optString(o, 'error'),
 			errorCode: D.optNested(o, 'errorCode', DashboardStreamErrorCode.decode),
@@ -80,7 +80,7 @@ export const DashboardStreamEvent = {
 	},
 
 	encode(this: void, value: DashboardStreamEvent): Record<string, unknown> {
-		const { environmentID, ...rest } = value;
+		const { environmentId: environmentID, ...rest } = value;
 		return { ...rest, environmentId: environmentID };
 	}
 } as const;

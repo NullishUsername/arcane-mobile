@@ -1,19 +1,8 @@
-import type { JSONValue } from '../../types/json';
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields } from '../base/compat';
 
-export interface SwarmConfigSummary {
-	id: string;
-	version: JSONValue;
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-	spec: JSONValue;
-}
+export type SwarmConfigSummary = API.SwarmConfig;
 
-export interface SwarmConfigCreateRequest {
-	spec: JSONValue;
-}
+export type SwarmConfigCreateRequest = RequiredFields<API.SwarmConfigBody, 'spec'>;
 
-export interface SwarmConfigUpdateRequest {
-	version: number;
-	labels: Record<string, string>;
-}
+export type SwarmConfigUpdateRequest = API.SwarmConfigUpdateRequest;

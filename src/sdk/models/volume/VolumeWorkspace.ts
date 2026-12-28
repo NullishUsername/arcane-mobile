@@ -1,3 +1,4 @@
+import type * as API from '@getarcaneapp/types';
 import type { ProjectWorkspace, ProjectWorkspaceFileContent } from '../project/ProjectFiles';
 
 export type VolumeWorkspace = ProjectWorkspace;
@@ -22,18 +23,8 @@ export const VolumeWorkspaceOperation = {
 	restoreFile: 'restore_file'
 } as const satisfies Record<string, VolumeWorkspaceOperation>;
 
-export interface VolumeWorkspaceFileChange {
-	operation: VolumeWorkspaceOperation;
-	relativePath: string;
-	newName?: string;
-	newParentPath?: string;
-	uploadIndex?: number;
-	baselineIndex?: number;
-	backupId?: string;
-	recursive?: boolean;
-}
+export type VolumeWorkspaceFileChange = API.VolumeWorkspaceFileChange;
 
-export interface VolumeWorkspaceUpdateManifest {
+export type VolumeWorkspaceUpdateManifest = API.VolumeWorkspaceUpdateManifest & {
 	fileTreeRevision?: string;
-	fileChanges: VolumeWorkspaceFileChange[];
-}
+};

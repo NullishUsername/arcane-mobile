@@ -1,96 +1,19 @@
-import type { ContainerRegistryCredential } from '../containerRegistry/ContainerRegistry';
-import type {
-	ContainerRestartPolicyCreate,
-	EndpointSettingsCreate,
-	HostConfigCreate,
-	NetworkingConfigCreate,
-	PortBindingCreate
-} from './ContainerCreate';
+import type * as API from '@getarcaneapp/types';
 
-export interface ContainerMountCreate {
-	type: string;
-	source: string;
-	target: string;
-	readOnly?: boolean;
-}
+export type ContainerMountCreate = API.ContainerMountCreate;
 
-export interface ContainerHealthcheckCreate {
-	test?: string[];
-	interval?: number;
-	timeout?: number;
-	startPeriod?: number;
-	startInterval?: number;
-	retries?: number;
-}
+export type ContainerHealthcheckCreate = API.ContainerHealthcheckCreate;
 
-export interface HostConfigEdit {
-	binds?: string[];
-	mounts?: ContainerMountCreate[];
-	portBindings?: Record<string, PortBindingCreate[]>;
-	restartPolicy?: ContainerRestartPolicyCreate;
-	privileged?: boolean;
-	capAdd?: string[];
-	capDrop?: string[];
-	autoRemove?: boolean;
-	readonlyRootfs?: boolean;
-	memory?: number;
-	memorySwap?: number;
-	nanoCpus?: number;
-	cpuShares?: number;
-}
+export type HostConfigEdit = API.ContainerHostConfigEdit;
 
-export interface ContainerEdit {
-	name?: string;
-	image?: string;
-	workingDir?: string;
-	user?: string;
-	command?: string[];
-	entrypoint?: string[];
-	environment?: string[];
-	labels?: Record<string, string>;
-	healthcheck?: ContainerHealthcheckCreate;
-	clearHealthcheck?: boolean;
-	hostConfig?: HostConfigEdit;
-	networkingConfig?: NetworkingConfigCreate;
-	credentials?: ContainerRegistryCredential[];
-}
+export type ContainerEdit = API.ContainerEdit;
 
-export interface ContainerEditConfig {
-	id: string;
-	name: string;
-	image: string;
-	hostConfig: HostConfigCreate;
-	running: boolean;
-	command?: string[];
-	entrypoint?: string[];
-	workingDir?: string;
-	user?: string;
-	environment?: string[];
-	labels?: Record<string, string>;
-	healthcheck?: ContainerHealthcheckCreate;
-	networks?: Record<string, EndpointSettingsCreate>;
-	isCompose?: boolean;
-	composeProject?: string;
-	editDisabled?: boolean;
-}
+export type ContainerEditConfig = API.ContainerEditConfig;
 
-export interface ContainerCommitRequest {
-	repository?: string;
-	tag?: string;
-	comment?: string;
-	author?: string;
-	changes?: string[];
-	noPause?: boolean;
-}
+export type ContainerCommitRequest = API.ContainerCommitRequest;
 
-export interface ContainerCommitResult {
-	id: string;
-}
+export type ContainerCommitResult = API.ContainerCommitResult;
 
-export interface ContainerGenerateComposeRequest {
-	containerIds: string[];
-}
+export type ContainerGenerateComposeRequest = API.ContainerGenerateComposeRequest;
 
-export interface ContainerGenerateComposeResponse {
-	composeContent: string;
-}
+export type ContainerGenerateComposeResponse = API.ContainerGenerateComposeResponse;

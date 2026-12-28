@@ -1,31 +1,8 @@
-import type { JSONValue } from '../../types/json';
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
 
-export interface Event {
-	id: string;
-	type: string;
-	severity: string;
-	title: string;
-	description?: string;
-	resourceType?: string;
-	resourceId?: string;
-	resourceName?: string;
-	userId?: string;
-	username?: string;
-	environmentId?: string;
-	metadata?: Record<string, JSONValue>;
-	timestamp: ISODateString;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type Event = API.Event;
 
-export interface EventSeverityCounts {
-	total: number;
-	info: number;
-	success: number;
-	warning: number;
-	error: number;
-}
+export type EventSeverityCounts = API.EventSeverityCounts;
 
 export const EventSeverityCounts = {
 	make(init: Partial<EventSeverityCounts> = {}): EventSeverityCounts {

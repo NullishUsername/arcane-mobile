@@ -1,3 +1,5 @@
+import type * as API from '@getarcaneapp/types';
+
 export interface ConfigMetadata {
 	key: string;
 	label: string;
@@ -6,13 +8,4 @@ export interface ConfigMetadata {
 	description?: string;
 }
 
-export interface TemplateMetadata {
-	version?: string;
-	author?: string;
-	tags?: string[];
-	remoteUrl?: string;
-	envUrl?: string;
-	documentationUrl?: string;
-	iconUrl?: string;
-	updatedAt?: string;
-}
+export type TemplateMetadata = API.TemplateMeta;

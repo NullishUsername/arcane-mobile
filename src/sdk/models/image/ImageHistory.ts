@@ -1,13 +1,7 @@
+import type * as API from '@getarcaneapp/types';
 import { D } from '../base/decoding';
 
-export interface ImageHistoryItem {
-	id: string;
-	created: number;
-	createdBy: string;
-	tags: string[];
-	size: number;
-	comment: string;
-}
+export type ImageHistoryItem = API.ImageHistoryItem;
 
 export const ImageHistoryItem = {
 	make(

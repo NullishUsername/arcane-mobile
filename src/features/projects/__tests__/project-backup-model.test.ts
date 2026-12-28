@@ -145,7 +145,7 @@ describe('backup rows', () => {
 	});
 
 	it('requires sharing when an external volume is not restored', () => {
-		const volumes = [{ key: 'ext', name: 'ext', included: true, kind: 'external' }];
+		const volumes = [{ key: 'ext', name: 'ext', included: true, kind: 'external' as const }];
 		expect(restoreAsNewSharesExternalVolumes(volumes, [])).toBe(true);
 		expect(restoreAsNewSharesExternalVolumes(volumes, ['ext'])).toBe(false);
 	});

@@ -109,7 +109,7 @@ function PortMappingRow({
 					)}
 				</View>
 				<Text style={{ fontSize: 11, fontWeight: '700', color: protocolTint(port) }}>
-					{port.protocolName.toUpperCase()}
+					{port.protocol.toUpperCase()}
 				</Text>
 				<EnvironmentLabel name={environmentName} color={environmentColor} />
 			</View>

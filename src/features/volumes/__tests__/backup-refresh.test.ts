@@ -4,7 +4,7 @@ import type { BackupEntry } from '@/sdk/models/volume/Backup';
 
 import { backupRefreshCount, mergeRefreshedBackups } from '../backup-refresh';
 
-function entry(id: string, status?: string): BackupEntry {
+function entry(id: string, status?: BackupEntry['status']): BackupEntry {
 	return { id, volumeName: 'v', size: 0, createdAt: '', status };
 }
 

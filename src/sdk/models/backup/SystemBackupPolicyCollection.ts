@@ -1,6 +1,7 @@
-import type { SystemBackupPolicy } from './SystemBackupPolicy';
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers } from '../base/compat';
 
-export interface SystemBackupPolicyCollection {
-	policies: SystemBackupPolicy[];
-	recoveryKeyStored: boolean;
-}
+export type SystemBackupPolicyCollection = MissingOnOlderServers<
+	API.SystemBackupPolicyCollection,
+	'localDockerEnabled'
+>;

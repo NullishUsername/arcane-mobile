@@ -1,23 +1,7 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
 import type { ImageUpdateResponse } from '../imageUpdate/ImageUpdate';
 
-export interface ImageUpdateInfo {
-	hasUpdate: boolean;
-	updateType: string;
-	currentVersion: string;
-	latestVersion: string;
-	currentDigest: string;
-	latestDigest: string;
-	checkTime?: ISODateString;
-	responseTimeMs: number;
-	error: string;
-	blocked?: boolean;
-	blockedReason?: string;
-	authMethod?: string;
-	authUsername?: string;
-	authRegistry?: string;
-	usedCredential?: boolean;
-}
+export type ImageUpdateInfo = API.ImageUpdateInfo;
 
 export const ImageUpdateInfo = {
 	make(init: Partial<ImageUpdateInfo> = {}): ImageUpdateInfo {
@@ -29,6 +13,7 @@ export const ImageUpdateInfo = {
 			latestVersion: init.latestVersion ?? '',
 			currentDigest: init.currentDigest ?? '',
 			latestDigest: init.latestDigest ?? '',
+			checkTime: init.checkTime ?? '',
 			responseTimeMs: init.responseTimeMs ?? 0,
 			error: init.error ?? ''
 		};

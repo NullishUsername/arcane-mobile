@@ -30,11 +30,11 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
 
 async function activityState(
 	client: ArcaneClient,
-	activityID: string
+	activityId: string
 ): Promise<TrackedProgress | undefined> {
 	const detail = await client.activities.detail({
 		envID: EnvironmentID.localDocker,
-		activityID,
+		activityId,
 		limit: 1
 	});
 	return activityProgress(detail.activity, backingUpPhase);
@@ -57,7 +57,7 @@ async function pollBackup(
 	run: SystemBackupRun
 ) {
 	const deadline = Date.now() + maxTrackingMs;
-	let activityID =
+	let activityId =
 		run.activityId && hasPermission('activities:read', EnvironmentID.localDocker)
 			? run.activityId
 			: undefined;
@@ -69,13 +69,13 @@ async function pollBackup(
 			return;
 		}
 		let state: TrackedProgress | undefined;
-		if (activityID) {
-			state = await activityState(client, activityID).catch((error: unknown) => {
-				if (!isCancellation(error)) activityID = undefined;
+		if (activityId) {
+			state = await activityState(client, activityId).catch((error: unknown) => {
+				if (!isCancellation(error)) activityId = undefined;
 				return undefined;
 			});
 		}
-		if (!activityID) state = await runState(client, run.id).catch(() => undefined);
+		if (!activityId) state = await runState(client, run.id).catch(() => undefined);
 		if (!state) continue;
 		if (state.outcome) {
 			LiveActivities.finish(key, state.outcome, state.progress);

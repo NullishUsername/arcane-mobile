@@ -1,23 +1,12 @@
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers } from '../base/compat';
 import { D, object } from '../base/decoding';
 
 export type PodmanAutoUpdateMode = 'rest' | 'systemd' | 'unavailable' | (string & {});
 
 export type PodmanSystemdScope = 'system' | 'user' | (string & {});
 
-export interface PodmanStatus {
-	detected: boolean;
-	podCount: number;
-	version?: string;
-	apiVersion?: string;
-	rootless: boolean;
-	quadletsSupported: boolean;
-	quadletAppsSupported: boolean;
-	autoUpdateMode: PodmanAutoUpdateMode;
-	systemdAvailable: boolean;
-	systemdScope?: PodmanSystemdScope;
-	systemdReason?: string;
-	reason?: string;
-}
+export type PodmanStatus = MissingOnOlderServers<API.PodmanStatus, 'podCount'>;
 
 export const PodmanStatus = {
 	decode(this: void, raw: unknown): PodmanStatus {
@@ -30,9 +19,10 @@ export const PodmanStatus = {
 			rootless: D.optBoolean(o, 'rootless') ?? false,
 			quadletsSupported: D.optBoolean(o, 'quadletsSupported') ?? false,
 			quadletAppsSupported: D.optBoolean(o, 'quadletAppsSupported') ?? false,
-			autoUpdateMode: D.optString(o, 'autoUpdateMode') || 'unavailable',
+			autoUpdateMode: (D.optString(o, 'autoUpdateMode') ||
+				'unavailable') as PodmanStatus['autoUpdateMode'],
 			systemdAvailable: D.optBoolean(o, 'systemdAvailable') ?? false,
-			systemdScope: D.optString(o, 'systemdScope') || undefined,
+			systemdScope: (D.optString(o, 'systemdScope') || undefined) as PodmanStatus['systemdScope'],
 			systemdReason: D.optString(o, 'systemdReason') || undefined,
 			reason: D.optString(o, 'reason') || undefined
 		};
@@ -42,13 +32,7 @@ export const PodmanStatus = {
 	}
 } as const;
 
-export interface PodmanUnitStatus {
-	name: string;
-	description?: string;
-	loadState: string;
-	activeState: string;
-	subState: string;
-}
+export type PodmanUnitStatus = API.PodmanUnitStatus;
 
 export const PodmanUnitStatus = {
 	decode(this: void, raw: unknown): PodmanUnitStatus {

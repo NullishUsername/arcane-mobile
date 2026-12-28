@@ -269,7 +269,7 @@ function BusiestContainerRow({
 				spacing={6}
 				modifiers={[frame({ minWidth: 76, alignment: 'trailing' })]}
 			>
-				{metric(sample.cpuPercent / 100, systemColors.blue, ResourceMetricsText.cpu(sample))}
+				{metric((sample.cpuPercent ?? 0) / 100, systemColors.blue, ResourceMetricsText.cpu(sample))}
 				{metric(
 					ResourceMetricsText.memoryPercent(sample) / 100,
 					systemColors.purple,

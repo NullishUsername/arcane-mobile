@@ -27,12 +27,13 @@ const vault: SecretProviderDefinition = {
 	name: 'HashiCorp Vault',
 	kind: 'http',
 	pathRequired: true,
+	version: 1,
 	inputs: [
 		{ key: 'baseUrl', label: 'Base URL', options: [], required: true, multiline: false },
 		{
 			key: 'authMethod',
 			label: 'Auth method',
-			defaultValue: 'token',
+			default: 'token',
 			options: [
 				{ value: 'token', label: 'Token' },
 				{ value: 'approle', label: 'AppRole' }
@@ -95,7 +96,7 @@ function variable(overrides: Partial<GlobalVariable>): GlobalVariable {
 		value: '',
 		isSecret: false,
 		allEnvironments: true,
-		environmentIDs: [],
+		environmentIds: [],
 		createdAt: '2026-12-01T00:00:00Z',
 		...overrides
 	};
@@ -103,9 +104,9 @@ function variable(overrides: Partial<GlobalVariable>): GlobalVariable {
 
 describe('SecretProvider decoding', () => {
 	it('decodes provider fields and defaults', () => {
-		expect(provider.presetID).toBe('vault-kv2');
+		expect(provider.presetId).toBe('vault-kv2');
 		expect(provider.credentialKeys).toEqual(['token', 'namespace']);
-		expect(provider.environmentIDs).toEqual([]);
+		expect(provider.environmentIds).toEqual([]);
 		expect(SecretProvider.displayPreset(provider)).toBe('HashiCorp Vault');
 	});
 });
@@ -208,7 +209,7 @@ describe('provider requests', () => {
 		expect(input.path).toBe('secret/app');
 		expect(input.inputs).toEqual({ baseUrl: 'https://vault.example' });
 		expect(input.credentials).toEqual({ token: 's3cret' });
-		expect(input.presetID).toBe('vault-kv2');
+		expect(input.presetId).toBe('vault-kv2');
 		expect(input.definition).toBe('');
 	});
 
@@ -219,7 +220,7 @@ describe('provider requests', () => {
 			clearedCredentials: { namespace: true }
 		};
 		const input = buildProviderInput(draft, customDefinitionChoice, vault);
-		expect(input.presetID).toBe('');
+		expect(input.presetId).toBe('');
 		expect(input.definition).toBe('id: custom');
 		expect(input.credentials).toEqual({ namespace: '' });
 	});

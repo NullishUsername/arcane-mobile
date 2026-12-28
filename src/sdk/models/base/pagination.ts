@@ -1,13 +1,8 @@
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers } from './compat';
 import type { QueryItem } from '../../client/url';
 
-export interface PaginationResponse {
-	totalPages: number;
-	totalItems: number;
-	currentPage: number;
-	itemsPerPage: number;
-	grandTotalItems?: number;
-	hasNextPage?: boolean;
-}
+export type PaginationResponse = MissingOnOlderServers<API.PaginationResponse, 'hasNextPage'>;
 
 export type SortOrder = 'asc' | 'desc';
 

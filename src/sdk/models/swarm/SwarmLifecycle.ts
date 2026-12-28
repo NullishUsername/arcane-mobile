@@ -1,51 +1,53 @@
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields, WithFields } from '../base/compat';
 import { D } from '../base/decoding';
 import { SwarmNodeAgentCandidate, SwarmNodeAgentState } from './SwarmNode';
 
-export interface SwarmNodeAgentReconcileResult {
-	nodeID: string;
-	state: SwarmNodeAgentState;
-	environmentID?: string;
-	candidates: SwarmNodeAgentCandidate[];
-}
+export type SwarmNodeAgentReconcileResult = RequiredFields<
+	API.NodeAgentReconcileResult,
+	'candidates'
+>;
 
 export const SwarmNodeAgentReconcileResult = {
 	id(this: void, value: SwarmNodeAgentReconcileResult): string {
-		return value.nodeID;
+		return value.nodeId;
 	},
 	make(
 		this: void,
-		args: Pick<SwarmNodeAgentReconcileResult, 'nodeID' | 'state'> &
+		args: Pick<SwarmNodeAgentReconcileResult, 'nodeId' | 'state'> &
 			Partial<SwarmNodeAgentReconcileResult>
 	): SwarmNodeAgentReconcileResult {
 		return {
-			nodeID: args.nodeID,
+			nodeId: args.nodeId,
 			state: args.state,
-			environmentID: args.environmentID,
+			environmentId: args.environmentId,
 			candidates: args.candidates ?? []
 		};
 	},
 	decode(this: void, raw: unknown): SwarmNodeAgentReconcileResult {
 		const o = D.object(raw, 'SwarmNodeAgentReconcileResult');
 		return {
-			nodeID: D.string(o, 'nodeId'),
-			state: D.optNested(o, 'state', SwarmNodeAgentState.decode) ?? 'none',
-			environmentID: D.optString(o, 'environmentId'),
+			nodeId: D.string(o, 'nodeId'),
+			state: (D.optNested(o, 'state', SwarmNodeAgentState.decode) ??
+				'none') as SwarmNodeAgentReconcileResult['state'],
+			environmentId: D.optString(o, 'environmentId'),
 			candidates: D.optArray(o, 'candidates', SwarmNodeAgentCandidate.decode) ?? []
 		};
 	},
 	encode(this: void, value: SwarmNodeAgentReconcileResult): Record<string, unknown> {
 		return {
-			nodeId: value.nodeID,
+			nodeId: value.nodeId,
 			state: value.state,
-			environmentId: value.environmentID,
+			environmentId: value.environmentId,
 			candidates: value.candidates.map(SwarmNodeAgentCandidate.encode)
 		};
 	}
 } as const;
 
-export interface SwarmNodeAgentReconcileResponse {
-	results: SwarmNodeAgentReconcileResult[];
-}
+export type SwarmNodeAgentReconcileResponse = WithFields<
+	API.NodeAgentReconcileResponse,
+	{ results: SwarmNodeAgentReconcileResult[] }
+>;
 
 export const SwarmNodeAgentReconcileResponse = {
 	make(
@@ -63,19 +65,18 @@ export const SwarmNodeAgentReconcileResponse = {
 	}
 } as const;
 
-export interface SwarmNodeAgentBindingRequest {
-	environmentID: string;
-	rebind: boolean;
-	replaceDeployment: boolean;
-}
+export type SwarmNodeAgentBindingRequest = RequiredFields<
+	API.NodeAgentBindingRequest,
+	'rebind' | 'replaceDeployment'
+>;
 
 export const SwarmNodeAgentBindingRequest = {
 	make(
-		args: Pick<SwarmNodeAgentBindingRequest, 'environmentID'> &
+		args: Pick<SwarmNodeAgentBindingRequest, 'environmentId'> &
 			Partial<SwarmNodeAgentBindingRequest>
 	): SwarmNodeAgentBindingRequest {
 		return {
-			environmentID: args.environmentID,
+			environmentId: args.environmentId,
 			rebind: args.rebind ?? false,
 			replaceDeployment: args.replaceDeployment ?? false
 		};
@@ -83,35 +84,30 @@ export const SwarmNodeAgentBindingRequest = {
 	decode(raw: unknown): SwarmNodeAgentBindingRequest {
 		const o = D.object(raw, 'SwarmNodeAgentBindingRequest');
 		return {
-			environmentID: D.string(o, 'environmentId'),
+			environmentId: D.string(o, 'environmentId'),
 			rebind: D.boolean(o, 'rebind'),
 			replaceDeployment: D.boolean(o, 'replaceDeployment')
 		};
 	},
 	encode(value: SwarmNodeAgentBindingRequest): Record<string, unknown> {
 		return {
-			environmentId: value.environmentID,
+			environmentId: value.environmentId,
 			rebind: value.rebind,
 			replaceDeployment: value.replaceDeployment
 		};
 	}
 } as const;
 
-export interface SwarmJoinCandidate {
-	environmentID: string;
-	environmentName: string;
-	environmentType: string;
-	status: string;
-}
+export type SwarmJoinCandidate = API.SwarmJoinCandidate;
 
 export const SwarmJoinCandidate = {
 	id(this: void, value: SwarmJoinCandidate): string {
-		return value.environmentID;
+		return value.environmentId;
 	},
 	decode(this: void, raw: unknown): SwarmJoinCandidate {
 		const o = D.object(raw, 'SwarmJoinCandidate');
 		return {
-			environmentID: D.string(o, 'environmentId'),
+			environmentId: D.string(o, 'environmentId'),
 			environmentName: D.string(o, 'environmentName'),
 			environmentType: D.string(o, 'environmentType'),
 			status: D.string(o, 'status')
@@ -119,7 +115,7 @@ export const SwarmJoinCandidate = {
 	},
 	encode(this: void, value: SwarmJoinCandidate): Record<string, unknown> {
 		return {
-			environmentId: value.environmentID,
+			environmentId: value.environmentId,
 			environmentName: value.environmentName,
 			environmentType: value.environmentType,
 			status: value.status
@@ -150,20 +146,13 @@ export const SwarmJoinEnvironmentRole = {
 	}
 } as const;
 
-export interface SwarmJoinEnvironmentTarget {
-	environmentID: string;
-	role: SwarmJoinEnvironmentRole;
-	availability?: string;
-	listenAddr?: string;
-	advertiseAddr?: string;
-	dataPathAddr?: string;
-}
+export type SwarmJoinEnvironmentTarget = API.SwarmJoinEnvironmentTarget;
 
 export const SwarmJoinEnvironmentTarget = {
 	decode(this: void, raw: unknown): SwarmJoinEnvironmentTarget {
 		const o = D.object(raw, 'SwarmJoinEnvironmentTarget');
 		return {
-			environmentID: D.string(o, 'environmentId'),
+			environmentId: D.string(o, 'environmentId'),
 			role: D.nested(o, 'role', SwarmJoinEnvironmentRole.decode),
 			availability: D.optString(o, 'availability'),
 			listenAddr: D.optString(o, 'listenAddr'),
@@ -173,7 +162,7 @@ export const SwarmJoinEnvironmentTarget = {
 	},
 	encode(this: void, value: SwarmJoinEnvironmentTarget): Record<string, unknown> {
 		return {
-			environmentId: value.environmentID,
+			environmentId: value.environmentId,
 			role: value.role,
 			availability: value.availability,
 			listenAddr: value.listenAddr,
@@ -183,10 +172,7 @@ export const SwarmJoinEnvironmentTarget = {
 	}
 } as const;
 
-export interface SwarmJoinEnvironmentsRequest {
-	remoteAddrs: string[];
-	targets: SwarmJoinEnvironmentTarget[];
-}
+export type SwarmJoinEnvironmentsRequest = API.SwarmJoinEnvironmentsRequest;
 
 export const SwarmJoinEnvironmentsRequest = {
 	make(
@@ -239,39 +225,36 @@ export const SwarmJoinEnvironmentResultState = {
 	}
 } as const;
 
-export interface SwarmJoinEnvironmentResult {
-	environmentID: string;
-	state: SwarmJoinEnvironmentResultState;
-	nodeID?: string;
-	error?: string;
-}
+export type SwarmJoinEnvironmentResult = API.SwarmJoinEnvironmentResult;
 
 export const SwarmJoinEnvironmentResult = {
 	id(this: void, value: SwarmJoinEnvironmentResult): string {
-		return value.environmentID;
+		return value.environmentId;
 	},
 	decode(this: void, raw: unknown): SwarmJoinEnvironmentResult {
 		const o = D.object(raw, 'SwarmJoinEnvironmentResult');
 		return {
-			environmentID: D.string(o, 'environmentId'),
-			state: D.nested(o, 'state', SwarmJoinEnvironmentResultState.decode),
-			nodeID: D.optString(o, 'nodeId'),
+			environmentId: D.string(o, 'environmentId'),
+			state: D.nested(
+				o,
+				'state',
+				SwarmJoinEnvironmentResultState.decode
+			) as SwarmJoinEnvironmentResult['state'],
+			nodeId: D.optString(o, 'nodeId'),
 			error: D.optString(o, 'error')
 		};
 	},
 	encode(this: void, value: SwarmJoinEnvironmentResult): Record<string, unknown> {
 		return {
-			environmentId: value.environmentID,
+			environmentId: value.environmentId,
 			state: value.state,
-			nodeId: value.nodeID,
+			nodeId: value.nodeId,
 			error: value.error
 		};
 	}
 } as const;
 
-export interface SwarmJoinEnvironmentsResponse {
-	results: SwarmJoinEnvironmentResult[];
-}
+export type SwarmJoinEnvironmentsResponse = API.SwarmJoinEnvironmentsResponse;
 
 export const SwarmJoinEnvironmentsResponse = {
 	make(

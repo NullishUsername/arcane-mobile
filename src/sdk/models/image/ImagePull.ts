@@ -1,8 +1,3 @@
-import type { ContainerRegistryCredential } from '../containerRegistry/ContainerRegistry';
+import type * as API from '@getarcaneapp/types';
 
-export interface ImagePullOptions {
-	imageName: string;
-	tag?: string;
-	auth?: ContainerRegistryCredential;
-	credentials?: ContainerRegistryCredential[];
-}
+export type ImagePullOptions = API.ImagePullOptions;

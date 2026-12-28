@@ -1,3 +1,5 @@
+import type * as API from '@getarcaneapp/types';
+
 export type TopologyNodeType = 'network' | 'container';
 
 export const TopologyNodeType = {
@@ -5,13 +7,7 @@ export const TopologyNodeType = {
 	container: 'container'
 } as const satisfies Record<string, TopologyNodeType>;
 
-export interface TopologyNodeMetadata {
-	driver?: string;
-	scope?: string;
-	status?: string;
-	image?: string;
-	isDefault?: boolean;
-}
+export type TopologyNodeMetadata = API.NetworkTopologyNodeMetadata;
 
 export interface TopologyNode {
 	id: string;
@@ -26,15 +22,6 @@ export const TopologyNode = {
 	}
 } as const;
 
-export interface TopologyEdge {
-	id: string;
-	source: string;
-	target: string;
-	ipv4Address?: string;
-	ipv6Address?: string;
-}
+export type TopologyEdge = API.NetworkTopologyEdge;
 
-export interface NetworkTopology {
-	nodes: TopologyNode[];
-	edges: TopologyEdge[];
-}
+export type NetworkTopology = API.NetworkTopology;

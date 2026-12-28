@@ -2,6 +2,7 @@ import { isLineBreak, isResourceName, parseWholeNumber, splitWhere } from '@/cor
 import { deepEqual } from '@/core/deep-equal';
 import type {
 	ContainerCreate,
+	ContainerRestartPolicyCreate,
 	EndpointSettingsCreate,
 	HostConfigCreate,
 	PortBindingCreate
@@ -326,7 +327,7 @@ export function createRequest(
 		binds: lines(draft.binds),
 		portBindings: portMap,
 		restartPolicy: {
-			name: draft.restartPolicy,
+			name: draft.restartPolicy as ContainerRestartPolicyCreate['name'],
 			maximumRetryCount: integer(draft.retryCount, 'Retry count')
 		},
 		privileged: draft.privileged,

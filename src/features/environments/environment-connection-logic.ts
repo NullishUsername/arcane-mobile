@@ -68,7 +68,7 @@ export function connectionPresentation({
 
 	const transport = (() => {
 		if (!environment.isEdge) return apiScheme?.toUpperCase() ?? 'Direct';
-		switch (environment.edgeTransport ?? environment.lastEdgeTransport) {
+		switch (environment.agentTransport ?? environment.lastAgentTransport) {
 			case 'grpc':
 				return 'gRPC';
 			case 'websocket':
@@ -88,7 +88,7 @@ export function connectionPresentation({
 
 	const security = (() => {
 		if (environment.isEdge) {
-			switch (environment.edgeSecurityMode) {
+			switch (environment.agentSecurityMode) {
 				case 'mtls':
 					return 'mTLS';
 				case 'token':
@@ -102,19 +102,19 @@ export function connectionPresentation({
 	})();
 
 	const securityIcon =
-		environment.edgeSecurityMode === 'mtls'
+		environment.agentSecurityMode === 'mtls'
 			? 'checkmark.shield'
 			: environment.isEdge || security === 'HTTPS'
 				? 'lock'
 				: 'network';
 
 	const roundTrip = (() => {
-		const value = details?.edgeRoundTripMs;
+		const value = details?.agentRoundTripMs;
 		if (value === undefined || !Number.isFinite(value) || value < 0) return '—';
 		return `${value.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ms`;
 	})();
 	const openStreams =
-		details?.edgeOpenStreams !== undefined ? String(details.edgeOpenStreams) : '—';
+		details?.agentOpenStreams !== undefined ? String(details.agentOpenStreams) : '—';
 	const connectionMode = environment.lastPollAt === undefined ? 'Persistent' : 'Polling';
 
 	const tunnelMetrics: ResourceMetadataItem[] = [
@@ -129,7 +129,7 @@ export function connectionPresentation({
 	];
 
 	const capabilities = (() => {
-		const list = environment.edgeCapabilities;
+		const list = environment.agentCapabilities;
 		if (!list || list.length === 0) return undefined;
 		const features = list.filter((capability) => !capability.includes('.'));
 		const commands = list.length - features.length;
@@ -169,7 +169,7 @@ export function connectionPresentation({
 		connectedAt: parseDate(environment.connectedAt),
 		lastPollAt: parseDate(environment.lastPollAt),
 		lastHeartbeat: parseDate(environment.lastHeartbeat),
-		certificate: environment.edgeMTLSCertificate
+		certificate: environment.agentMTLSCertificate
 	};
 }
 

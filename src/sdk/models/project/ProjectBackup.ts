@@ -1,6 +1,5 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
 import { D, decodeEnumString } from '../base/decoding';
-import type { UpdateBackupPolicy } from '../backup/UpdateBackupPolicy';
 
 export type ProjectVolumeKind = 'named' | 'external' | 'driverOpts' | 'bind' | (string & {});
 
@@ -11,16 +10,7 @@ export const ProjectVolumeKind = {
 	driverOpts: 'driverOpts'
 } as const;
 
-export interface ProjectVolume {
-	key: string;
-	name: string;
-	kind: ProjectVolumeKind;
-	driver?: string;
-	included: boolean;
-	missing?: boolean;
-	inUse?: boolean;
-	backupStore?: boolean;
-}
+export type ProjectVolume = API.ProjectVolume;
 
 export const ProjectVolume = {
 	decode(this: void, raw: unknown): ProjectVolume {
@@ -28,7 +18,7 @@ export const ProjectVolume = {
 		return {
 			key: D.string(o, 'key'),
 			name: D.optString(o, 'name') ?? '',
-			kind: decodeEnumString(o.kind, 'named'),
+			kind: decodeEnumString(o.kind, 'named') as ProjectVolume['kind'],
 			driver: D.optString(o, 'driver'),
 			included: D.optBoolean(o, 'included') ?? false,
 			missing: D.optBoolean(o, 'missing'),
@@ -38,10 +28,7 @@ export const ProjectVolume = {
 	}
 } as const;
 
-export interface ProjectExportOptions {
-	volumes: ProjectVolume[];
-	running: boolean;
-}
+export type ProjectExportOptions = API.ProjectExportOptions;
 
 export const ProjectExportOptions = {
 	decode(this: void, raw: unknown): ProjectExportOptions {
@@ -53,34 +40,15 @@ export const ProjectExportOptions = {
 	}
 } as const;
 
-export interface ExportProjectArchive {
-	volumes?: string[];
-	stopProject?: boolean;
-}
+export type ExportProjectArchive = API.ExportProjectArchive;
 
-export interface ImportProjectArchive {
-	uploadId: string;
-	name: string;
-	projectId?: string;
-	tags?: string[];
-	start?: boolean;
-}
+export type ImportProjectArchive = API.ImportProjectArchive;
 
 export type ProjectBackupDestination = 'local' | 's3' | 'local_s3' | (string & {});
 
-export interface CreateProjectBackupRequest {
-	stopContainers?: boolean;
-	destination?: ProjectBackupDestination;
-	s3DestinationId?: string;
-	volumes?: string[];
-}
+export type CreateProjectBackupRequest = API.CreateProjectBackupRequest;
 
-export interface ProjectBackupVolume {
-	key: string;
-	name: string;
-	kind?: ProjectVolumeKind;
-	included: boolean;
-}
+export type ProjectBackupVolume = API.ProjectBackupVolume;
 
 export const ProjectBackupVolume = {
 	decode(this: void, raw: unknown): ProjectBackupVolume {
@@ -88,7 +56,7 @@ export const ProjectBackupVolume = {
 		return {
 			key: D.string(o, 'key'),
 			name: D.optString(o, 'name') ?? '',
-			kind: D.optString(o, 'kind'),
+			kind: D.optString(o, 'kind') as ProjectBackupVolume['kind'],
 			included: D.optBoolean(o, 'included') ?? false
 		};
 	}
@@ -96,27 +64,7 @@ export const ProjectBackupVolume = {
 
 export type ProjectBackupStatus = 'running' | 'succeeded' | 'failed' | (string & {});
 
-export interface ProjectBackup {
-	id: string;
-	projectId: string;
-	projectName: string;
-	composeName: string;
-	status: ProjectBackupStatus;
-	trigger: string;
-	destination: ProjectBackupDestination;
-	createdAt: ISODateString;
-	completedAt?: ISODateString;
-	activityId?: string;
-	remoteAvailable?: boolean;
-	s3DestinationId?: string;
-	s3DestinationName?: string;
-	policyId?: string;
-	error?: string;
-	volumes: ProjectBackupVolume[];
-	size: number;
-	stoppedContainers: boolean;
-	files: boolean;
-}
+export type ProjectBackup = API.ProjectBackup;
 
 export const ProjectBackup = {
 	decode(this: void, raw: unknown): ProjectBackup {
@@ -126,9 +74,9 @@ export const ProjectBackup = {
 			projectId: D.optString(o, 'projectId') ?? '',
 			projectName: D.optString(o, 'projectName') ?? '',
 			composeName: D.optString(o, 'composeName') ?? '',
-			status: D.optString(o, 'status') ?? '',
-			trigger: D.optString(o, 'trigger') ?? '',
-			destination: D.optString(o, 'destination') ?? 'local',
+			status: (D.optString(o, 'status') ?? '') as ProjectBackup['status'],
+			trigger: (D.optString(o, 'trigger') ?? '') as ProjectBackup['trigger'],
+			destination: (D.optString(o, 'destination') ?? 'local') as ProjectBackup['destination'],
 			createdAt: D.string(o, 'createdAt'),
 			completedAt: D.optString(o, 'completedAt'),
 			activityId: D.optString(o, 'activityId'),
@@ -145,20 +93,7 @@ export const ProjectBackup = {
 	}
 } as const;
 
-export interface ProjectBackupPolicy {
-	id: string;
-	projectId: string;
-	schedule: string;
-	s3DestinationId?: string;
-	s3DestinationName?: string;
-	volumes?: string[];
-	retentionCount: number;
-	enabled: boolean;
-	stopContainers: boolean;
-	localEnabled: boolean;
-	s3Enabled: boolean;
-	lastRun?: ProjectBackup;
-}
+export type ProjectBackupPolicy = API.ProjectBackupPolicy;
 
 export const ProjectBackupPolicy = {
 	decode(this: void, raw: unknown): ProjectBackupPolicy {
@@ -180,10 +115,7 @@ export const ProjectBackupPolicy = {
 	}
 } as const;
 
-export interface ProjectBackupPolicyCollection {
-	policies: ProjectBackupPolicy[];
-	s3Available: boolean;
-}
+export type ProjectBackupPolicyCollection = API.ProjectBackupPolicyCollection;
 
 export const ProjectBackupPolicyCollection = {
 	decode(this: void, raw: unknown): ProjectBackupPolicyCollection {
@@ -195,22 +127,10 @@ export const ProjectBackupPolicyCollection = {
 	}
 } as const;
 
-export type UpdateProjectBackupPolicy = UpdateBackupPolicy & { volumes?: string[] };
+export type UpdateProjectBackupPolicy = API.UpdateProjectBackupPolicy;
 
-export interface RestoreProjectBackupRequest {
-	files?: boolean;
-	redeploy?: boolean;
-	volumes?: string[];
-}
+export type RestoreProjectBackupRequest = API.RestoreProjectBackupRequest;
 
-export interface RestoreProjectBackupAsNewRequest {
-	name: string;
-	volumes?: string[];
-	start?: boolean;
-	shareExternalVolumes?: boolean;
-}
+export type RestoreProjectBackupAsNewRequest = API.RestoreProjectBackupAsNewRequest;
 
-export interface DiscoverProjectBackupsRequest {
-	destination?: 'local' | 's3';
-	s3DestinationId?: string;
-}
+export type DiscoverProjectBackupsRequest = API.DiscoverBackupsRequest;

@@ -1,3 +1,4 @@
+import type * as API from '@getarcaneapp/types';
 import { D } from '../base/decoding';
 
 export type PatchDeploymentStatus =
@@ -9,18 +10,7 @@ export type PatchDeploymentStatus =
 
 export type PatchDeploymentDecision = 'approve' | 'reject' | 'rollback';
 
-export interface PatchDeployment {
-	id: string;
-	patchId: string;
-	workload: string;
-	sourceRef: string;
-	previousRef: string;
-	previousImageId: string;
-	rollbackRef?: string;
-	patchedRef: string;
-	patchedImageId: string;
-	status: PatchDeploymentStatus;
-}
+export type PatchDeployment = API.PatchDeployment;
 
 export const PatchDeployment = {
 	decode(this: void, raw: unknown): PatchDeployment {
@@ -35,7 +25,7 @@ export const PatchDeployment = {
 			rollbackRef: D.optString(o, 'rollbackRef') || undefined,
 			patchedRef: D.optString(o, 'patchedRef') ?? '',
 			patchedImageId: D.optString(o, 'patchedImageId') ?? '',
-			status: D.optString(o, 'status') ?? ''
+			status: (D.optString(o, 'status') ?? '') as PatchDeployment['status']
 		};
 	},
 

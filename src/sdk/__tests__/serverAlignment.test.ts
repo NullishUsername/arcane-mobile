@@ -54,7 +54,7 @@ describe('server alignment', () => {
 			dashboard: { type: 'pending', environmentId: 'e1', timestamp: '2026-01-01T00:00:00Z' }
 		});
 		assert.equal(event.type, 'pending');
-		assert.equal(event.environmentID, 'e1');
+		assert.equal(event.environmentId, 'e1');
 	});
 
 	it('sends terminal dimensions', () => {

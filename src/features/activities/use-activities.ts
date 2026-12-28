@@ -205,12 +205,12 @@ export function useActivitiesScreen(
 			actions.setTypeFilter('');
 			actions.setResourceFilter('');
 		},
-		isExpanded: (batchID: string) => expandedBatchIDs.has(batchID),
-		setExpanded: (batchID: string, expanded: boolean) =>
+		isExpanded: (batchId: string) => expandedBatchIDs.has(batchId),
+		setExpanded: (batchId: string, expanded: boolean) =>
 			setExpandedBatchIDs((current) => {
 				const next = new Set(current);
-				if (expanded) next.add(batchID);
-				else next.delete(batchID);
+				if (expanded) next.add(batchId);
+				else next.delete(batchId);
 				return next;
 			}),
 		openActivity: (activity: Activity) => navigation.openActivity(activity, store)

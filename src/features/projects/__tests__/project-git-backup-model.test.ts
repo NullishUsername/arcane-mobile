@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import type { GitOpsSync } from '@/sdk/models/gitOps/GitOps';
+
 import {
 	projectGitAccess,
 	projectGitBackupTitle,
@@ -35,7 +37,7 @@ describe('project Git backup', () => {
 			maxSyncBinarySize: 0,
 			createdAt: '',
 			updatedAt: ''
-		};
+		} as GitOpsSync;
 		expect(
 			projectGitSync(project, [
 				{ ...sync, id: 'other' },

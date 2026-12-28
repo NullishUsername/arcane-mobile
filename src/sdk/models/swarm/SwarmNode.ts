@@ -1,3 +1,5 @@
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields, MissingOnOlderServers, WithFields } from '../base/compat';
 import { D } from '../base/decoding';
 import type { ISODateString } from '../base/date';
 
@@ -59,46 +61,32 @@ export const SwarmNodeAgentBindingKind = {
 	}
 } as const;
 
-export interface SwarmNodeAgentCandidate {
-	environmentID: string;
-	environmentName: string;
-	environmentType: string;
-}
+export type SwarmNodeAgentCandidate = API.NodeAgentCandidate;
 
 export const SwarmNodeAgentCandidate = {
 	id(this: void, value: SwarmNodeAgentCandidate): string {
-		return value.environmentID;
+		return value.environmentId;
 	},
 	decode(this: void, raw: unknown): SwarmNodeAgentCandidate {
 		const o = D.object(raw, 'SwarmNodeAgentCandidate');
 		return {
-			environmentID: D.string(o, 'environmentId'),
+			environmentId: D.string(o, 'environmentId'),
 			environmentName: D.string(o, 'environmentName'),
 			environmentType: D.string(o, 'environmentType')
 		};
 	},
 	encode(this: void, value: SwarmNodeAgentCandidate): Record<string, unknown> {
 		return {
-			environmentId: value.environmentID,
+			environmentId: value.environmentId,
 			environmentName: value.environmentName,
 			environmentType: value.environmentType
 		};
 	}
 } as const;
 
-export interface SwarmNodeAgentStatus {
-	state: SwarmNodeAgentState;
-	bindingKind?: SwarmNodeAgentBindingKind;
-	environmentId?: string;
-	environmentName?: string;
-	environmentType?: string;
-	connected?: boolean;
-	lastHeartbeat?: ISODateString;
+export type SwarmNodeAgentStatus = RequiredFields<API.NodeAgentStatus, 'candidates'> & {
 	lastPollAt?: ISODateString;
-	reportedNodeId?: string;
-	reportedHostname?: string;
-	candidates: SwarmNodeAgentCandidate[];
-}
+};
 
 export const SwarmNodeAgentStatus = {
 	make(
@@ -122,8 +110,13 @@ export const SwarmNodeAgentStatus = {
 	decode(this: void, raw: unknown): SwarmNodeAgentStatus {
 		const o = D.object(raw, 'SwarmNodeAgentStatus');
 		return {
-			state: D.optNested(o, 'state', SwarmNodeAgentState.decode) ?? 'none',
-			bindingKind: D.optNested(o, 'bindingKind', SwarmNodeAgentBindingKind.decode),
+			state: (D.optNested(o, 'state', SwarmNodeAgentState.decode) ??
+				'none') as SwarmNodeAgentStatus['state'],
+			bindingKind: D.optNested(
+				o,
+				'bindingKind',
+				SwarmNodeAgentBindingKind.decode
+			) as SwarmNodeAgentStatus['bindingKind'],
 			environmentId: D.optString(o, 'environmentId'),
 			environmentName: D.optString(o, 'environmentName'),
 			environmentType: D.optString(o, 'environmentType'),
@@ -140,24 +133,7 @@ export const SwarmNodeAgentStatus = {
 	}
 } as const;
 
-export interface SwarmNode {
-	id: string;
-	hostname: string;
-	role: string;
-	availability: string;
-	status: string;
-	address?: string;
-	managerStatus?: string;
-	managerAddress?: string;
-	reachability?: string;
-	labels?: Record<string, string>;
-	systemLabels?: Record<string, string>;
-	engineVersion?: string;
-	platform?: string;
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-	agent: SwarmNodeAgentStatus;
-}
+export type SwarmNode = WithFields<API.SwarmNode, { agent: SwarmNodeAgentStatus }>;
 
 export const SwarmNode = {
 	make(
@@ -215,13 +191,7 @@ export const SwarmNode = {
 	}
 } as const;
 
-export interface SwarmNodeUpdateRequest {
-	version?: number;
-	name?: string;
-	labels?: Record<string, string>;
-	role?: string;
-	availability?: string;
-}
+export type SwarmNodeUpdateRequest = API.SwarmNodeBody;
 
 export interface SwarmNodeAgentDeploymentRequest {
 	rotate: boolean;
@@ -242,12 +212,10 @@ export interface SwarmDeploymentSnippetFile {
 	permissions: string;
 }
 
-export interface SwarmDeploymentSnippetMTLS {
-	dockerRun: string;
-	dockerCompose: string;
-	files: SwarmDeploymentSnippetFile[];
-	hostDirHint: string;
-}
+export type SwarmDeploymentSnippetMTLS = MissingOnOlderServers<
+	API.DeploymentSnippetMTLS,
+	'installCommand'
+>;
 
 export const SwarmDeploymentSnippetMTLS = {
 	make(
@@ -263,13 +231,10 @@ export const SwarmDeploymentSnippetMTLS = {
 	}
 } as const;
 
-export interface SwarmNodeAgentDeployment {
-	dockerRun: string;
-	dockerCompose: string;
-	mtls?: SwarmDeploymentSnippetMTLS;
-	environmentId: string;
-	agent: SwarmNodeAgentStatus;
-}
+export type SwarmNodeAgentDeployment = WithFields<
+	MissingOnOlderServers<API.SwarmNodeAgentDeployment, 'enrollmentToken' | 'installCommand'>,
+	{ agent: SwarmNodeAgentStatus; mtls?: SwarmDeploymentSnippetMTLS }
+>;
 
 export const SwarmNodeAgentDeployment = {
 	decode(this: void, raw: unknown): SwarmNodeAgentDeployment {
@@ -287,10 +252,4 @@ export const SwarmNodeAgentDeployment = {
 	}
 } as const;
 
-export interface SwarmNodeIdentity {
-	swarmNodeId: string;
-	hostname: string;
-	role: string;
-	engineVersion: string;
-	swarmActive: boolean;
-}
+export type SwarmNodeIdentity = API.SwarmNodeIdentity;

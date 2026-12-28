@@ -1,5 +1,3 @@
-import type { SystemVolumeBackupPolicy } from './SystemVolumeBackupPolicy';
+import type * as API from '@getarcaneapp/types';
 
-export interface SystemVolumeBackupPolicyCollection {
-	policies: SystemVolumeBackupPolicy[];
-}
+export type SystemVolumeBackupPolicyCollection = API.SystemVolumeBackupPolicyCollection;

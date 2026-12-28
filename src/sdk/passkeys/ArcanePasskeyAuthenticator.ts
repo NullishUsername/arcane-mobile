@@ -107,7 +107,10 @@ export class ArcanePasskeyAuthenticator {
 			'challenge' in args
 				? args.challenge
 				: await this.client.passkeys.beginMFA({ transactionId: args.transactionId });
-		const credential = await this.performCeremony('authenticate', challenge.options);
+		const credential = await this.performCeremony(
+			'authenticate',
+			challenge.options as Record<string, JSONValue>
+		);
 		const result = await this.client.passkeys.finishMFA({
 			transactionId: challenge.transactionId,
 			credential

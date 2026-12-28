@@ -1,30 +1,13 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields } from '../base/compat';
 
 export type GitCredentialAuthType = 'http' | 'ssh';
 
-export interface GitCredential {
-	id: string;
-	name: string;
-	host: string;
-	authType: GitCredentialAuthType;
-	repositoryCount: number;
-	updatedAt: ISODateString;
-}
+export type GitCredential = API.GitCredential;
 
-export interface CreateGitCredential {
-	name: string;
-	host: string;
-	authType: GitCredentialAuthType;
-	username?: string;
-	token?: string;
-	sshKey?: string;
-	sshKeyPassphrase?: string;
-}
+export type CreateGitCredential = RequiredFields<
+	API.GitCredentialInput,
+	'authType' | 'host' | 'name'
+>;
 
-export interface UpdateGitCredential {
-	name?: string;
-	username?: string;
-	token?: string;
-	sshKey?: string;
-	sshKeyPassphrase?: string;
-}
+export type UpdateGitCredential = API.GitCredentialInput;

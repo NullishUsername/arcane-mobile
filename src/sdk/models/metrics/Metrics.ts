@@ -1,3 +1,5 @@
+import type * as API from '@getarcaneapp/types';
+import type { NullsRemoved, WithFields } from '../base/compat';
 import type { ISODateString } from '../base/date';
 
 export type MetricsRange = '1h' | '6h' | '24h' | '7d';
@@ -12,44 +14,11 @@ export const MetricsRange = {
 
 export type MetricsAlertMetric = 'cpu' | 'memory' | 'disk' | 'cpu_temperature' | (string & {});
 
-export interface HostMetricPoint {
-	timestamp: ISODateString;
-	networkRxBytesPerSecond?: number;
-	networkTxBytesPerSecond?: number;
-	cpuTemperature?: number;
-	memoryTemperature?: number;
-	diskTemperature?: number;
-	cpuPercent: number;
-	memoryPercent: number;
-	diskPercent: number;
-	loadAverage1: number;
-	loadAverage5: number;
-	loadAverage15: number;
-	memoryUsedBytes: number;
-	memoryTotalBytes: number;
-	diskUsedBytes: number;
-	diskTotalBytes: number;
-}
+export type HostMetricPoint = NullsRemoved<API.HostMetricPoint>;
 
-export interface ResourceMetricPoint {
-	timestamp: ISODateString;
-	networkRxBytesPerSecond?: number;
-	networkTxBytesPerSecond?: number;
-	blockReadBytesPerSecond?: number;
-	blockWriteBytesPerSecond?: number;
-	cpuPercent: number;
-	memoryUsedBytes: number;
-	memoryLimitBytes: number;
-	containers: number;
-}
+export type ResourceMetricPoint = NullsRemoved<API.ResourceMetricPoint>;
 
-export interface HostDiskUsage {
-	mountpoint: string;
-	device: string;
-	fstype: string;
-	usedBytes: number;
-	totalBytes: number;
-}
+export type HostDiskUsage = API.HostDiskUsage;
 
 export interface MetricsHistory<T> {
 	from: ISODateString;
@@ -60,21 +29,11 @@ export interface MetricsHistory<T> {
 	enabled: boolean;
 }
 
-export interface HostMetricsHistory extends MetricsHistory<HostMetricPoint> {
-	disks?: HostDiskUsage[];
-}
+export type HostMetricsHistory = WithFields<API.HostMetricsHistory, { points: HostMetricPoint[] }>;
 
-export interface TemperatureSensor {
-	key: string;
-	temperature: number;
-}
+export type TemperatureSensor = API.TemperatureSensor;
 
-export interface HostTemperatures {
-	cpuTemperature?: number;
-	memoryTemperature?: number;
-	diskTemperature?: number;
-	sensors?: TemperatureSensor[];
-}
+export type HostTemperatures = API.HostTemperatures;
 
 function finite(value: unknown): number | undefined {
 	return typeof value === 'number' && Number.isFinite(value) ? value : undefined;

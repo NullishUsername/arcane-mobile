@@ -23,7 +23,7 @@ export type Toast = {
 	symbolTint?: string;
 	actionTitle?: string;
 	haptic: HapticKind;
-	activityID?: string;
+	activityId?: string;
 	activityProgress?: number;
 	activityState?: ToastActivityState;
 	isPersistent?: boolean;
@@ -74,7 +74,7 @@ export const Toasts = {
 		symbol: 'clock.arrow.circlepath',
 		symbolTint: systemColors.blue,
 		haptic: 'light',
-		activityID: id,
+		activityId: id,
 		activityProgress: progress,
 		activityState: 'running',
 		isPersistent: true,
@@ -151,7 +151,7 @@ function flushQueuedActivityUpdate() {
 	const queued = queuedActivityUpdate;
 	queuedActivityUpdate = undefined;
 	const current = currentToast();
-	if (!queued || !current || current.activityID !== queued.activityID) return;
+	if (!queued || !current || current.activityId !== queued.activityId) return;
 	applyActivityUpdate({ ...current, ...activityFields(queued) });
 }
 
@@ -191,7 +191,7 @@ export function showActivityToast(
 ) {
 	const normalized = progress === undefined ? undefined : clamp(progress);
 	const current = currentToast();
-	if (!current || current.activityID !== id) {
+	if (!current || current.activityId !== id) {
 		showToast(Toasts.activity(id, title, normalized, tapAction));
 		return;
 	}
@@ -251,7 +251,7 @@ export function finishActivityToast(
 ) {
 	cancelQueuedActivityUpdate();
 	const current = currentToast();
-	const updatesCurrent = current?.activityID === id;
+	const updatesCurrent = current?.activityId === id;
 	const base = updatesCurrent && current ? current : Toasts.activity(id, title, progress);
 	const toast: Toast = {
 		...base,

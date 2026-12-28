@@ -27,7 +27,7 @@ export interface ProjectWorkspace {
 	files: ProjectFile[];
 	fileTreeRevision: string;
 	fileTreeTruncated: boolean;
-	activityID?: string;
+	activityId?: string;
 }
 
 export const ProjectWorkspace = {
@@ -37,14 +37,14 @@ export const ProjectWorkspace = {
 			files: ProjectFile[];
 			fileTreeRevision: string;
 			fileTreeTruncated?: boolean;
-			activityID?: string;
+			activityId?: string;
 		}
 	): ProjectWorkspace {
 		return {
 			files: args.files,
 			fileTreeRevision: args.fileTreeRevision,
 			fileTreeTruncated: args.fileTreeTruncated ?? false,
-			activityID: args.activityID
+			activityId: args.activityId
 		};
 	},
 
@@ -54,7 +54,7 @@ export const ProjectWorkspace = {
 			files: D.array(o, 'files', D.cast<ProjectFile>),
 			fileTreeRevision: D.optString(o, 'fileTreeRevision') ?? '',
 			fileTreeTruncated: D.boolean(o, 'fileTreeTruncated'),
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 
@@ -78,7 +78,7 @@ export const ProjectWorkspace = {
 			files: value.files,
 			fileTreeRevision: value.fileTreeRevision,
 			fileTreeTruncated: value.fileTreeTruncated,
-			activityId: value.activityID
+			activityId: value.activityId
 		};
 	}
 } as const;

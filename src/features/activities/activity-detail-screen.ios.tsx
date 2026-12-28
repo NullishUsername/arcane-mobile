@@ -93,7 +93,7 @@ export function ActivityDetailScreen({
 	const { activity, messages } = model;
 	const error = activity.error;
 	const source = activity.sourceEnvironmentName;
-	const resourceID = activity.resourceID;
+	const resourceId = activity.resourceId;
 
 	return (
 		<>
@@ -192,8 +192,8 @@ export function ActivityDetailScreen({
 							{source !== undefined && source !== '' ? (
 								<Value label="Source" value={source} />
 							) : null}
-							{resourceID !== undefined && resourceID !== '' ? (
-								<Value label="Resource ID" value={resourceID} />
+							{resourceId !== undefined && resourceId !== '' ? (
+								<Value label="Resource ID" value={resourceId} />
 							) : null}
 						</Section>
 

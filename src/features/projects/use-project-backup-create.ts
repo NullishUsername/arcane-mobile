@@ -78,7 +78,8 @@ export function useProjectBackupCreate() {
 	const [loaded, setLoaded] = useState<Loaded>();
 	const [overrides, setOverrides] = useState<VolumeOverrides>({});
 	const [stopContainers, setStopContainers] = useState(true);
-	const [destination, setDestination] = useState('local');
+	const [destination, setDestination] =
+		useState<NonNullable<CreateProjectBackupRequest['destination']>>('local');
 	const [s3ID, setS3ID] = useState('');
 	const [busy, setBusy] = useState(false);
 	const [submitError, setSubmitError] = useState<string>();

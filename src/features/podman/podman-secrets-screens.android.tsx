@@ -36,11 +36,11 @@ const listContentStyle = { paddingBottom: 32 };
 function SecretRow({ model, secret }: { model: PodmanSecretsModel; secret: PodmanSecret }) {
 	const actions = model.menuActions(secret);
 	return (
-		<LongPressMenu title={secret.name} items={actions} style={rowStyle}>
+		<LongPressMenu title={secret.spec.name} items={actions} style={rowStyle}>
 			<RowIcon systemImage="key.fill" />
 			<View style={{ flex: 1, gap: 3 }}>
 				<Text numberOfLines={1} style={[m3Type.bodyLarge, { color: colors.label }]}>
-					{secret.name}
+					{secret.spec.name}
 				</Text>
 				<Text numberOfLines={1} style={[m3Type.bodySmall, { color: colors.secondaryLabel }]}>
 					{model.subtitle(secret)}

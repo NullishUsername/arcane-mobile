@@ -1,3 +1,4 @@
+import type { ContainerEditConfig } from '@/sdk/models/container/ContainerEditing';
 import assert from 'node:assert/strict';
 import { describe, it, test } from 'vite-plus/test';
 
@@ -378,7 +379,7 @@ describe('container configuration draft', () => {
 			memory: 0
 		},
 		networks: { bridge: { aliases: ['web'] } }
-	};
+	} satisfies ContainerEditConfig;
 
 	test('round-trips a loaded config without changes', () => {
 		const draft = draftFromConfig(config);

@@ -1,3 +1,5 @@
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers } from '../base/compat';
 import type { ISODateString } from '../base/date';
 import { parseArcaneJSON } from '../../http/json';
 import { D, DecodingError } from '../base/decoding';
@@ -44,14 +46,7 @@ export const MobilePushEvent = {
 	] as const satisfies readonly MobilePushEvent[]
 } as const;
 
-export interface MobilePushDevice {
-	id: string;
-	label: string;
-	events: Record<string, boolean>;
-	environmentIds: string[];
-	createdAt: ISODateString;
-	lastSeenAt?: ISODateString;
-}
+export type MobilePushDevice = API.ApnsDevice;
 
 export const MobilePushDevice = {
 	make(
@@ -68,12 +63,7 @@ export const MobilePushDevice = {
 	}
 } as const;
 
-export interface MobilePushStatus {
-	enabled: boolean;
-	channelId?: string;
-	relayUrl: string;
-	devices: MobilePushDevice[];
-}
+export type MobilePushStatus = MissingOnOlderServers<API.ApnsStatus, 'repairRequired'>;
 
 export const MobilePushStatus = {
 	make(
@@ -83,24 +73,11 @@ export const MobilePushStatus = {
 	}
 } as const;
 
-export interface MobilePushPairingToken {
-	token: string;
-	channelId: string;
-	expiresAt: ISODateString;
-}
+export type MobilePushPairingToken = API.ApnsPairingToken;
 
-export interface MobilePushRegisterDevice {
-	recipientId: string;
-	label: string;
-	events?: Record<string, boolean>;
-	environmentIds?: string[];
-}
+export type MobilePushRegisterDevice = API.ApnsRegisterDeviceRequest;
 
-export interface MobilePushUpdateDevice {
-	label?: string;
-	events?: Record<string, boolean>;
-	environmentIds?: string[];
-}
+export type MobilePushUpdateDevice = API.ApnsDeviceBody;
 
 export type MobilePushRouteKind =
 	| 'tab'

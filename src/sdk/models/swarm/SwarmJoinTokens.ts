@@ -1,57 +1,19 @@
-import type { JSONValue } from '../../types/json';
+import type * as API from '@getarcaneapp/types';
 
-export interface SwarmInitRequest {
-	listenAddr?: string;
-	advertiseAddr?: string;
-	dataPathAddr?: string;
-	dataPathPort?: number;
-	forceNewCluster?: boolean;
-	spec: JSONValue;
-	autoLockManagers?: boolean;
-	availability?: string;
-	defaultAddrPool?: string[];
-	subnetSize?: number;
-}
+export type SwarmInitRequest = API.SwarmInitRequest;
 
-export interface SwarmInitResponse {
-	nodeId: string;
-}
+export type SwarmInitResponse = API.SwarmInitResponse;
 
-export interface SwarmJoinRequest {
-	listenAddr?: string;
-	advertiseAddr?: string;
-	dataPathAddr?: string;
-	remoteAddrs: string[];
-	joinToken: string;
-	availability?: string;
-}
+export type SwarmJoinRequest = API.SwarmJoinRequest;
 
-export interface SwarmLeaveRequest {
-	force?: boolean;
-}
+export type SwarmLeaveRequest = API.SwarmLeaveRequest;
 
-export interface SwarmUnlockRequest {
-	key: string;
-}
+export type SwarmUnlockRequest = API.SwarmUnlockRequest;
 
-export interface SwarmUnlockKeyResponse {
-	unlockKey: string;
-}
+export type SwarmUnlockKeyResponse = API.SwarmUnlockKeyResponse;
 
-export interface SwarmJoinTokens {
-	worker: string;
-	manager: string;
-}
+export type SwarmJoinTokens = API.SwarmJoinTokensResponse;
 
-export interface SwarmRotateJoinTokensRequest {
-	rotateWorkerToken?: boolean;
-	rotateManagerToken?: boolean;
-}
+export type SwarmRotateJoinTokensRequest = API.SwarmRotateJoinTokensRequest;
 
-export interface SwarmUpdateRequest {
-	version?: number;
-	spec: JSONValue;
-	rotateWorkerToken?: boolean;
-	rotateManagerToken?: boolean;
-	rotateManagerUnlockKey?: boolean;
-}
+export type SwarmUpdateRequest = API.SwarmUpdateRequest;

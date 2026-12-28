@@ -72,7 +72,7 @@ function VariableSyncStatusRow({ status }: { status: EnvironmentSyncStatus }) {
 			<Icon name={icon} size={18} color={tint} />
 			<View style={{ flex: 1, gap: 2 }}>
 				<Text style={[m3Type.titleSmall, { color: colors.label }]}>
-					{status.environmentName || status.environmentID}
+					{status.environmentName || status.environmentId}
 				</Text>
 				{status.error ? (
 					<Text style={[m3Type.bodySmall, { color: systemColors.red }]}>{status.error}</Text>
@@ -250,7 +250,7 @@ function SyncStatusSection({ model }: { model: VariablesModel }) {
 				</Pressable>
 				{model.showsSyncStatus
 					? model.snapshot.syncStatuses.map((status) => (
-							<VariableSyncStatusRow key={status.environmentID} status={status} />
+							<VariableSyncStatusRow key={status.environmentId} status={status} />
 						))
 					: null}
 			</MaterialListGroup>

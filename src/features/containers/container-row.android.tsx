@@ -39,13 +39,17 @@ import { useLifecycleProgress } from './container-actions';
 import type { ContainerRowMetrics } from './use-containers-list';
 
 export const ContainerResourceText = {
-	cpu: (sample: ContainerResourceSample) => percentText(sample.cpuPercent),
+	cpu: (sample: ContainerResourceSample) =>
+		sample.cpuPercent === undefined ? '—' : percentText(sample.cpuPercent),
 	memoryUsed: (sample: ContainerResourceSample) => formatFileBytes(sample.memoryUsageBytes),
 	memoryLimit: (sample: ContainerResourceSample) =>
 		sample.memoryLimitBytes > 0 ? `of ${formatFileBytes(sample.memoryLimitBytes)}` : undefined,
 	accessibility(sample: ContainerResourceSample) {
 		const limit = ContainerResourceText.memoryLimit(sample);
-		return `CPU ${ContainerResourceText.cpu(sample)}, memory ${ContainerResourceText.memoryUsed(sample)}${limit ? ` ${limit}` : ''}`;
+		const memory = `memory ${ContainerResourceText.memoryUsed(sample)}${limit ? ` ${limit}` : ''}`;
+		return sample.cpuPercent === undefined
+			? memory
+			: `CPU ${ContainerResourceText.cpu(sample)}, ${memory}`;
 	}
 };
 

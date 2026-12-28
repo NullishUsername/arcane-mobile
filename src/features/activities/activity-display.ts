@@ -152,9 +152,9 @@ export const ActivityDisplay = {
 	},
 
 	sourceEnvironmentKey(this: void, activity: Activity): string {
-		const trimmedSource = activity.sourceEnvironmentID?.trim() ?? '';
+		const trimmedSource = activity.sourceEnvironmentId?.trim() ?? '';
 		if (trimmedSource !== '') return trimmedSource;
-		const trimmedEnvironment = activity.environmentID.trim();
+		const trimmedEnvironment = activity.environmentId.trim();
 		return trimmedEnvironment === '' ? EnvironmentID.localDocker : trimmedEnvironment;
 	},
 

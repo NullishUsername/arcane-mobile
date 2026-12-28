@@ -225,7 +225,7 @@ function BusiestRow({
 				<EnvironmentLabel name={environmentName} />
 			</View>
 			<View style={{ alignItems: 'flex-end', gap: 6, minWidth: 76 }}>
-				{metric(sample.cpuPercent / 100, systemColors.blue, ResourceMetricsText.cpu(sample))}
+				{metric((sample.cpuPercent ?? 0) / 100, systemColors.blue, ResourceMetricsText.cpu(sample))}
 				{metric(
 					ResourceMetricsText.memoryPercent(sample) / 100,
 					systemColors.purple,

@@ -1,39 +1,24 @@
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields } from '../base/compat';
 import type { PaginationResponse } from '../base/pagination';
 import { D } from '../base/decoding';
 
-export interface VolumeUsageData {
-	size: number;
-	refCount: number;
-}
+export type VolumeUsageData = API.UsageData;
 
 export const VolumeUsageData = {
 	make(this: void, init: Partial<VolumeUsageData> = {}): VolumeUsageData {
-		return { size: init.size ?? 0, refCount: init.refCount ?? 0 };
+		return { Size: init.Size ?? 0, RefCount: init.RefCount ?? 0 };
 	},
 	decode(this: void, raw: unknown): VolumeUsageData {
 		const o = D.object(raw, 'VolumeUsageData');
-		return { size: D.number(o, 'Size'), refCount: D.number(o, 'RefCount') };
+		return { Size: D.number(o, 'Size'), RefCount: D.number(o, 'RefCount') };
 	},
 	encode(this: void, value: VolumeUsageData): Record<string, unknown> {
-		return { Size: value.size, RefCount: value.refCount };
+		return { ...value };
 	}
 } as const;
 
-export interface Volume {
-	id: string;
-	name: string;
-	driver: string;
-	mountpoint: string;
-	scope: string;
-	options: Record<string, string>;
-	labels: Record<string, string>;
-	createdAt: string;
-	inUse: boolean;
-	usageData?: VolumeUsageData;
-	size: number;
-	containers: string[];
-	activityID?: string;
-}
+export type Volume = API.Volume;
 
 export const Volume = {
 	make(
@@ -65,15 +50,14 @@ export const Volume = {
 			usageData: D.optNested(o, 'usageData', VolumeUsageData.decode),
 			size: D.optNumber(o, 'size') ?? 0,
 			containers: D.optArray(o, 'containers', D.str) ?? [],
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 	encode(this: void, value: Volume): Record<string, unknown> {
-		const { activityID, usageData, ...rest } = value;
+		const { usageData, ...rest } = value;
 		return {
 			...rest,
-			usageData: usageData === undefined ? undefined : VolumeUsageData.encode(usageData),
-			activityId: activityID
+			usageData: usageData === undefined ? undefined : VolumeUsageData.encode(usageData)
 		};
 	}
 } as const;
@@ -87,7 +71,7 @@ export interface VolumeUsageCounts {
 export interface VolumePruneReport {
 	volumesDeleted: string[];
 	spaceReclaimed: number;
-	activityID?: string;
+	activityId?: string;
 }
 
 export const VolumePruneReport = {
@@ -96,35 +80,25 @@ export const VolumePruneReport = {
 		return {
 			volumesDeleted: D.array(o, 'volumesDeleted', D.str),
 			spaceReclaimed: D.number(o, 'spaceReclaimed'),
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 	encode(this: void, value: VolumePruneReport): Record<string, unknown> {
 		return {
 			volumesDeleted: value.volumesDeleted,
 			spaceReclaimed: value.spaceReclaimed,
-			activityId: value.activityID
+			activityId: value.activityId
 		};
 	}
 } as const;
 
-export interface CreateVolume {
-	name: string;
-	driver?: string;
+export type CreateVolume = RequiredFields<API.VolumeBody, 'name'> & {
 	driverOpts?: Record<string, string>;
-	labels?: Record<string, string>;
-}
+};
 
-export interface VolumeUsage {
-	inUse: boolean;
-	containers: string[];
-}
+export type VolumeUsage = API.VolumeUsageResponse;
 
-export interface VolumeSizeInfo {
-	name: string;
-	size: number;
-	refCount: number;
-}
+export type VolumeSizeInfo = API.VolumeSizeInfo;
 
 export interface VolumeListPage {
 	success: boolean;

@@ -1,71 +1,26 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, RequiredFields } from '../base/compat';
 
-export interface SwarmStackSummary {
-	id: string;
-	name: string;
-	namespace: string;
-	services: number;
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-}
+export type SwarmStackSummary = MissingOnOlderServers<API.SwarmStackSummary, 'hasSource'>;
 
-export interface SwarmStackInspect {
-	name: string;
-	namespace: string;
-	services: number;
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-}
+export type SwarmStackInspect = API.SwarmStackInspect;
 
-export interface SwarmSyncFile {
-	relativePath: string;
-	content: string;
-}
+export type SwarmSyncFile = API.SwarmSyncFile;
 
-export interface SwarmStackDeployRequest {
-	name: string;
-	composeContent: string;
-	envContent?: string;
-	files?: SwarmSyncFile[];
-	withRegistryAuth?: boolean;
-	prune?: boolean;
-	resolveImage?: string;
-	workingDir?: string;
-}
+export type SwarmStackDeployRequest = API.SwarmStackDeployRequest;
 
-export interface SwarmStackDeployResponse {
-	name: string;
-}
+export type SwarmStackDeployResponse = API.SwarmStackDeployResponse;
 
-export interface SwarmStackSource {
-	name: string;
-	composeContent: string;
-	envContent?: string;
-	files?: SwarmSyncFile[];
-}
+export type SwarmStackSource = API.SwarmStackSource;
 
-export interface SwarmStackSourceUpdateRequest {
-	composeContent: string;
-	envContent?: string;
-	files?: SwarmSyncFile[];
-}
+export type SwarmStackSourceUpdateRequest = RequiredFields<
+	API.SwarmStackSourceBody,
+	'composeContent'
+>;
 
-export interface SwarmStackRenderConfigRequest {
-	name: string;
-	composeContent: string;
-	envContent?: string;
-}
+export type SwarmStackRenderConfigRequest = API.SwarmStackRenderConfigRequest;
 
-export interface SwarmStackRenderConfigResponse {
-	name: string;
-	renderedCompose: string;
-	services: string[];
-	networks: string[];
-	volumes: string[];
-	configs: string[];
-	secrets: string[];
-	warnings?: string[];
-}
+export type SwarmStackRenderConfigResponse = API.SwarmStackRenderConfigResponse;
 
 export const SwarmStackRenderConfigResponse = {
 	make(

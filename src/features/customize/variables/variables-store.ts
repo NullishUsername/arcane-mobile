@@ -209,23 +209,23 @@ export class VariablesStore {
 		}
 	}
 
-	scopeLabel(variable: Pick<GlobalVariable, 'allEnvironments' | 'environmentIDs'>): string {
+	scopeLabel(variable: Pick<GlobalVariable, 'allEnvironments' | 'environmentIds'>): string {
 		if (variable.allEnvironments) return 'All agents';
-		if (variable.environmentIDs.length === 0) return 'No agents';
-		return variable.environmentIDs.map((id) => this.environmentNamesByID.get(id) ?? id).join(', ');
+		if (variable.environmentIds.length === 0) return 'No agents';
+		return variable.environmentIds.map((id) => this.environmentNamesByID.get(id) ?? id).join(', ');
 	}
 
 	private mergeSyncStatuses(statuses: EnvironmentSyncStatus[]) {
 		if (statuses.length === 0) return;
-		const byID = new Map(this.state.syncStatuses.map((status) => [status.environmentID, status]));
+		const byID = new Map(this.state.syncStatuses.map((status) => [status.environmentId, status]));
 		for (const status of statuses) {
-			byID.set(status.environmentID, {
+			byID.set(status.environmentId, {
 				...status,
 				environmentName:
-					status.environmentName || this.environmentNamesByID.get(status.environmentID)
+					status.environmentName || this.environmentNamesByID.get(status.environmentId)
 			});
 		}
-		const name = (status: EnvironmentSyncStatus) => status.environmentName ?? status.environmentID;
+		const name = (status: EnvironmentSyncStatus) => status.environmentName ?? status.environmentId;
 		this.update({
 			syncStatuses: [...byID.values()].sort((lhs, rhs) =>
 				name(lhs).localeCompare(name(rhs), undefined, { sensitivity: 'base' })

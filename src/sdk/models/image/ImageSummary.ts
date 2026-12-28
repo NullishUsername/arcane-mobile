@@ -1,31 +1,15 @@
+import type * as API from '@getarcaneapp/types';
+import type { EnvironmentFailure } from '../../pagination/PaginatedResponse';
+import type { MissingOnOlderServers, WithFields } from '../base/compat';
 import type { JSONValue } from '../../types/json';
 import { D } from '../base/decoding';
 import type { PaginationResponse } from '../base/pagination';
-import type { EnvironmentFailure } from '../../pagination/PaginatedResponse';
 import type { VulnerabilityScanSummary } from '../vulnerability/VulnerabilityScan';
 import type { ImageUpdateInfo } from './ImageUpdateInfo';
 
-export interface ImageUsedBy {
-	type: string;
-	name: string;
-	id?: string;
-}
+export type ImageUsedBy = API.ImageUsedBy;
 
-export interface ImageSummary {
-	id: string;
-	repoTags: string[];
-	repoDigests: string[];
-	created: number;
-	size: number;
-	virtualSize: number;
-	labels: Record<string, JSONValue>;
-	inUse: boolean;
-	usedBy?: ImageUsedBy[];
-	repo: string;
-	tag: string;
-	updateInfo?: ImageUpdateInfo;
-	vulnerabilityScan?: VulnerabilityScanSummary;
-}
+export type ImageSummary = API.ImageSummary;
 
 export const ImageSummary = {
 	make(this: void, init: Partial<ImageSummary> & Pick<ImageSummary, 'id'>): ImageSummary {
@@ -63,10 +47,7 @@ export const ImageSummary = {
 	}
 } as const;
 
-export interface ImagePruneReport {
-	imagesDeleted: string[];
-	spaceReclaimed: number;
-}
+export type ImagePruneReport = API.ImagePruneReport;
 
 export const ImagePruneReport = {
 	make(init: Partial<ImagePruneReport> = {}): ImagePruneReport {
@@ -74,12 +55,10 @@ export const ImagePruneReport = {
 	}
 } as const;
 
-export interface ImageUsageCounts {
-	imagesInuse: number;
-	imagesUnused: number;
-	totalImages: number;
-	totalImageSize: number;
-}
+export type ImageUsageCounts = MissingOnOlderServers<
+	API.ImageUsageCounts,
+	'hardenedEndOfLife' | 'hardenedEndingSoon'
+>;
 
 export const ImageUsageCounts = {
 	make(init: Partial<ImageUsageCounts> = {}): ImageUsageCounts {
@@ -92,9 +71,7 @@ export const ImageUsageCounts = {
 	}
 } as const;
 
-export interface ImageLoadResult {
-	stream: string;
-}
+export type ImageLoadResult = API.ImageLoadResult;
 
 export const ImageLoadResult = {
 	make(init: Partial<ImageLoadResult> = {}): ImageLoadResult {
@@ -102,12 +79,14 @@ export const ImageLoadResult = {
 	}
 } as const;
 
-export interface ImageListResponse {
-	success: boolean;
-	data: ImageSummary[];
-	pagination: PaginationResponse;
-	failedEnvironments?: EnvironmentFailure[];
-}
+export type ImageListResponse = WithFields<
+	API.ImageListResponse,
+	{
+		pagination: PaginationResponse;
+		failedEnvironments?: EnvironmentFailure[];
+		maxImageUploadSize?: number;
+	}
+>;
 
 export const ImageListResponse = {
 	decode(raw: unknown): ImageListResponse {

@@ -1,5 +1,3 @@
-export interface SystemVolumeBackupOption {
-	name: string;
-	anonymous: boolean;
-	available: boolean;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type SystemVolumeBackupOption = API.SystemVolumeBackupOption;

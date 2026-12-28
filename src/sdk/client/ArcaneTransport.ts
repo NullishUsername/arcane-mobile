@@ -32,7 +32,11 @@ import {
 	type PreparedRequest
 } from './proxyRequestSupport';
 import { appendingAPIPath, webSocketURL, withQueryItems, type QueryItem } from './url';
-import { v3ResponseNormalizer, type ResponseNormalizer } from './v3Responses';
+import {
+	environmentResponseNormalizer,
+	v3ResponseNormalizer,
+	type ResponseNormalizer
+} from './v3Responses';
 import { translateRouteForV3, type APIRoute } from './v3Routes';
 import { NDJSONStream } from '../streaming/NDJSONStream';
 import type { WebSocketStreamConfig } from '../streaming/Streams';
@@ -123,7 +127,7 @@ function parseVersionProbe(
 	}
 }
 
-function normalizeV3ResponseText(text: string, normalize: ResponseNormalizer | undefined): string {
+function normalizeResponseText(text: string, normalize: ResponseNormalizer | undefined): string {
 	if (normalize === undefined || text.trim() === '') return text;
 	try {
 		return encodeArcaneJSON(normalize(parseArcaneJSON(text)));
@@ -319,8 +323,12 @@ export class ArcaneTransport {
 			expectsJSONResponse: true
 		});
 		const text = decodeUTF8(bytes);
-		if (this.generationState.current !== 'v3') return text;
-		return normalizeV3ResponseText(text, v3ResponseNormalizer(method, path));
+		return normalizeResponseText(
+			text,
+			this.generationState.current === 'v3'
+				? v3ResponseNormalizer(method, path)
+				: environmentResponseNormalizer(method, path)
+		);
 	}
 
 	async rawDataRequest(

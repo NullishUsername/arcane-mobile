@@ -1,19 +1,13 @@
-import type { JSONValue } from '../../types/json';
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
 import { D } from '../base/decoding';
 
-export interface SwarmServicePort {
-	protocolName: string;
-	targetPort: number;
-	publishedPort?: number;
-	publishMode?: string;
-}
+export type SwarmServicePort = API.SwarmServicePort;
 
 export const SwarmServicePort = {
 	decode(this: void, raw: unknown): SwarmServicePort {
 		const o = D.object(raw, 'SwarmServicePort');
 		return {
-			protocolName: D.string(o, 'protocol'),
+			protocol: D.string(o, 'protocol'),
 			targetPort: D.int(o, 'targetPort'),
 			publishedPort: D.optInt(o, 'publishedPort'),
 			publishMode: D.optString(o, 'publishMode')
@@ -21,7 +15,7 @@ export const SwarmServicePort = {
 	},
 	encode(this: void, value: SwarmServicePort): Record<string, unknown> {
 		return {
-			protocol: value.protocolName,
+			protocol: value.protocol,
 			targetPort: value.targetPort,
 			publishedPort: value.publishedPort,
 			publishMode: value.publishMode
@@ -29,32 +23,9 @@ export const SwarmServicePort = {
 	}
 } as const;
 
-export interface SwarmServiceMount {
-	type: string;
-	source?: string;
-	target: string;
-	readOnly?: boolean;
-	volumeDriver?: string;
-	volumeOptions?: Record<string, string>;
-	devicePath?: string;
-}
+export type SwarmServiceMount = API.SwarmServiceMount;
 
-export interface SwarmServiceSummary {
-	id: string;
-	name: string;
-	image: string;
-	mode: string;
-	replicas: number;
-	runningReplicas: number;
-	ports: SwarmServicePort[];
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-	labels?: Record<string, string>;
-	stackName?: string;
-	nodes: string[];
-	networks: string[];
-	mounts: SwarmServiceMount[];
-}
+export type SwarmServiceSummary = API.SwarmServiceSummary;
 
 export const SwarmServiceSummary = {
 	make(
@@ -75,7 +46,7 @@ export const SwarmServiceSummary = {
 			ports: args.ports ?? [],
 			createdAt: args.createdAt,
 			updatedAt: args.updatedAt,
-			labels: args.labels,
+			labels: args.labels ?? {},
 			stackName: args.stackName,
 			nodes: args.nodes ?? [],
 			networks: args.networks ?? [],
@@ -88,13 +59,13 @@ export const SwarmServiceSummary = {
 			id: D.string(o, 'id'),
 			name: D.string(o, 'name'),
 			image: D.string(o, 'image'),
-			mode: D.string(o, 'mode'),
+			mode: D.string(o, 'mode') as SwarmServiceSummary['mode'],
 			replicas: D.int(o, 'replicas'),
 			runningReplicas: D.int(o, 'runningReplicas'),
 			ports: D.array(o, 'ports', SwarmServicePort.decode),
 			createdAt: D.string(o, 'createdAt'),
 			updatedAt: D.string(o, 'updatedAt'),
-			labels: D.optRecord(o, 'labels', D.str),
+			labels: D.optRecord(o, 'labels', D.str) ?? {},
 			stackName: D.optString(o, 'stackName'),
 			nodes: D.array(o, 'nodes', D.str),
 			networks: D.array(o, 'networks', D.str),
@@ -106,39 +77,11 @@ export const SwarmServiceSummary = {
 	}
 } as const;
 
-export interface SwarmServiceNetworkIPAMConfig {
-	subnet?: string;
-	gateway?: string;
-	ipRange?: string;
-}
+export type SwarmServiceNetworkIPAMConfig = API.SwarmServiceNetworkIPAMConfig;
 
-export interface SwarmServiceNetworkConfigDetail {
-	name: string;
-	driver: string;
-	scope: string;
-	enableIPv4: boolean;
-	enableIPv6: boolean;
-	options?: Record<string, string>;
-	ipv4Configs?: SwarmServiceNetworkIPAMConfig[];
-	ipv6Configs?: SwarmServiceNetworkIPAMConfig[];
-}
+export type SwarmServiceNetworkConfigDetail = API.SwarmServiceNetworkConfigDetail;
 
-export interface SwarmServiceNetworkDetail {
-	id: string;
-	name: string;
-	driver: string;
-	scope: string;
-	internalNetwork: boolean;
-	attachable: boolean;
-	ingress: boolean;
-	enableIPv4: boolean;
-	enableIPv6: boolean;
-	configFrom?: string;
-	configOnly: boolean;
-	options?: Record<string, string>;
-	ipamConfigs?: SwarmServiceNetworkIPAMConfig[];
-	configNetwork?: SwarmServiceNetworkConfigDetail;
-}
+export type SwarmServiceNetworkDetail = API.SwarmServiceNetworkDetail;
 
 export const SwarmServiceNetworkDetail = {
 	decode(this: void, raw: unknown): SwarmServiceNetworkDetail {
@@ -148,7 +91,7 @@ export const SwarmServiceNetworkDetail = {
 			name: D.string(o, 'name'),
 			driver: D.string(o, 'driver'),
 			scope: D.string(o, 'scope'),
-			internalNetwork: D.boolean(o, 'internal'),
+			internal: D.boolean(o, 'internal'),
 			attachable: D.boolean(o, 'attachable'),
 			ingress: D.boolean(o, 'ingress'),
 			enableIPv4: D.boolean(o, 'enableIPv4'),
@@ -161,35 +104,23 @@ export const SwarmServiceNetworkDetail = {
 		};
 	},
 	encode(this: void, value: SwarmServiceNetworkDetail): Record<string, unknown> {
-		const { internalNetwork, ...rest } = value;
-		return { ...rest, internal: internalNetwork };
+		return { ...value };
 	}
 } as const;
 
-export interface SwarmServiceInspect {
-	id: string;
-	version: JSONValue;
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-	spec: JSONValue;
-	endpoint: JSONValue;
-	updateStatus?: JSONValue;
-	nodes?: string[];
-	networkDetails?: Record<string, SwarmServiceNetworkDetail>;
-	mounts?: SwarmServiceMount[];
-}
+export type SwarmServiceInspect = API.SwarmServiceInspect;
 
 export const SwarmServiceInspect = {
 	decode(this: void, raw: unknown): SwarmServiceInspect {
 		const o = D.object(raw, 'SwarmServiceInspect');
 		return {
 			id: D.string(o, 'id'),
-			version: (o['version'] ?? null) as JSONValue,
+			version: o['version'] as SwarmServiceInspect['version'],
 			createdAt: D.string(o, 'createdAt'),
 			updatedAt: D.string(o, 'updatedAt'),
-			spec: (o['spec'] ?? null) as JSONValue,
-			endpoint: (o['endpoint'] ?? null) as JSONValue,
-			updateStatus: D.optNested(o, 'updateStatus', D.cast<JSONValue>),
+			spec: o['spec'] as SwarmServiceInspect['spec'],
+			endpoint: o['endpoint'] as SwarmServiceInspect['endpoint'],
+			updateStatus: D.optNested(o, 'updateStatus', D.cast<API.UpdateStatus>),
 			nodes: D.optArray(o, 'nodes', D.str),
 			networkDetails: D.optRecord(o, 'networkDetails', SwarmServiceNetworkDetail.decode),
 			mounts: D.optArray(o, 'mounts', D.cast<SwarmServiceMount>)
@@ -212,38 +143,16 @@ export const SwarmServiceInspect = {
 	}
 } as const;
 
-export interface SwarmServiceCreateOptions {
-	encodedRegistryAuth?: string;
-	queryRegistry?: boolean;
-}
+export type SwarmServiceCreateOptions = API.SwarmServiceCreateOptions;
 
-export interface SwarmServiceUpdateOptions {
-	encodedRegistryAuth?: string;
-	registryAuthFrom?: string;
-	rollback?: string;
-	queryRegistry?: boolean;
-}
+export type SwarmServiceUpdateOptions = API.SwarmServiceUpdateOptions;
 
-export interface SwarmServiceCreateRequest {
-	spec: JSONValue;
-	options?: SwarmServiceCreateOptions;
-}
+export type SwarmServiceCreateRequest = API.SwarmServiceCreateRequest;
 
-export interface SwarmServiceUpdateRequest {
-	version: number;
-	spec: JSONValue;
-	options?: SwarmServiceUpdateOptions;
-}
+export type SwarmServiceUpdateRequest = API.SwarmServiceUpdateRequest;
 
-export interface SwarmServiceCreateResponse {
-	id: string;
-	warnings?: string[];
-}
+export type SwarmServiceCreateResponse = API.SwarmServiceCreateResponse;
 
-export interface SwarmServiceUpdateResponse {
-	warnings?: string[];
-}
+export type SwarmServiceUpdateResponse = API.SwarmServiceUpdateResponse;
 
-export interface SwarmServiceScaleRequest {
-	replicas: number;
-}
+export type SwarmServiceScaleRequest = API.SwarmServiceScaleRequest;

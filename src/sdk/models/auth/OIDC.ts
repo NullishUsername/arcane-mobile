@@ -1,40 +1,17 @@
+import type * as API from '@getarcaneapp/types';
 import type { ISODateString } from '../base/date';
 import { D } from '../base/decoding';
 import { User } from '../user/User';
 
-export interface OIDCStatusInfo {
-	envForced?: boolean;
-	envConfigured?: boolean;
-	mergeAccounts: boolean;
-	providerName?: string;
-	providerLogoUrl?: string;
-}
+export type OIDCStatusInfo = API.OidcStatusInfo & { envForced?: boolean; envConfigured?: boolean };
 
-export interface OIDCAuthURLRequest {
-	redirectUri: string;
-	mobileRedirectUri?: string;
-}
+export type OIDCAuthURLRequest = API.OidcAuthUrlRequest;
 
-export interface OIDCAuthURLResponse {
-	authUrl: string;
-}
+export type OIDCAuthURLResponse = API.OidcAuthUrlResponse;
 
-export interface OIDCConfigResponse {
-	clientId: string;
-	redirectUri: string;
-	issuerUrl: string;
-	authorizationEndpoint: string;
-	tokenEndpoint: string;
-	userinfoEndpoint: string;
-	deviceAuthorizationEndpoint?: string;
-	scopes: string;
-}
+export type OIDCConfigResponse = API.OidcConfigResponse;
 
-export interface OIDCCallbackRequest {
-	code: string;
-	state: string;
-	mobileRedirectUri?: string;
-}
+export type OIDCCallbackRequest = API.OidcCallbackRequest;
 
 export interface OIDCCallbackResponse {
 	success: boolean;
@@ -48,18 +25,9 @@ export interface OIDCDeviceAuthRequest {
 	redirectUri?: string;
 }
 
-export interface OIDCDeviceAuthResponse {
-	deviceCode: string;
-	userCode: string;
-	verificationUri: string;
-	verificationUriComplete?: string;
-	expiresIn: number;
-	interval?: number;
-}
+export type OIDCDeviceAuthResponse = API.OidcDeviceAuthResponse;
 
-export interface OIDCDeviceTokenRequest {
-	deviceCode: string;
-}
+export type OIDCDeviceTokenRequest = API.OidcDeviceTokenRequest;
 
 export interface OIDCDeviceTokenResponse {
 	success: boolean;

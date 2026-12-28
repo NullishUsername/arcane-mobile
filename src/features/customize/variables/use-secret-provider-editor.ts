@@ -263,11 +263,10 @@ export function useSecretProviderEditor() {
 			field,
 			kind,
 			id: fieldErrorKey(kind, field.key),
-			value:
-				kind === 'input' && field.options.length > 0 ? value || field.defaultValue || '' : value,
+			value: kind === 'input' && field.options.length > 0 ? value || field.default || '' : value,
 			placeholder: isSet
 				? 'Saved, leave blank to keep'
-				: (field.placeholder ?? field.defaultValue ?? ''),
+				: (field.placeholder ?? field.default ?? ''),
 			error: errors[fieldErrorKey(kind, field.key)],
 			isSaved,
 			isCleared,
@@ -297,8 +296,8 @@ export function useSecretProviderEditor() {
 
 	const choiceOptions = [
 		...presets.map((preset) => ({ value: preset.definition.id, label: preset.definition.name })),
-		...(provider?.presetID && !presets.some((preset) => preset.definition.id === provider.presetID)
-			? [{ value: provider.presetID, label: provider.definition.name || provider.presetID }]
+		...(provider?.presetId && !presets.some((preset) => preset.definition.id === provider.presetId)
+			? [{ value: provider.presetId, label: provider.definition.name || provider.presetId }]
 			: []),
 		{ value: customDefinitionChoice, label: 'Custom definition' }
 	];

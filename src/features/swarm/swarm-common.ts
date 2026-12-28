@@ -4,29 +4,29 @@ import { formattedISO8601 } from '@/core/date-formatting';
 import { cachedClient } from '@/core/networking/use-cached-client';
 import type { EnvironmentID } from '@/sdk/client/environment';
 import type { SwarmNode } from '@/sdk/models/swarm/SwarmNode';
-import type { JSONValue } from '@/sdk/types/json';
+import { JSONValue } from '@/sdk/types/json';
 import { useClientManager } from '@/stores/client-manager';
 import { useResourceMutationStore, useResourceVersion } from '@/stores/resource-mutation-store';
 
 export type JSONObject = { [key: string]: JSONValue };
 
-export function swarmObject(value: JSONValue | undefined): JSONObject | undefined {
-	return value !== null && typeof value === 'object' && !Array.isArray(value) ? value : undefined;
+export function swarmObject(value: unknown): JSONObject | undefined {
+	return JSONValue.isObject(value) ? value : undefined;
 }
 
-export function swarmArray(value: JSONValue | undefined): JSONValue[] | undefined {
+export function swarmArray(value: unknown): JSONValue[] | undefined {
 	return Array.isArray(value) ? value : undefined;
 }
 
-export function swarmString(value: JSONValue | undefined): string | undefined {
+export function swarmString(value: unknown): string | undefined {
 	return typeof value === 'string' ? value : undefined;
 }
 
-export function swarmField(value: JSONValue | undefined, key: string): JSONValue | undefined {
+export function swarmField(value: unknown, key: string): JSONValue | undefined {
 	return swarmObject(value)?.[key];
 }
 
-export function swarmVersionIndex(value: JSONValue | undefined): number | undefined {
+export function swarmVersionIndex(value: unknown): number | undefined {
 	const index = swarmField(value, 'Index');
 	if (typeof index !== 'number' || index < 0 || !Number.isFinite(index)) return undefined;
 	return Math.trunc(index);

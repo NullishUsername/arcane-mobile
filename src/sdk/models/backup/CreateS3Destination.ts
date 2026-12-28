@@ -1,11 +1,7 @@
-export interface CreateS3Destination {
-	name: string;
-	endpoint?: string;
-	bucket: string;
-	region: string;
-	accessKeyId: string;
-	secretAccessKey: string;
-	prefix?: string;
-	useSsl: boolean;
-	forcePathStyle: boolean;
-}
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields } from '../base/compat';
+
+export type CreateS3Destination = RequiredFields<
+	API.RemoteDestinationBody,
+	'name' | 'bucket' | 'region' | 'accessKeyId' | 'secretAccessKey' | 'useSsl' | 'forcePathStyle'
+>;

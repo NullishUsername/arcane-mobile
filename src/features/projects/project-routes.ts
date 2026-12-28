@@ -33,7 +33,7 @@ export type DeployOptionsPayload = { deploy: (options: DeployOptions) => void };
 export type ProjectTransferPayload = {
 	projectName: string;
 	sourceRunning: boolean;
-	onStarted: (activityID: string, mode: 'copy' | 'move') => void;
+	onStarted: (activityId: string, mode: 'copy' | 'move') => void;
 };
 export type ProjectTagsPayload = { tags: ProjectTag[]; onChange: (tags: ProjectTag[]) => void };
 export type CreateProjectPayload = {

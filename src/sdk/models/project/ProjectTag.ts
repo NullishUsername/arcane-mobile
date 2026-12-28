@@ -1,11 +1,11 @@
-export interface ProjectTag {
-	name: string;
-	color: string;
-	sources: string[];
-}
+import type * as API from '@getarcaneapp/types';
+
+export type ProjectTag = API.ProjectTag;
 
 export const ProjectTag = {
-	make(args: { name: string; color: string; sources?: string[] }): ProjectTag {
+	make(
+		args: Pick<ProjectTag, 'name' | 'color'> & Partial<Pick<ProjectTag, 'sources'>>
+	): ProjectTag {
 		return {
 			name: args.name,
 			color: args.color,

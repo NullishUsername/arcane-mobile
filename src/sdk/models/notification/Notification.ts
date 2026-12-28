@@ -1,4 +1,4 @@
-import type { JSONValue } from '../../types/json';
+import type * as API from '@getarcaneapp/types';
 import {
 	DiscordNotificationConfiguration,
 	EmailNotificationConfiguration,
@@ -328,10 +328,7 @@ export const UpdateNotificationSettings = {
 	}
 } as const;
 
-export interface NotificationTestResponse {
-	message: string;
-	warning?: string;
-}
+export type NotificationTestResponse = API.NotificationTestResponse;
 
 export type NotificationTestType =
 	| 'simple'
@@ -387,47 +384,16 @@ export const NotificationDispatchKind = {
 	autoHeal: 'auto_heal'
 } as const satisfies Record<string, NotificationDispatchKind>;
 
-export interface NotificationDispatchImageUpdate {
-	imageRef: string;
-	updateInfo: JSONValue;
-}
+export type NotificationDispatchImageUpdate = API.NotificationDispatchImageUpdate;
 
-export interface NotificationDispatchBatchImageUpdate {
-	updates: Record<string, JSONValue>;
-}
+export type NotificationDispatchBatchImageUpdate = API.NotificationDispatchBatchImageUpdate;
 
-export interface NotificationDispatchContainerUpdate {
-	containerName: string;
-	imageRef: string;
-	oldDigest?: string;
-	newDigest?: string;
-}
+export type NotificationDispatchContainerUpdate = API.NotificationDispatchContainerUpdate;
 
-export interface NotificationDispatchVulnerabilityFound {
-	cveId: string;
-	cveLink: string;
-	severity: string;
-	imageName: string;
-	fixedVersion?: string;
-	pkgName?: string;
-	installedVersion?: string;
-}
+export type NotificationDispatchVulnerabilityFound = API.NotificationDispatchVulnerabilityFound;
 
-export interface NotificationDispatchPruneReport {
-	result: JSONValue;
-}
+export type NotificationDispatchPruneReport = API.NotificationDispatchPruneReport;
 
-export interface NotificationDispatchAutoHeal {
-	containerName: string;
-	containerId: string;
-}
+export type NotificationDispatchAutoHeal = API.NotificationDispatchAutoHeal;
 
-export interface NotificationDispatchRequest {
-	kind: NotificationDispatchKind;
-	imageUpdate?: NotificationDispatchImageUpdate;
-	batchImageUpdate?: NotificationDispatchBatchImageUpdate;
-	containerUpdate?: NotificationDispatchContainerUpdate;
-	vulnerabilityFound?: NotificationDispatchVulnerabilityFound;
-	pruneReport?: NotificationDispatchPruneReport;
-	autoHeal?: NotificationDispatchAutoHeal;
-}
+export type NotificationDispatchRequest = API.NotificationDispatchRequest;

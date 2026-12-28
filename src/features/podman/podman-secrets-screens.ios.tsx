@@ -60,7 +60,7 @@ function SecretRow({ model, secret }: { model: PodmanSecretsModel; secret: Podma
 		<HStack spacing={12} modifiers={[contentShape(shapes.rectangle())]}>
 			<RowIcon systemImage="key.fill" identity={secret.id} />
 			<VStack alignment="leading" spacing={3} modifiers={[layoutPriority(1)]}>
-				<Text modifiers={[font({ textStyle: 'body' }), lineLimit(1)]}>{secret.name}</Text>
+				<Text modifiers={[font({ textStyle: 'body' }), lineLimit(1)]}>{secret.spec.name}</Text>
 				<Text
 					modifiers={[
 						font({ textStyle: 'caption' }),

@@ -1,11 +1,5 @@
-import type { SettingCategory } from '../category/Category';
+import type * as API from '@getarcaneapp/types';
 
-export interface SettingsSearchRequest {
-	query: string;
-}
+export type SettingsSearchRequest = API.SearchRequest;
 
-export interface SettingsSearchResponse {
-	results: SettingCategory[];
-	query: string;
-	count: number;
-}
+export type SettingsSearchResponse = API.SearchResponse;

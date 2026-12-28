@@ -9,7 +9,7 @@ export interface OperationStreamEventProgressDetail {
 
 export interface OperationStreamEvent {
 	type?: string;
-	activityID?: string;
+	activityId?: string;
 	log?: string;
 	done?: boolean;
 	error?: string;
@@ -31,7 +31,7 @@ export const OperationStreamEvent = {
 		});
 		return {
 			type: D.optString(o, 'type'),
-			activityID: D.optString(o, 'activityId'),
+			activityId: D.optString(o, 'activityId'),
 			log: D.optString(o, 'log'),
 			done: D.optBoolean(o, 'done'),
 			error: D.optString(o, 'error'),
@@ -46,8 +46,7 @@ export const OperationStreamEvent = {
 	},
 
 	encode(this: void, event: OperationStreamEvent): Record<string, unknown> {
-		const { activityID, ...rest } = event;
-		return { ...rest, activityId: activityID };
+		return { ...event };
 	},
 
 	terminalAction(this: void, event: OperationStreamEvent): NDJSONStreamTerminalAction {

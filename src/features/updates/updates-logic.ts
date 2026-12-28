@@ -23,7 +23,6 @@ import type {
 import { UpdaterResult as UpdaterResultModel } from '@/sdk/models/updater/Updater';
 import type { Environment } from '@/sdk/models/environment/EnvironmentModel';
 import { systemColors } from '@/theme/colors';
-import type { JSONValue } from '@/sdk/types/json';
 import { relativeTimeFormat } from '@/core/relative-time';
 
 export { capitalized };
@@ -394,7 +393,7 @@ export function resultImageChange(item: UpdaterResourceResult): string | undefin
 }
 
 export function flattenVersions(
-	values: Record<string, JSONValue> | undefined
+	values: Record<string, unknown> | undefined
 ): Record<string, string> {
 	const out: Record<string, string> = {};
 	if (!values) return out;
@@ -422,8 +421,8 @@ function boundedUpdaterItem(item: UpdaterResourceResult): UpdaterResourceResult 
 		...item,
 		resourceId: boundedText(item.resourceId, 512),
 		resourceName: item.resourceName === undefined ? undefined : boundedText(item.resourceName, 512),
-		resourceType: boundedText(item.resourceType, 128),
-		status: boundedText(item.status, 128),
+		resourceType: boundedText(item.resourceType, 128) as UpdaterResourceResult['resourceType'],
+		status: boundedText(item.status, 128) as UpdaterResourceResult['status'],
 		error: item.error === undefined ? undefined : boundedText(item.error, 4096)
 	};
 }
@@ -439,7 +438,7 @@ export function boundedUpdaterResult(result: UpdaterResult): UpdaterResult {
 		endTime: result.endTime === undefined ? undefined : boundedText(result.endTime, 256),
 		duration: boundedText(result.duration, 256),
 		items: result.items.slice(0, RemoteDataLimits.maximumUpdaterItems).map(boundedUpdaterItem),
-		activityID: result.activityID === undefined ? undefined : boundedText(result.activityID, 512)
+		activityId: result.activityId === undefined ? undefined : boundedText(result.activityId, 512)
 	};
 }
 

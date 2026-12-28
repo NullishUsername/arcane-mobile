@@ -107,7 +107,7 @@ function PortMappingRow({
 						foregroundStyle(protocolTint(port))
 					]}
 				>
-					{port.protocolName.toUpperCase()}
+					{port.protocol.toUpperCase()}
 				</Text>
 				<EnvironmentLabel name={environmentName} color={environmentColor} />
 			</VStack>

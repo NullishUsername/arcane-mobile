@@ -26,7 +26,8 @@ const overview = (
 ): VulnerabilityRiskOverview => ({
 	riskScore,
 	riskBand: riskScore > 50 ? 'high' : 'low',
-	scoreStatus: 'ok',
+	scoreStatus: 'complete',
+	computedAt: '2026-01-01T00:00:00Z',
 	trend: [],
 	drivers: drivers(knownExploited),
 	summary: {
@@ -43,12 +44,13 @@ const overview = (
 		{
 			vulnerabilityId: id,
 			pkgName: 'pkg',
-			severity: 'critical',
+			severity: 'CRITICAL',
 			cvss: 9,
 			risk: riskScore,
 			knownExploited: true,
 			ransomware: false,
-			imagesAffected: 1
+			imagesAffected: 1,
+			runningImagesAffected: 1
 		}
 	],
 	prevalentFindings: [],

@@ -1,21 +1,18 @@
-import type { JSONValue } from '../../types/json';
+import type * as API from '@getarcaneapp/types';
 import { D } from './decoding';
 
-export interface MessageResponse {
-	message: string;
-	activityID?: string;
-}
+export type MessageResponse = API.MessageResponse;
 
 export const MessageResponse = {
 	decode(this: void, raw: unknown): MessageResponse {
 		const o = D.object(raw, 'MessageResponse');
 		return {
 			message: D.string(o, 'message'),
-			activityID: D.optString(o, 'activityId')
+			activityId: D.optString(o, 'activityId')
 		};
 	},
 	encode(this: void, value: MessageResponse): Record<string, unknown> {
-		return { message: value.message, activityId: value.activityID };
+		return { message: value.message, activityId: value.activityId };
 	}
 } as const;
 
@@ -23,17 +20,6 @@ export interface ErrorResponse {
 	error: string;
 }
 
-export interface ErrorDetail {
-	message?: string;
-	location?: string;
-	value?: JSONValue;
-}
+export type ErrorDetail = API.ErrorDetail;
 
-export interface ErrorModel {
-	title?: string;
-	status?: number;
-	detail?: string;
-	instance?: string;
-	type?: string;
-	errors?: ErrorDetail[];
-}
+export type ErrorModel = API.ErrorModel;

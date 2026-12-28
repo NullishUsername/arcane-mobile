@@ -139,7 +139,7 @@ async function pollPatchStatus({
 			if (current.activityId && hasPermission('activities:read', environmentID)) {
 				const detail = await scoped.activities.detail({
 					envID: environmentID,
-					activityID: current.activityId
+					activityId: current.activityId
 				});
 				if (signal.aborted) return;
 				setActivity(detail.activity);

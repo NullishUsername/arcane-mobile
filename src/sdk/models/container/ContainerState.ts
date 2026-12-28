@@ -1,9 +1,7 @@
-export interface ContainerHealthLogEntry {
-	start?: string;
-	end?: string;
-	exitCode: number;
-	output?: string;
-}
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers } from '../base/compat';
+
+export type ContainerHealthLogEntry = API.ContainerHealthLogEntry;
 
 export const ContainerHealthLogEntry = {
 	make(init: Partial<ContainerHealthLogEntry> = {}): ContainerHealthLogEntry {
@@ -11,11 +9,7 @@ export const ContainerHealthLogEntry = {
 	}
 } as const;
 
-export interface ContainerHealth {
-	status: string;
-	failingStreak: number;
-	log?: ContainerHealthLogEntry[];
-}
+export type ContainerHealth = API.ContainerHealth;
 
 export const ContainerHealth = {
 	make(init: Partial<ContainerHealth> & Pick<ContainerHealth, 'status'>): ContainerHealth {
@@ -23,39 +17,13 @@ export const ContainerHealth = {
 	}
 } as const;
 
-export interface ContainerHealthcheck {
-	test?: string[];
-	interval?: number;
-	timeout?: number;
-	startPeriod?: number;
-	startInterval?: number;
-	retries?: number;
-}
+export type ContainerHealthcheck = API.ContainerHealthcheck;
 
-export interface ContainerState {
-	status: string;
-	running: boolean;
-	exitCode?: number;
-	startedAt?: string;
-	finishedAt?: string;
-	health?: ContainerHealth;
-}
+export type ContainerState = API.ContainerState;
 
-export interface ContainerConfig {
-	tty?: boolean;
-	openStdin?: boolean;
-	stdinOnce?: boolean;
-	env?: string[];
-	cmd?: string[];
-	entrypoint?: string[];
-	workingDir?: string;
-	user?: string;
-	healthcheck?: ContainerHealthcheck;
-}
+export type ContainerConfig = MissingOnOlderServers<
+	API.ContainerConfig,
+	'openStdin' | 'stdinOnce' | 'tty'
+>;
 
-export interface ContainerComposeInfo {
-	projectName: string;
-	serviceName: string;
-	workingDir?: string;
-	configFiles?: string;
-}
+export type ContainerComposeInfo = API.ContainerComposeInfo;

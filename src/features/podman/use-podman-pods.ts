@@ -289,8 +289,8 @@ export function usePodmanPodDetail() {
 		if (inspect.exitPolicy) overview.push({ title: 'Exit Policy', value: inspect.exitPolicy });
 		if (inspect.sharedNamespaces.length > 0)
 			overview.push({ title: 'Shared Namespaces', value: inspect.sharedNamespaces.join(', ') });
-		if (inspect.networks.length > 0)
-			overview.push({ title: 'Networks', value: inspect.networks.join(', ') });
+		const networks = inspect.infraConfig?.networks ?? [];
+		if (networks.length > 0) overview.push({ title: 'Networks', value: networks.join(', ') });
 		if (inspect.cpusetCpus) overview.push({ title: 'CPUs', value: inspect.cpusetCpus });
 		const memory = memoryLimitLabel(inspect.memoryLimit);
 		if (memory) overview.push({ title: 'Memory Limit', value: memory });

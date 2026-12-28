@@ -1,5 +1,3 @@
-export interface CreateVolumeBackupRequest {
-	destination?: string;
-	policyId?: string;
-	s3DestinationId?: string;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type CreateVolumeBackupRequest = API.CreateVolumeBackupRequest;

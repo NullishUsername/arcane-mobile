@@ -1,15 +1,7 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
 import { D, object } from '../base/decoding';
 
-export interface PodmanSecret {
-	id: string;
-	name: string;
-	driver: string;
-	labels?: Record<string, string>;
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-	environmentId?: string;
-}
+export type PodmanSecret = API.PodmanSecret;
 
 export const PodmanSecret = {
 	decode(this: void, raw: unknown): PodmanSecret {
@@ -19,9 +11,14 @@ export const PodmanSecret = {
 		const id = D.string(o, 'id');
 		return {
 			id,
-			name: D.optString(spec, 'name') || id.slice(0, 12),
-			driver: D.optString(driver, 'name') || 'file',
-			labels: D.optRecord(spec, 'labels', D.str),
+			spec: {
+				name: D.optString(spec, 'name') || id.slice(0, 12),
+				driver: {
+					name: D.optString(driver, 'name') || 'file',
+					options: D.optRecord(driver, 'options', D.str)
+				},
+				labels: D.optRecord(spec, 'labels', D.str)
+			},
 			createdAt: D.optString(o, 'createdAt') ?? '',
 			updatedAt: D.optString(o, 'updatedAt') ?? '',
 			environmentId: D.optString(o, 'environmentId') || undefined
@@ -29,16 +26,8 @@ export const PodmanSecret = {
 	}
 } as const;
 
-export interface PodmanSecretCreateRequest {
-	name: string;
-	data: string;
-	driver?: string;
-	driverOptions?: Record<string, string>;
-	labels?: Record<string, string>;
-}
+export type PodmanSecretCreateRequest = API.PodmanSecretCreateRequest;
 
-export type PodmanSecretUpdateRequest = Omit<PodmanSecretCreateRequest, 'name'>;
+export type PodmanSecretUpdateRequest = API.PodmanSecretUpdateRequest;
 
-export interface PodmanSecretCreateResponse {
-	id: string;
-}
+export type PodmanSecretCreateResponse = API.PodmanSecretCreateResponse;

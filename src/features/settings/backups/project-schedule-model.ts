@@ -1,3 +1,4 @@
+import type { FormPickerOption } from '@/ui/components/form-fields.types';
 import type {
 	GlobalProjectBackupOption,
 	GlobalProjectBackupPolicy,
@@ -29,13 +30,13 @@ export type ProjectScheduleDraft = {
 
 export type ProjectScheduleTarget = 'projects' | 'volumes';
 
-export const projectSelectionOptions = [
+export const projectSelectionOptions: FormPickerOption<GlobalProjectSelectionMode>[] = [
 	{ label: 'All projects', value: 'all' },
 	{ label: 'Only selected', value: 'allowlist' },
 	{ label: 'All except selected', value: 'blocklist' }
 ];
 
-export const projectVolumeSelectionOptions = [
+export const projectVolumeSelectionOptions: FormPickerOption<GlobalProjectSelectionMode>[] = [
 	{ label: 'All volumes', value: 'all' },
 	{ label: 'Only selected', value: 'allowlist' },
 	{ label: 'All except selected', value: 'blocklist' }

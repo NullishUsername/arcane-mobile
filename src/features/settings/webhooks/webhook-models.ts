@@ -80,13 +80,6 @@ export function webhookTargetSummary(webhook: Webhook): string | undefined {
 	return webhook.targetName || ids[0] || undefined;
 }
 
-export function webhookOwner(webhook: Webhook): string | undefined {
-	if (webhook.apiKeyName || webhook.apiKeyId)
-		return `API Key: ${webhook.apiKeyName || webhook.apiKeyId}`;
-	if (webhook.username || webhook.userId) return `User: ${webhook.username || webhook.userId}`;
-	return undefined;
-}
-
 export function webhookTargetsBody(
 	ids: readonly string[],
 	multiTarget: boolean

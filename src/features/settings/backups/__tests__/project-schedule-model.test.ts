@@ -46,7 +46,7 @@ function policy(overrides: Partial<GlobalProjectBackupPolicy> = {}): GlobalProje
 const volume = (key: string, extra = {}) => ({
 	key,
 	name: `web_${key}`,
-	kind: 'named',
+	kind: 'named' as const,
 	included: true,
 	...extra
 });
@@ -82,7 +82,7 @@ describe('project schedule drafts', () => {
 	it('clears lists when selecting everything', () => {
 		const draft = {
 			...ProjectScheduleDraft.fromPolicy(policy({ volumes: [{ projectId: 'p1', key: 'a' }] })),
-			selectionMode: 'all'
+			selectionMode: 'all' as const
 		};
 		const update = ProjectScheduleDraft.update(draft, true);
 		expect(update.projectIds).toEqual([]);
@@ -201,7 +201,7 @@ describe('volume selection', () => {
 			option({ volumes: [volume('data'), volume('cache')] }),
 			option({ id: 'p2', name: 'db', environmentName: 'Prod', volumes: [volume('pg')] })
 		];
-		const draft = { selectionMode: 'all', projectIds: [], volumes: [] };
+		const draft = { selectionMode: 'all' as const, projectIds: [], volumes: [] };
 		expect(projectVolumeGroups(draft, options, 'cache').map((g) => g.items.length)).toEqual([1]);
 		expect(projectVolumeGroups(draft, options, 'prod')[0]?.title).toBe('Prod · db');
 	});

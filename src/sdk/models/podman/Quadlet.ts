@@ -1,4 +1,5 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers } from '../base/compat';
 import { D, object } from '../base/decoding';
 import { PodmanUnitStatus } from './PodmanStatus';
 
@@ -36,18 +37,7 @@ export const QuadletType = {
 	}
 } as const;
 
-export interface PodmanContainer {
-	id: string;
-	names: string[];
-	image: string;
-	state: string;
-	status?: string;
-	created: ISODateString;
-	exitCode: number;
-	isInfra: boolean;
-	pod?: string;
-	podName?: string;
-}
+export type PodmanContainer = API.PodmanContainer;
 
 export const PodmanContainer = {
 	decode(this: void, raw: unknown): PodmanContainer {
@@ -62,7 +52,12 @@ export const PodmanContainer = {
 			exitCode: D.optStringOrNumber(o, 'exitCode') ?? 0,
 			isInfra: D.optBoolean(o, 'isInfra') ?? false,
 			pod: D.optString(o, 'pod') || undefined,
-			podName: D.optString(o, 'podName') || undefined
+			podName: D.optString(o, 'podName') || undefined,
+			exited: D.optBoolean(o, 'exited') ?? false,
+			imageId: D.optString(o, 'imageId') || undefined,
+			labels: D.optRecord(o, 'labels', D.str),
+			ports: o['ports'] as PodmanContainer['ports'],
+			startedAt: D.optStringOrNumber(o, 'startedAt')
 		};
 	},
 	displayName(this: void, container: PodmanContainer): string {
@@ -71,19 +66,7 @@ export const PodmanContainer = {
 	}
 } as const;
 
-export interface QuadletDetail {
-	name: string;
-	unitName: string;
-	path: string;
-	status: string;
-	app?: string;
-	type: QuadletType;
-	template: boolean;
-	journalAvailable: boolean;
-	unitStatus?: PodmanUnitStatus;
-	containers: PodmanContainer[];
-	environmentId?: string;
-}
+export type QuadletDetail = MissingOnOlderServers<API.QuadletDetail, 'journalAvailable'>;
 
 export const QuadletDetail = {
 	decode(this: void, raw: unknown): QuadletDetail {
@@ -95,7 +78,9 @@ export const QuadletDetail = {
 			path: D.optString(o, 'path') ?? '',
 			status: D.optString(o, 'status') ?? '',
 			app: D.optString(o, 'app') || undefined,
-			type: D.optString(o, 'type') || QuadletType.fromFileName(name) || 'container',
+			type: (D.optString(o, 'type') ||
+				QuadletType.fromFileName(name) ||
+				'container') as QuadletDetail['type'],
 			template: D.optBoolean(o, 'template') ?? false,
 			journalAvailable: D.optBoolean(o, 'journalAvailable') ?? false,
 			unitStatus: D.optNested(o, 'unitStatus', PodmanUnitStatus.decode),
@@ -108,10 +93,7 @@ export const QuadletDetail = {
 	}
 } as const;
 
-export interface QuadletFile {
-	name: string;
-	content: string;
-}
+export type QuadletFile = API.QuadletFile;
 
 export const QuadletFile = {
 	decode(this: void, raw: unknown): QuadletFile {
@@ -120,25 +102,13 @@ export const QuadletFile = {
 	}
 } as const;
 
-export interface QuadletInstallRequest {
-	name: string;
-	content: string;
-	extraFiles?: QuadletFile[];
-	app?: string;
-}
+export type QuadletInstallRequest = API.QuadletInstallRequest;
 
-export interface QuadletUpdateRequest {
-	content: string;
-	extraFiles?: QuadletFile[];
-}
+export type QuadletUpdateRequest = API.QuadletUpdateRequest;
 
 export type QuadletPreviewIntent = 'create' | 'update';
 
-export interface QuadletPreview {
-	generated: string;
-	diagnostics: string;
-	valid: boolean;
-}
+export type QuadletPreview = API.QuadletPreview;
 
 export const QuadletPreview = {
 	decode(this: void, raw: unknown): QuadletPreview {
@@ -151,10 +121,7 @@ export const QuadletPreview = {
 	}
 } as const;
 
-export interface QuadletInstallReport {
-	installedQuadlets: Record<string, string>;
-	quadletErrors: Record<string, string>;
-}
+export type QuadletInstallReport = API.QuadletInstallReport;
 
 export const QuadletInstallReport = {
 	decode(this: void, raw: unknown): QuadletInstallReport {
@@ -170,10 +137,7 @@ export const QuadletInstallReport = {
 	}
 } as const;
 
-export interface QuadletRemoveReport {
-	removed: string[];
-	errors: Record<string, string>;
-}
+export type QuadletRemoveReport = API.QuadletRemoveReport;
 
 export const QuadletRemoveReport = {
 	decode(this: void, raw: unknown): QuadletRemoveReport {

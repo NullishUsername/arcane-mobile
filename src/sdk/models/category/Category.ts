@@ -1,14 +1,6 @@
-export interface SettingCategory {
-	id: string;
-	title: string;
-	description: string;
-	icon: string;
-	url: string;
-	keywords: string[];
-	settings: SettingMetadata[];
-	matchingSettings?: SettingMetadata[];
-	relevanceScore?: number;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type SettingCategory = API.Category;
 
 export const SettingCategory = {
 	make(
@@ -21,10 +13,4 @@ export const SettingCategory = {
 	}
 } as const;
 
-export interface SettingMetadata {
-	key: string;
-	label: string;
-	type: string;
-	keywords?: string[];
-	description?: string;
-}
+export type SettingMetadata = API.SettingMetadata;

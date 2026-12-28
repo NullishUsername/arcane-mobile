@@ -1,13 +1,3 @@
-export interface UpdateSystemVolumeBackupPolicy {
-	id?: string;
-	enabled: boolean;
-	schedule: string;
-	retentionCount: number;
-	stopContainers?: boolean;
-	localEnabled: boolean;
-	s3Enabled: boolean;
-	s3DestinationId?: string;
-	selectionMode: string;
-	volumeNames: string[];
-	ignoreAnonymous: boolean;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type UpdateSystemVolumeBackupPolicy = API.UpdateSystemVolumeBackupPolicy;

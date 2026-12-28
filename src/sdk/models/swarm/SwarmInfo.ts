@@ -1,14 +1,6 @@
-import type { JSONValue } from '../../types/json';
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers } from '../base/compat';
 
-export interface SwarmRuntimeStatus {
-	enabled: boolean;
-}
+export type SwarmRuntimeStatus = MissingOnOlderServers<API.SwarmRuntimeStatus, 'locked'>;
 
-export interface SwarmInfo {
-	id: string;
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-	spec: JSONValue;
-	rootRotationInProgress: boolean;
-}
+export type SwarmInfo = API.SwarmInfo;

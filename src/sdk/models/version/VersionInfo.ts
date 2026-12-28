@@ -1,25 +1,9 @@
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers } from '../base/compat';
 import { isDigits } from '../../client/characters';
 import { mobilePushFeature } from '../../client/ServerCapabilities';
 
-export interface VersionInfo {
-	currentVersion: string;
-	currentTag?: string;
-	currentDigest?: string;
-	revision: string;
-	shortRevision: string;
-	goVersion: string;
-	enabledFeatures?: string[];
-	buildTime?: string;
-	displayVersion: string;
-	isSemverVersion: boolean;
-	isStableVersion?: boolean;
-	newestVersion?: string;
-	newestDigest?: string;
-	updateAvailable: boolean;
-	releaseUrl?: string;
-	releaseNotes?: string;
-	releasedAt?: string;
-}
+export type VersionInfo = MissingOnOlderServers<API.VersionInfo, 'isStableVersion'>;
 
 interface SemanticVersion {
 	major: number;
@@ -77,9 +61,4 @@ export const VersionInfo = {
 	}
 } as const;
 
-export interface VersionCheck {
-	currentVersion: string;
-	newestVersion?: string;
-	updateAvailable: boolean;
-	releaseUrl?: string;
-}
+export type VersionCheck = API.VersionCheck;

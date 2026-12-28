@@ -108,7 +108,7 @@ export function projectTagDisplayColor(color: string): string {
 export const projectTagIsComposeManaged = (tag: ProjectTag) =>
 	(tag.sources ?? []).includes('compose');
 
-export type ProjectTagOption = { name: string; color: string };
+export type ProjectTagOption = Pick<ProjectTag, 'name' | 'color'>;
 
 export const tagOptionAsTag = (option: ProjectTagOption): ProjectTag => ({
 	name: option.name,
@@ -116,7 +116,11 @@ export const tagOptionAsTag = (option: ProjectTagOption): ProjectTag => ({
 	sources: []
 });
 
-export type UpdateProjectTagRequest = { name: string; attached: boolean; color?: string };
+export type UpdateProjectTagRequest = {
+	name: string;
+	attached: boolean;
+	color?: ProjectTag['color'];
+};
 export type UpdateProjectTagResponse = { tags?: ProjectTag[] };
 
 export type ProjectStatusFilter = 'All' | 'Running' | 'Stopped' | 'Partial';

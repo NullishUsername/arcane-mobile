@@ -1,45 +1,11 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, RequiredFields } from '../base/compat';
 
-export interface GitRepository {
-	credentialId?: string;
-	id: string;
-	name: string;
-	url: string;
-	authType: string;
-	username?: string;
-	sshHostKeyVerification?: string;
-	description?: string;
-	provider?: string;
-	enabled: boolean;
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-}
+export type GitRepository = API.GitRepository;
 
-export interface CreateGitRepository {
-	credentialId?: string;
-	name: string;
-	url: string;
-	authType?: string;
-	username?: string;
-	token?: string;
-	sshKey?: string;
-	sshHostKeyVerification?: string;
-	description?: string;
-	enabled?: boolean;
-}
+export type CreateGitRepository = RequiredFields<API.GitRepositoryBody, 'name' | 'url'>;
 
-export interface UpdateGitRepository {
-	credentialId?: string;
-	name?: string;
-	url?: string;
-	authType?: string;
-	username?: string;
-	token?: string;
-	sshKey?: string;
-	sshHostKeyVerification?: string;
-	description?: string;
-	enabled?: boolean;
-}
+export type UpdateGitRepository = API.GitRepositoryBody;
 
 export type GitOpsDriftStatus =
 	| 'unknown'
@@ -49,52 +15,9 @@ export type GitOpsDriftStatus =
 	| 'both'
 	| (string & {});
 
-export interface GitOpsDrift {
-	status: GitOpsDriftStatus;
-	configuration: string[];
-	runtime: string[];
-	checkedAt: ISODateString;
-}
+export type GitOpsDrift = API.GitOpsDrift;
 
-export interface GitOpsSync {
-	drift?: GitOpsDrift;
-	id: string;
-	name: string;
-	environmentId: string;
-	repositoryId: string;
-	repository?: GitRepository;
-	branch: string;
-	composePath: string;
-	composeOverridePath?: string;
-	envContent?: string;
-	targetType: string;
-	projectName: string;
-	projectId?: string;
-	autoSync: boolean;
-	syncInterval: number;
-	syncDirectory: boolean;
-	syncedFiles?: string;
-	maxSyncFiles: number;
-	maxSyncTotalSize: number;
-	maxSyncBinarySize: number;
-	lastSyncAt?: ISODateString;
-	lastSyncStatus?: string;
-	lastSyncError?: string;
-	lastSyncCommit?: string;
-	mode?: string;
-	backupDirectory?: string;
-	backupPaths?: string[];
-	backupState?: string;
-	backupFailureReason?: string;
-	lastBackupAt?: ISODateString;
-	pullImageAfterSync?: boolean;
-	redeployAfterSync?: boolean;
-	redeployPolicy?: GitOpsRedeployPolicy;
-	backupOnSave?: boolean;
-	backupPending?: boolean;
-	createdAt: ISODateString;
-	updatedAt: ISODateString;
-}
+export type GitOpsSync = API.GitOpsSync;
 
 export type GitOpsRedeployPolicy = 'running' | 'always' | 'never' | (string & {});
 
@@ -114,72 +37,16 @@ export const GitOpsSync = {
 	}
 } as const;
 
-export interface GitOpsSyncCounts {
-	totalSyncs: number;
-	activeSyncs: number;
-	successfulSyncs: number;
-	deploySyncs?: number;
-	backupSyncs?: number;
-	bidirectionalSyncs?: number;
-}
+export type GitOpsSyncCounts = MissingOnOlderServers<API.GitOpsSyncCounts, 'bidirectionalSyncs'>;
 
-export interface CreateGitOpsSync {
-	name: string;
-	repositoryId: string;
-	branch: string;
-	composePath?: string;
-	composeOverridePath?: string;
-	envContent?: string;
-	targetType?: string;
-	projectName?: string;
-	projectId?: string;
-	mode?: string;
-	backupDirectory?: string;
-	backupPaths?: string[];
-	backupOnSave?: boolean;
-	pullImageAfterSync?: boolean;
-	redeployAfterSync?: boolean;
-	redeployPolicy?: GitOpsRedeployPolicy;
-	autoSync?: boolean;
-	syncInterval?: number;
-	syncDirectory?: boolean;
-	maxSyncFiles?: number;
-	maxSyncTotalSize?: number;
-	maxSyncBinarySize?: number;
-}
+export type CreateGitOpsSync = RequiredFields<
+	API.GitOpsSyncBody,
+	'name' | 'branch' | 'repositoryId'
+>;
 
-export interface UpdateGitOpsSync {
-	name?: string;
-	repositoryId?: string;
-	branch?: string;
-	composePath?: string;
-	composeOverridePath?: string;
-	envContent?: string;
-	targetType?: string;
-	projectName?: string;
-	projectId?: string;
-	mode?: string;
-	backupDirectory?: string;
-	backupPaths?: string[];
-	backupOnSave?: boolean;
-	pullImageAfterSync?: boolean;
-	redeployAfterSync?: boolean;
-	redeployPolicy?: GitOpsRedeployPolicy;
-	autoSync?: boolean;
-	syncInterval?: number;
-	syncDirectory?: boolean;
-	maxSyncFiles?: number;
-	maxSyncTotalSize?: number;
-	maxSyncBinarySize?: number;
-}
+export type UpdateGitOpsSync = API.GitOpsSyncBody;
 
-export interface GitOpsSyncResult {
-	skipped?: boolean;
-	success: boolean;
-	message: string;
-	error?: string;
-	syncedAt: ISODateString;
-}
+export type GitOpsSyncResult = API.GitOpsSyncResult;
 
 export type GitOpsFileTreeNodeType = 'file' | 'directory';
 
@@ -188,36 +55,12 @@ export const GitOpsFileTreeNodeType = {
 	directory: 'directory'
 } as const satisfies Record<string, GitOpsFileTreeNodeType>;
 
-export interface GitOpsFileTreeNode {
-	name: string;
-	path: string;
-	type: GitOpsFileTreeNodeType;
-	size?: number;
-	children?: GitOpsFileTreeNode[];
-}
+export type GitOpsFileTreeNode = API.FileTreeNode;
 
-export interface GitOpsBrowseResponse {
-	path: string;
-	files: GitOpsFileTreeNode[];
-}
+export type GitOpsBrowseResponse = API.GitOpsBrowseResponse;
 
-export interface GitOpsBranchInfo {
-	name: string;
-	isDefault: boolean;
-}
+export type GitOpsBranchInfo = API.GitBranchInfo;
 
-export interface GitOpsBranchesResponse {
-	branches: GitOpsBranchInfo[];
-}
+export type GitOpsBranchesResponse = API.GitBranchesResponse;
 
-export interface GitOpsSyncStatus {
-	mode?: string;
-	drift?: GitOpsDrift;
-	id: string;
-	autoSync: boolean;
-	nextSyncAt?: ISODateString;
-	lastSyncAt?: ISODateString;
-	lastSyncStatus?: string;
-	lastSyncError?: string;
-	lastSyncCommit?: string;
-}
+export type GitOpsSyncStatus = API.GitOpsSyncStatus;

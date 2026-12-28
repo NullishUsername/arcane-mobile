@@ -5,7 +5,7 @@ export type ScopedAssignment = {
 	id: string;
 	roleId: string;
 	environmentId?: string;
-	resourceType?: string;
+	resourceType?: UserAssignmentInput['resourceType'];
 	resourceId?: string;
 	source: string;
 };

@@ -30,7 +30,7 @@ export function useProjectTags() {
 	const [tags, setTags] = useState<ProjectTag[]>(() => payload?.tags ?? []);
 	const [catalog, setCatalog] = useState<ProjectTagOption[]>([]);
 	const [newName, setNewName] = useState('');
-	const [newColor, setNewColor] = useState('blue');
+	const [newColor, setNewColor] = useState<ProjectTag['color']>('blue');
 	const [pendingName, setPendingName] = useState<string>();
 	const [errorMessage, setErrorMessage] = useState<string>();
 
@@ -62,7 +62,11 @@ export function useProjectTags() {
 
 	const trimmedNewName = newName.trim();
 
-	const setTag = async (name: string, attached: boolean, color: string | undefined) => {
+	const setTag = async (
+		name: string,
+		attached: boolean,
+		color: ProjectTag['color'] | undefined
+	) => {
 		const client = useClientManager.getState().client;
 		if (!client || name === '') return;
 		setPendingName(name);

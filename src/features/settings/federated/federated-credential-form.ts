@@ -14,7 +14,7 @@ export interface FederatedCredentialForm {
 	audiences: string;
 	subjectClaim: string;
 	subjectMatch: string;
-	matchType: string;
+	matchType: FederatedCredential['matchType'];
 	roleId: string;
 	environmentId: string;
 	tokenTtlSeconds: string;

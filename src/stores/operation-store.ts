@@ -34,7 +34,7 @@ const store = createOperationStore({
 		showActivityToast(id, title, progress, tapAction),
 	finishActivityToast: (id, title, state) => finishActivityToast(id, title, state),
 	dismissActivityToast: (id) => {
-		if (useToastPresenter.getState().activeToast?.activityID === id) dismissToast();
+		if (useToastPresenter.getState().activeToast?.activityId === id) dismissToast();
 	},
 	showInfoToast: (title, action) =>
 		showToast({

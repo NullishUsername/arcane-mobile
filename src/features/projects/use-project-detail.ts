@@ -553,20 +553,10 @@ export function useProjectDetail(
 		nav.openTransfer(environmentID, projectID, {
 			projectName: currentProject.name,
 			sourceRunning: isRunning,
-			onStarted: (activityID) => {
+			onStarted: (activityId) => {
 				markChanged('projects');
-				if (activityID === '' || !hasPermission('activities:read', environmentID)) return;
-				activityNav.openActivity(
-					Activity.make({
-						id: activityID,
-						environmentID,
-						sourceEnvironmentID: environmentID,
-						type: '',
-						status: '',
-						startedAt: '',
-						createdAt: ''
-					})
-				);
+				if (activityId === '' || !hasPermission('activities:read', environmentID)) return;
+				activityNav.openActivity(Activity.placeholder(activityId, environmentID));
 			}
 		});
 

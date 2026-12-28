@@ -1,6 +1,3 @@
-export interface CreateSystemBackupRequest {
-	destination?: string;
-	s3DestinationId?: string;
-	recoveryKey?: string;
-	policyId?: string;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type CreateSystemBackupRequest = API.CreateSystemBackupRequest;

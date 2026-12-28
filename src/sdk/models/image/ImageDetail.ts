@@ -1,29 +1,16 @@
-import type { JSONValue } from '../../types/json';
+import type * as API from '@getarcaneapp/types';
 
-export interface ImageDetailConfig {
-	exposedPorts?: Record<string, JSONValue>;
-	env?: string[];
-	cmd?: string[];
-	volumes?: Record<string, JSONValue>;
-	workingDir?: string;
-	argsEscaped?: boolean;
-}
+export type ImageDetailConfig = API.ImageDetailSummaryConfigStruct;
 
-export interface ImageDetailGraphDriver {
-	data?: JSONValue;
-	name: string;
-}
+export type ImageDetailGraphDriver = API.ImageDetailSummaryGraphDriverStruct;
 
 export const ImageDetailGraphDriver = {
 	make(init: Partial<ImageDetailGraphDriver> = {}): ImageDetailGraphDriver {
-		return { ...init, name: init.name ?? '' };
+		return { data: init.data, name: init.name ?? '' };
 	}
 } as const;
 
-export interface ImageDetailRootFs {
-	type: string;
-	layers: string[];
-}
+export type ImageDetailRootFs = API.ImageDetailSummaryRootFsStruct;
 
 export const ImageDetailRootFs = {
 	make(init: Partial<ImageDetailRootFs> = {}): ImageDetailRootFs {
@@ -31,9 +18,7 @@ export const ImageDetailRootFs = {
 	}
 } as const;
 
-export interface ImageDetailMetadata {
-	lastTagTime: string;
-}
+export type ImageDetailMetadata = API.ImageDetailSummaryMetadataStruct;
 
 export const ImageDetailMetadata = {
 	make(init: Partial<ImageDetailMetadata> = {}): ImageDetailMetadata {
@@ -41,11 +26,7 @@ export const ImageDetailMetadata = {
 	}
 } as const;
 
-export interface ImageDetailDescriptor {
-	mediaType: string;
-	digest: string;
-	size: number;
-}
+export type ImageDetailDescriptor = API.ImageDetailSummaryDescriptorStruct;
 
 export const ImageDetailDescriptor = {
 	make(init: Partial<ImageDetailDescriptor> = {}): ImageDetailDescriptor {
@@ -53,22 +34,7 @@ export const ImageDetailDescriptor = {
 	}
 } as const;
 
-export interface ImageDetailSummary {
-	id: string;
-	repoTags: string[];
-	repoDigests: string[];
-	comment: string;
-	created: string;
-	author: string;
-	config: ImageDetailConfig;
-	architecture: string;
-	os: string;
-	size: number;
-	graphDriver: ImageDetailGraphDriver;
-	rootFs: ImageDetailRootFs;
-	metadata: ImageDetailMetadata;
-	descriptor: ImageDetailDescriptor;
-}
+export type ImageDetailSummary = API.ImageDetailSummary;
 
 export const ImageDetailSummary = {
 	make(init: Partial<ImageDetailSummary> = {}): ImageDetailSummary {

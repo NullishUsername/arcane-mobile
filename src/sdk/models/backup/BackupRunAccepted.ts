@@ -1,4 +1,3 @@
-export interface BackupRunAccepted {
-	activityId: string;
-	status: string;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type BackupRunAccepted = API.BackupRunAccepted;

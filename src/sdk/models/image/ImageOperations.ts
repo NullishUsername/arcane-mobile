@@ -1,12 +1,6 @@
-import type { ISODateString } from '../base/date';
+import type * as API from '@getarcaneapp/types';
 
-export interface ImageSearchResult {
-	name: string;
-	description: string;
-	starCount: number;
-	official: boolean;
-	automated: boolean;
-}
+export type ImageSearchResult = API.ImageSearchResult;
 
 export const ImageSearchResult = {
 	id(value: ImageSearchResult): string {
@@ -14,53 +8,15 @@ export const ImageSearchResult = {
 	}
 } as const;
 
-export interface ImageTagRequest {
-	repository: string;
-	tag?: string;
-}
+export type ImageTagRequest = API.ImageTagRequest;
 
-export interface ImagePatchOptions {
-	suffix?: string;
-	patchedTag?: string;
-	timeoutSeconds?: number;
-	scanId?: string;
-	ignoreErrors?: boolean;
-}
+export type ImagePatchOptions = API.PatchOptions;
 
-export interface ImagePatchRecord {
-	id: string;
-	environmentId: string;
-	originalImageId: string;
-	originalRef: string;
-	originalDigest?: string;
-	patchedRef: string;
-	mode: string;
-	status: string;
-	packagesUpdated?: number;
-	error?: string;
-	activityId?: string;
-	durationMs?: number;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type ImagePatchRecord = API.PatchRecord;
 
-export interface ImagePatchScanSummary {
-	status: string;
-	fixableCount: number;
-	totalCount: number;
-	scanTime: ISODateString;
-}
+export type ImagePatchScanSummary = API.PatchScanSummary;
 
-export interface ImagePatchTarget {
-	imageId: string;
-	imageRef: string;
-	fixableCount: number;
-	totalCount: number;
-	scanTime: ISODateString;
-	localOnly?: boolean;
-	lastPatch?: ImagePatchRecord;
-	lastPatchScan?: ImagePatchScanSummary;
-}
+export type ImagePatchTarget = API.PatchTarget;
 
 export const ImagePatchTarget = {
 	id(value: ImagePatchTarget): string {

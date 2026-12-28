@@ -9,11 +9,16 @@ import { DashboardService } from '../services/DashboardService';
 import { GitOpsService } from '../services/GitOpsService';
 import { SettingsService } from '../services/SettingsService';
 import { ItemEnvironment } from '../pagination/PaginatedResponse';
-import { normalizeV3Environment, v3ResponseNormalizer } from '../client/v3Responses';
+import {
+	environmentResponseNormalizer,
+	normalizeEnvironment,
+	v3ResponseNormalizer
+} from '../client/v3Responses';
 import { translateRouteForV3 } from '../client/v3Routes';
 import { APIGenerationState } from '../client/apiGeneration';
 import { InMemoryTokenStore } from '../auth/TokenStore';
 import { SessionBootstrap } from '../models/auth/SessionBootstrap';
+import { ContainerResourceSample } from '../models/container/ContainerSummary';
 import { EnvironmentChangesEvent } from '../models/event/EnvironmentChanges';
 import { AccessSurface } from '../models/role/PermissionsManifest';
 import { isoIn, mockFetch, type MockReply, type RecordedRequest } from './helpers';
@@ -152,17 +157,44 @@ describe('v3 response normalizers', () => {
 		});
 	});
 
-	it('maps agent fields onto the edge model', () => {
+	it('converts v2 edge fields to the agent model', () => {
+		const legacy = {
+			id: 'e1',
+			apiUrl: '',
+			status: 'online',
+			isEdge: true,
+			edgeTransport: 'grpc',
+			edgeRoundTripMs: 4,
+			lastPollAt: '2026-01-01T00:00:00Z'
+		};
+		const converted = {
+			id: 'e1',
+			apiUrl: '',
+			status: 'online',
+			isEdge: true,
+			agentTransport: 'grpc',
+			agentRoundTripMs: 4,
+			lastPollAt: '2026-01-01T00:00:00Z'
+		};
+		expect(normalizeEnvironment(legacy)).toEqual(converted);
+		expect(normalizeEnvironment(converted)).toEqual(converted);
+		expect(environmentResponseNormalizer('GET', 'environments')?.({ data: [legacy] })).toEqual({
+			data: [converted]
+		});
+		expect(environmentResponseNormalizer('GET', 'environments/0/containers')).toBeUndefined();
+	});
+
+	it('keeps v3 agent fields and marks remote agents', () => {
 		expect(
-			normalizeV3Environment({
+			normalizeEnvironment({
 				id: 'e1',
 				apiUrl: '',
 				status: 'online',
 				agentTransport: 'grpc',
 				agentSecurityMode: 'mtls'
 			})
-		).toMatchObject({ isEdge: true, edgeTransport: 'grpc', edgeSecurityMode: 'mtls' });
-		expect(normalizeV3Environment({ id: '0', apiUrl: '', status: 'online' })).toMatchObject({
+		).toMatchObject({ isEdge: true, agentTransport: 'grpc', agentSecurityMode: 'mtls' });
+		expect(normalizeEnvironment({ id: '0', apiUrl: '', status: 'online' })).toMatchObject({
 			isEdge: false
 		});
 	});
@@ -314,9 +346,20 @@ describe('v3 change and bootstrap models', () => {
 			}
 		});
 		expect(event.changes).toEqual([
-			{ environmentID: 'e1', epoch: 'x', kinds: { container: 4, image: 2 } }
+			{ environmentId: 'e1', epoch: 'x', kinds: { container: 4, image: 2 } }
 		]);
 		expect(EnvironmentChangesEvent.decode({ type: 'heartbeat' }).changes).toEqual([]);
+	});
+
+	it('keeps memory usage while CPU usage is not measured yet', () => {
+		const sample = ContainerResourceSample.decode({
+			sampleTime: '2026-01-01T00:00:00Z',
+			memoryUsageBytes: 512,
+			memoryLimitBytes: 1024
+		});
+		expect(sample.cpuPercent).toBeUndefined();
+		expect(sample.memoryUsageBytes).toBe(512);
+		expect(ContainerResourceSample.memoryPercent(sample)).toBe(50);
 	});
 
 	it('decodes the session bootstrap with agent environments', () => {
@@ -339,7 +382,7 @@ describe('v3 change and bootstrap models', () => {
 		});
 		expect(bootstrap.user.id).toBe('u1');
 		expect(bootstrap.permissionsManifest).toBeUndefined();
-		expect(bootstrap.environments.data[0]).toMatchObject({ isEdge: true, edgeTransport: 'grpc' });
+		expect(bootstrap.environments.data[0]).toMatchObject({ isEdge: true, agentTransport: 'grpc' });
 		expect(bootstrap.version.currentVersion).toBe('3.0.0');
 	});
 });

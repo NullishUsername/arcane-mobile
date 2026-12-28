@@ -1,22 +1,10 @@
+import type * as API from '@getarcaneapp/types';
 import { D, object } from '../base/decoding';
-import { PodmanUnitStatus, type PodmanAutoUpdateMode } from './PodmanStatus';
+import { PodmanUnitStatus } from './PodmanStatus';
 
-export interface PodmanAutoUpdateOptions {
-	dryRun?: boolean;
-	rollback?: boolean;
-	tlsVerify?: boolean;
-	authfile?: string;
-	filters?: Record<string, string[]>;
-}
+export type PodmanAutoUpdateOptions = API.PodmanAutoUpdateOptions;
 
-export interface PodmanAutoUpdateReport {
-	containerId: string;
-	containerName: string;
-	imageName: string;
-	policy: string;
-	systemdUnit: string;
-	updated: string;
-}
+export type PodmanAutoUpdateReport = API.PodmanAutoUpdateReport;
 
 export const PodmanAutoUpdateReport = {
 	decode(this: void, raw: unknown): PodmanAutoUpdateReport {
@@ -32,18 +20,13 @@ export const PodmanAutoUpdateReport = {
 	}
 } as const;
 
-export interface PodmanAutoUpdateResult {
-	mode: PodmanAutoUpdateMode;
-	reports: PodmanAutoUpdateReport[];
-	errors: string[];
-	unit?: PodmanUnitStatus;
-}
+export type PodmanAutoUpdateResult = API.PodmanAutoUpdateResult;
 
 export const PodmanAutoUpdateResult = {
 	decode(this: void, raw: unknown): PodmanAutoUpdateResult {
 		const o = object(raw, 'PodmanAutoUpdateResult');
 		return {
-			mode: D.optString(o, 'mode') || 'unavailable',
+			mode: (D.optString(o, 'mode') || 'unavailable') as PodmanAutoUpdateResult['mode'],
 			reports: D.optArray(o, 'reports', PodmanAutoUpdateReport.decode) ?? [],
 			errors: D.optArray(o, 'errors', D.str) ?? [],
 			unit: D.optNested(o, 'unit', PodmanUnitStatus.decode)

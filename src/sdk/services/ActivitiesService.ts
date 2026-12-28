@@ -61,10 +61,10 @@ export class ActivitiesService {
 
 	detail(args: {
 		envID?: EnvironmentID;
-		activityID: string;
+		activityId: string;
 		limit?: number;
 	}): Promise<ActivityDetail> {
-		return this.rest.get(this.rest.environmentPath(args.envID, `activities/${args.activityID}`), {
+		return this.rest.get(this.rest.environmentPath(args.envID, `activities/${args.activityId}`), {
 			query: [{ name: 'limit', value: String(args.limit ?? 500) }],
 			decode: ActivityDetail.decode
 		});
@@ -91,13 +91,13 @@ export class ActivitiesService {
 
 	cancel(args: {
 		envID?: EnvironmentID;
-		activityID: string;
+		activityId: string;
 		requestedBy?: string;
 	}): Promise<Activity> {
 		const query: QueryItem[] = [];
 		if (args.requestedBy) query.push({ name: 'requestedBy', value: args.requestedBy });
 		return this.rest.post(
-			this.rest.environmentPath(args.envID, `activities/${args.activityID}/cancel`),
+			this.rest.environmentPath(args.envID, `activities/${args.activityId}/cancel`),
 			{
 				query,
 				decode: Activity.decode

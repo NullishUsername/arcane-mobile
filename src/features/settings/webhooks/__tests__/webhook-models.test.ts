@@ -6,7 +6,6 @@ import {
 	canEditWebhookTargets,
 	supportsWebhookTargets,
 	toggleTarget,
-	webhookOwner,
 	webhookTargetIDs,
 	webhookTargetsBody,
 	webhookTargetSummary,
@@ -35,7 +34,7 @@ describe('webhook targets', () => {
 	it('detects target support from the list response', () => {
 		expect(supportsWebhookTargets([webhook()])).toBe(false);
 		expect(supportsWebhookTargets([])).toBe(false);
-		expect(supportsWebhookTargets([webhook({ resourceIds: null })])).toBe(true);
+		expect(supportsWebhookTargets([webhook({ resourceIds: [] })])).toBe(true);
 		expect(supportsWebhookTargets([webhook({ targetMode: 'selected' })])).toBe(true);
 	});
 
@@ -44,7 +43,7 @@ describe('webhook targets', () => {
 			'p1',
 			'p2'
 		]);
-		expect(webhookTargetIDs(webhook({ resourceIds: null }))).toEqual(['p1']);
+		expect(webhookTargetIDs(webhook({ resourceIds: [] }))).toEqual(['p1']);
 		expect(webhookTargetIDs(webhook({ targetType: 'updater', targetId: '' }))).toEqual([]);
 	});
 
@@ -89,12 +88,6 @@ describe('webhook targets', () => {
 			{ label: 'A', value: 'a' },
 			{ label: 'x', value: 'x' }
 		]);
-	});
-
-	it('describes the owner when returned', () => {
-		expect(webhookOwner(webhook())).toBeUndefined();
-		expect(webhookOwner(webhook({ userId: 'u1', username: 'kyle' }))).toBe('User: kyle');
-		expect(webhookOwner(webhook({ userId: 'u1', apiKeyId: 'k1' }))).toBe('API Key: k1');
 	});
 });
 

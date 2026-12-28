@@ -1,17 +1,9 @@
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, RequiredFields, WithFields } from '../base/compat';
 import { D, DecodingError } from '../base/decoding';
 import type { ISODateString } from '../base/date';
 
-export interface GlobalVariable {
-	id: string;
-	key: string;
-	value: string;
-	isSecret: boolean;
-	allEnvironments: boolean;
-	environmentIDs: string[];
-	injectIntoContainers?: boolean;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type GlobalVariable = MissingOnOlderServers<API.GlobalVariable, 'injectIntoContainers'>;
 
 export const GlobalVariable = {
 	make(
@@ -22,7 +14,7 @@ export const GlobalVariable = {
 			value: string;
 			isSecret?: boolean;
 			allEnvironments?: boolean;
-			environmentIDs?: string[];
+			environmentIds?: string[];
 			createdAt: ISODateString;
 			updatedAt?: ISODateString;
 		}
@@ -33,7 +25,7 @@ export const GlobalVariable = {
 			value: args.value,
 			isSecret: args.isSecret ?? false,
 			allEnvironments: args.allEnvironments ?? false,
-			environmentIDs: args.environmentIDs ?? [],
+			environmentIds: args.environmentIds ?? [],
 			createdAt: args.createdAt,
 			updatedAt: args.updatedAt
 		};
@@ -47,7 +39,7 @@ export const GlobalVariable = {
 			value: D.optString(o, 'value') ?? '',
 			isSecret: D.optBoolean(o, 'isSecret') ?? false,
 			allEnvironments: D.optBoolean(o, 'allEnvironments') ?? false,
-			environmentIDs: D.optArray(o, 'environmentIds', D.str) ?? [],
+			environmentIds: D.optArray(o, 'environmentIds', D.str) ?? [],
 			injectIntoContainers: D.optBoolean(o, 'injectIntoContainers'),
 			createdAt: D.string(o, 'createdAt'),
 			updatedAt: D.optString(o, 'updatedAt')
@@ -64,19 +56,15 @@ export const GlobalVariable = {
 			injectIntoContainers: value.injectIntoContainers,
 			createdAt: value.createdAt,
 			updatedAt: value.updatedAt,
-			environmentIds: value.environmentIDs
+			environmentIds: value.environmentIds
 		};
 	}
 } as const;
 
-export interface CreateGlobalVariableRequest {
-	key: string;
-	value: string;
-	isSecret: boolean;
-	allEnvironments: boolean;
-	environmentIDs: string[];
-	injectIntoContainers?: boolean;
-}
+export type CreateGlobalVariableRequest = RequiredFields<
+	API.GlobalVariableBody,
+	'key' | 'value' | 'isSecret' | 'allEnvironments' | 'environmentIds'
+>;
 
 export const CreateGlobalVariableRequest = {
 	make(args: {
@@ -84,14 +72,14 @@ export const CreateGlobalVariableRequest = {
 		value: string;
 		isSecret?: boolean;
 		allEnvironments?: boolean;
-		environmentIDs?: string[];
+		environmentIds?: string[];
 	}): CreateGlobalVariableRequest {
 		return {
 			key: args.key,
 			value: args.value,
 			isSecret: args.isSecret ?? false,
 			allEnvironments: args.allEnvironments ?? false,
-			environmentIDs: args.environmentIDs ?? []
+			environmentIds: args.environmentIds ?? []
 		};
 	},
 
@@ -102,7 +90,7 @@ export const CreateGlobalVariableRequest = {
 			value: D.string(o, 'value'),
 			isSecret: D.boolean(o, 'isSecret'),
 			allEnvironments: D.boolean(o, 'allEnvironments'),
-			environmentIDs: D.array(o, 'environmentIds', D.str),
+			environmentIds: D.array(o, 'environmentIds', D.str),
 			injectIntoContainers: D.optBoolean(o, 'injectIntoContainers')
 		};
 	},
@@ -113,20 +101,13 @@ export const CreateGlobalVariableRequest = {
 			value: value.value,
 			isSecret: value.isSecret,
 			allEnvironments: value.allEnvironments,
-			environmentIds: value.environmentIDs,
+			environmentIds: value.environmentIds,
 			injectIntoContainers: value.injectIntoContainers
 		};
 	}
 } as const;
 
-export interface UpdateGlobalVariableRequest {
-	key?: string;
-	value?: string;
-	isSecret?: boolean;
-	allEnvironments?: boolean;
-	environmentIDs?: string[];
-	injectIntoContainers?: boolean;
-}
+export type UpdateGlobalVariableRequest = API.GlobalVariableBody;
 
 export const UpdateGlobalVariableRequest = {
 	decode(raw: unknown): UpdateGlobalVariableRequest {
@@ -136,7 +117,7 @@ export const UpdateGlobalVariableRequest = {
 			value: D.optString(o, 'value'),
 			isSecret: D.optBoolean(o, 'isSecret'),
 			allEnvironments: D.optBoolean(o, 'allEnvironments'),
-			environmentIDs: D.optArray(o, 'environmentIds', D.str),
+			environmentIds: D.optArray(o, 'environmentIds', D.str),
 			injectIntoContainers: D.optBoolean(o, 'injectIntoContainers')
 		};
 	},
@@ -147,7 +128,7 @@ export const UpdateGlobalVariableRequest = {
 			value: value.value,
 			isSecret: value.isSecret,
 			allEnvironments: value.allEnvironments,
-			environmentIds: value.environmentIDs,
+			environmentIds: value.environmentIds,
 			injectIntoContainers: value.injectIntoContainers
 		};
 	}
@@ -180,25 +161,20 @@ export const VariableSyncState = {
 	}
 } as const;
 
-export interface EnvironmentSyncStatus {
-	environmentID: string;
-	environmentName?: string;
-	status: VariableSyncState;
-	error?: string;
-	lastSyncedAt?: ISODateString;
-}
+export type EnvironmentSyncStatus = API.EnvironmentSyncStatus;
 
 export const EnvironmentSyncStatus = {
 	id(this: void, value: EnvironmentSyncStatus): string {
-		return value.environmentID;
+		return value.environmentId;
 	},
 
 	decode(this: void, raw: unknown): EnvironmentSyncStatus {
 		const o = D.object(raw, 'EnvironmentSyncStatus');
 		return {
-			environmentID: D.string(o, 'environmentId'),
+			environmentId: D.string(o, 'environmentId'),
 			environmentName: D.optString(o, 'environmentName'),
-			status: D.optNested(o, 'status', VariableSyncState.decode) ?? VariableSyncState.unknown(''),
+			status: (D.optNested(o, 'status', VariableSyncState.decode) ??
+				VariableSyncState.unknown('')) as EnvironmentSyncStatus['status'],
 			error: D.optString(o, 'error'),
 			lastSyncedAt: D.optString(o, 'lastSyncedAt')
 		};
@@ -206,7 +182,7 @@ export const EnvironmentSyncStatus = {
 
 	encode(this: void, value: EnvironmentSyncStatus): Record<string, unknown> {
 		return {
-			environmentId: value.environmentID,
+			environmentId: value.environmentId,
 			environmentName: value.environmentName,
 			status: value.status,
 			error: value.error,
@@ -215,10 +191,10 @@ export const EnvironmentSyncStatus = {
 	}
 } as const;
 
-export interface GlobalVariableMutationResponse {
-	variable?: GlobalVariable;
-	syncResults: EnvironmentSyncStatus[];
-}
+export type GlobalVariableMutationResponse = WithFields<
+	API.GlobalVariableMutationResponse,
+	{ variable?: GlobalVariable; syncResults: EnvironmentSyncStatus[] }
+>;
 
 export const GlobalVariableMutationResponse = {
 	make(

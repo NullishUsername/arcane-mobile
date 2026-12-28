@@ -13,6 +13,7 @@ import {
 import type { CachedClient } from '@/core/networking/cached-client';
 import { environmentSources, type EnvironmentSource } from '@/core/networking/environment-sources';
 import { cachedClient } from '@/core/networking/use-cached-client';
+import { ImageUpdateResponse } from '@/sdk/models/imageUpdate/ImageUpdate';
 import type { ArcaneClient } from '@/sdk/client/ArcaneClient';
 import type { EnvironmentID } from '@/sdk/client/environment';
 import type { ContainerSummary } from '@/sdk/models/container/ContainerSummary';
@@ -309,11 +310,7 @@ export function useImageUpdates({
 		const info = resolvedInfo(image, ref, bucket);
 		return {
 			kind: 'image',
-			item: OutdatedImage.make(
-				image,
-				ref,
-				info ?? { hasUpdate: false, updateType: '', currentVersion: '', responseTimeMs: 0 }
-			),
+			item: OutdatedImage.make(image, ref, info ?? ImageUpdateResponse.make()),
 			hasUpdate: info?.hasUpdate === true,
 			bucket
 		};

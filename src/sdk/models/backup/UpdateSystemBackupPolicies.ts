@@ -1,5 +1,3 @@
-import type { UpdateSystemBackupPolicy } from './BackupAliases';
+import type * as API from '@getarcaneapp/types';
 
-export interface UpdateSystemBackupPolicies {
-	policies: UpdateSystemBackupPolicy[];
-}
+export type UpdateSystemBackupPolicies = API.UpdateSystemBackupPolicies;

@@ -44,7 +44,7 @@ export type ActivityHistoryClearResult = {
 	clearedEnvironmentIDs: ReadonlySet<string>;
 };
 
-type StreamWarning = 'loadPartial' | 'missed' | 'environmentFailure' | 'persistentFailure';
+type StreamWarning = 'loadPartial' | 'environmentFailure' | 'persistentFailure';
 
 type ActivityEnvironment = { id: EnvironmentID; name: string };
 
@@ -125,8 +125,8 @@ function sameStrings(a: readonly string[], b: readonly string[]): boolean {
 
 function normalize(activity: Activity, environment: ActivityEnvironment): Activity {
 	let normalized = activity;
-	if ((activity.sourceEnvironmentID?.trim() ?? '') === '')
-		normalized = { ...normalized, sourceEnvironmentID: environment.id };
+	if ((activity.sourceEnvironmentId?.trim() ?? '') === '')
+		normalized = { ...normalized, sourceEnvironmentId: environment.id };
 	if ((activity.sourceEnvironmentName?.trim() ?? '') === '')
 		normalized = { ...normalized, sourceEnvironmentName: environment.name };
 	return normalized;
@@ -136,17 +136,17 @@ function calculateGroupedItems(filteredActivities: readonly Activity[]): Activit
 	const unbatched: Activity[] = [];
 	const batches = new Map<string, Activity[]>();
 	for (const activity of filteredActivities) {
-		const batchID = activity.batchID?.trim() ?? '';
-		if (batchID === '') {
+		const batchId = activity.batchId?.trim() ?? '';
+		if (batchId === '') {
 			unbatched.push(activity);
 		} else {
-			const members = batches.get(batchID);
+			const members = batches.get(batchId);
 			if (members) members.push(activity);
-			else batches.set(batchID, [activity]);
+			else batches.set(batchId, [activity]);
 		}
 	}
 	const items: ActivityCenterItem[] = unbatched.map((activity) => ({ kind: 'activity', activity }));
-	for (const [batchID, members] of batches) {
+	for (const [batchId, members] of batches) {
 		const sortedMembers = [...members].sort(
 			(a, b) => ActivityDisplay.sortTime(b) - ActivityDisplay.sortTime(a)
 		);
@@ -154,7 +154,7 @@ function calculateGroupedItems(filteredActivities: readonly Activity[]): Activit
 		if (sortedMembers.length === 1 && only) {
 			items.push({ kind: 'activity', activity: only });
 		} else {
-			items.push({ kind: 'batch', batch: { id: batchID, activities: sortedMembers } });
+			items.push({ kind: 'batch', batch: { id: batchId, activities: sortedMembers } });
 		}
 	}
 	return items.sort((a, b) => ActivityCenterItem.sortTime(b) - ActivityCenterItem.sortTime(a));
@@ -276,7 +276,7 @@ export function createActivityCenterStore(): ActivityCenterStore {
 			for (const { message, environmentID } of pending) {
 				for (const [key, detail] of Object.entries(details)) {
 					if (
-						detail.activity.id !== message.activityID ||
+						detail.activity.id !== message.activityId ||
 						(environmentID !== undefined &&
 							environmentID !== ActivityDisplay.sourceEnvironmentKey(detail.activity))
 					) {
@@ -356,9 +356,6 @@ export function createActivityCenterStore(): ActivityCenterStore {
 				case 'loadPartial':
 					set({ streamErrorMessage: 'Some agents could not load. Pull to refresh.' });
 					break;
-				case 'missed':
-					set({ streamErrorMessage: 'Some activity updates were missed. Pull to refresh.' });
-					break;
 				case 'environmentFailure':
 					set({ streamErrorMessage: 'Some agents could not provide live activity updates.' });
 					break;
@@ -399,7 +396,7 @@ export function createActivityCenterStore(): ActivityCenterStore {
 		const applyMessage = (message: ActivityMessage, environmentID: string | undefined) => {
 			for (const [key, bucket] of activityBuckets) {
 				if (environmentID !== undefined && environmentID !== key) continue;
-				const index = bucket.findIndex((activity) => activity.id === message.activityID);
+				const index = bucket.findIndex((activity) => activity.id === message.activityId);
 				const found = bucket[index];
 				if (index < 0 || !found) continue;
 				const next = [...bucket];
@@ -414,7 +411,7 @@ export function createActivityCenterStore(): ActivityCenterStore {
 		const apply = (event: ActivityStreamEvent) => {
 			switch (event.type) {
 				case 'snapshot': {
-					const environmentID = event.environmentID;
+					const environmentID = event.environmentId;
 					if (environmentID === undefined) return;
 					replaceSnapshot(event.activities, environmentFor(environmentID));
 					markEnvironmentStreamConnected(environmentID);
@@ -424,18 +421,15 @@ export function createActivityCenterStore(): ActivityCenterStore {
 					const activity = event.activity;
 					if (!activity) return;
 					const environmentID =
-						event.environmentID ?? ActivityDisplay.sourceEnvironmentKey(activity);
+						event.environmentId ?? ActivityDisplay.sourceEnvironmentKey(activity);
 					upsert(normalize(activity, environmentFor(environmentID)), true);
 					return;
 				}
 				case 'message':
-					if (event.message) applyMessage(event.message, event.environmentID);
-					return;
-				case 'missed':
-					setStreamWarning('missed');
+					if (event.message) applyMessage(event.message, event.environmentId);
 					return;
 				case 'error': {
-					const environmentID = event.environmentID;
+					const environmentID = event.environmentId;
 					if (environmentID === undefined) return;
 					failedStreamEnvironmentIDs.add(environmentID);
 					setStreamWarning('environmentFailure');
@@ -689,10 +683,10 @@ export function createActivityCenterStore(): ActivityCenterStore {
 									const environment =
 										source.environments.length === 1 && source.environments[0]
 											? source.environments[0]
-											: environmentFor(activity.environmentID);
+											: environmentFor(activity.environmentId);
 									const normalized = normalize(activity, environment);
 									const id =
-										source.environments.length === 1 ? environment.id : activity.environmentID;
+										source.environments.length === 1 ? environment.id : activity.environmentId;
 									grouped.set(id, [...(grouped.get(id) ?? []), normalized]);
 								}
 								for (const [id, items] of grouped) {
@@ -767,7 +761,7 @@ export function createActivityCenterStore(): ActivityCenterStore {
 				const environmentID = ActivityDisplay.sourceEnvironmentKey(activity);
 				const response = await activeClient.activities.detail({
 					envID: environmentID,
-					activityID: activity.id,
+					activityId: activity.id,
 					limit: 500
 				});
 				if (identity !== clientTransportIdentity) return;
@@ -842,7 +836,7 @@ export function createActivityCenterStore(): ActivityCenterStore {
 				try {
 					const updated = await activeClient.activities.cancel({
 						envID,
-						activityID: activity.id,
+						activityId: activity.id,
 						requestedBy
 					});
 					if (identity !== clientTransportIdentity) return false;

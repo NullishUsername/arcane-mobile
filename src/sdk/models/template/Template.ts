@@ -1,6 +1,6 @@
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields } from '../base/compat';
 import { D } from '../base/decoding';
-import type { EnvVariable } from '../env/Env';
-import type { TemplateMetadata } from '../meta/Metadata';
 
 export type TemplateSourceFilter = 'all' | 'local' | 'remote';
 
@@ -21,30 +21,9 @@ export const TemplateSourceFilter = {
 	}
 } as const;
 
-export interface Template {
-	id: string;
-	name: string;
-	description: string;
-	content: string;
-	envContent?: string;
-	isCustom: boolean;
-	isRemote: boolean;
-	registryId?: string;
-	registry?: TemplateRegistry;
-	metadata?: TemplateMetadata;
-}
+export type Template = API.Template;
 
-export interface RemoteTemplate {
-	id: string;
-	name: string;
-	description: string;
-	version: string;
-	author: string;
-	composeUrl: string;
-	envUrl: string;
-	documentationUrl: string;
-	tags: string[];
-}
+export type RemoteTemplate = API.RemoteTemplate;
 
 export const RemoteTemplate = {
 	decode(this: void, raw: unknown): RemoteTemplate {
@@ -55,46 +34,22 @@ export const RemoteTemplate = {
 			description: D.string(o, 'description'),
 			version: D.string(o, 'version'),
 			author: D.string(o, 'author'),
-			composeUrl: D.string(o, 'compose_url'),
-			envUrl: D.string(o, 'env_url'),
-			documentationUrl: D.string(o, 'documentation_url'),
+			compose_url: D.string(o, 'compose_url'),
+			env_url: D.string(o, 'env_url'),
+			documentation_url: D.string(o, 'documentation_url'),
+			icon_url: D.optString(o, 'icon_url'),
 			tags: D.array(o, 'tags', D.str)
 		};
 	},
 
 	encode(this: void, value: RemoteTemplate): Record<string, unknown> {
-		return {
-			id: value.id,
-			name: value.name,
-			description: value.description,
-			version: value.version,
-			author: value.author,
-			compose_url: value.composeUrl,
-			env_url: value.envUrl,
-			documentation_url: value.documentationUrl,
-			tags: value.tags
-		};
+		return { ...value };
 	}
 } as const;
 
-export interface TemplateRegistry {
-	id: string;
-	name: string;
-	description: string;
-	url: string;
-	enabled: boolean;
-	lastFetchError?: string;
-}
+export type TemplateRegistry = API.TemplateRegistry;
 
-export interface RemoteTemplateRegistry {
-	schema?: string;
-	name: string;
-	description: string;
-	url: string;
-	version: string;
-	author: string;
-	templates: RemoteTemplate[];
-}
+export type RemoteTemplateRegistry = API.TemplateRemoteRegistry & { schema?: string };
 
 export const RemoteTemplateRegistry = {
 	decode(this: void, raw: unknown): RemoteTemplateRegistry {
@@ -123,20 +78,12 @@ export const RemoteTemplateRegistry = {
 	}
 } as const;
 
-export interface TemplateContent {
-	template: Template;
-	content: string;
-	envContent: string;
-	services: string[];
-	envVariables: EnvVariable[];
-}
+export type TemplateContent = API.TemplateContent;
 
-export interface CreateTemplate {
-	name: string;
-	description: string;
-	content: string;
-	envContent: string;
-}
+export type CreateTemplate = RequiredFields<
+	API.TemplateBody,
+	'name' | 'description' | 'content' | 'envContent'
+>;
 
 export const CreateTemplate = {
 	make(args: {
@@ -154,12 +101,10 @@ export const CreateTemplate = {
 	}
 } as const;
 
-export interface UpdateTemplate {
-	name: string;
-	description: string;
-	content: string;
-	envContent: string;
-}
+export type UpdateTemplate = RequiredFields<
+	API.TemplateBody,
+	'name' | 'description' | 'content' | 'envContent'
+>;
 
 export const UpdateTemplate = {
 	make(args: {
@@ -177,17 +122,9 @@ export const UpdateTemplate = {
 	}
 } as const;
 
-export interface DefaultTemplates {
-	composeTemplate: string;
-	swarmStackTemplate: string;
-	swarmStackEnvTemplate: string;
-	envTemplate: string;
-}
+export type DefaultTemplates = API.DefaultTemplatesResponse;
 
-export interface SaveDefaultTemplates {
-	composeContent: string;
-	envContent: string;
-}
+export type SaveDefaultTemplates = API.SaveDefaultTemplatesRequest;
 
 export const SaveDefaultTemplates = {
 	make(args: { composeContent: string; envContent?: string }): SaveDefaultTemplates {
@@ -195,12 +132,10 @@ export const SaveDefaultTemplates = {
 	}
 } as const;
 
-export interface CreateTemplateRegistry {
-	name: string;
-	url: string;
-	description: string;
-	enabled: boolean;
-}
+export type CreateTemplateRegistry = RequiredFields<
+	API.TemplateRegistryBody,
+	'name' | 'url' | 'description' | 'enabled'
+>;
 
 export const CreateTemplateRegistry = {
 	make(args: {
@@ -218,12 +153,10 @@ export const CreateTemplateRegistry = {
 	}
 } as const;
 
-export interface UpdateTemplateRegistry {
-	name: string;
-	url: string;
-	description: string;
-	enabled: boolean;
-}
+export type UpdateTemplateRegistry = RequiredFields<
+	API.TemplateRegistryBody,
+	'name' | 'url' | 'description' | 'enabled'
+>;
 
 export const UpdateTemplateRegistry = {
 	make(args: {

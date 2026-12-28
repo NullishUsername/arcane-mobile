@@ -1,45 +1,25 @@
+import type * as API from '@getarcaneapp/types';
+import type { MissingOnOlderServers, WithFields } from '../base/compat';
 import type { ISODateString } from '../base/date';
 
-export interface EdgeMTLSCertificate {
-	commonName?: string;
-	expiresAt?: ISODateString;
-	daysRemaining?: number;
-	expired: boolean;
-	expiringSoon: boolean;
-}
+export type AgentMTLSCertificate = API.AgentMTLSCertificate;
 
-export const EdgeMTLSCertificate = {
-	make(args: Partial<EdgeMTLSCertificate> = {}): EdgeMTLSCertificate {
+export const AgentMTLSCertificate = {
+	make(args: Partial<AgentMTLSCertificate> = {}): AgentMTLSCertificate {
 		return { ...args, expired: args.expired ?? false, expiringSoon: args.expiringSoon ?? false };
 	}
 } as const;
 
-export interface AgentTunnelStats {
-	dedicatedListenerPort?: string;
-}
+export type AgentTunnelStats = API.AgentTunnelStats;
 
-export interface Environment {
-	id: string;
-	name?: string;
-	apiUrl: string;
-	status: string;
-	enabled: boolean;
+export type Environment = WithFields<
+	API.Environment,
+	{ name?: string; status: API.Environment['status'] | 'standby' }
+> & {
 	isEdge: boolean;
-	lastSeen?: ISODateString;
-	edgeTransport?: string;
-	lastEdgeTransport?: string;
-	edgeSecurityMode?: string;
-	edgeSessionId?: string;
-	edgeAgentInstance?: string;
-	edgeCapabilities?: string[];
-	connected?: boolean;
-	connectedAt?: ISODateString;
-	lastHeartbeat?: ISODateString;
 	lastPollAt?: ISODateString;
-	edgeMTLSCertificate?: EdgeMTLSCertificate;
-	agentTunnelStats?: AgentTunnelStats;
 	apiKey?: string;
-}
+};
 
 export const Environment = {
 	make(
@@ -68,10 +48,7 @@ export interface UpdateEnvironment {
 	regenerateApiKey?: boolean;
 }
 
-export interface EnvironmentTestResult {
-	status: string;
-	message?: string;
-}
+export type EnvironmentTestResult = API.EnvironmentTest;
 
 export interface TestConnectionRequest {
 	apiUrl?: string;
@@ -85,21 +62,4 @@ export interface AgentPairResponse {
 	token: string;
 }
 
-export interface EnvironmentVersion {
-	currentVersion: string;
-	currentTag?: string;
-	currentDigest?: string;
-	revision: string;
-	shortRevision: string;
-	goVersion: string;
-	enabledFeatures?: string[];
-	buildTime?: string;
-	displayVersion: string;
-	isSemverVersion: boolean;
-	newestVersion?: string;
-	newestDigest?: string;
-	updateAvailable: boolean;
-	releaseUrl?: string;
-	releaseNotes?: string;
-	releasedAt?: string;
-}
+export type EnvironmentVersion = MissingOnOlderServers<API.VersionInfo, 'isStableVersion'>;

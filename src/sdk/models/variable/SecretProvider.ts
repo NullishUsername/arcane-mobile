@@ -1,90 +1,37 @@
+import type * as API from '@getarcaneapp/types';
+import type { RequiredFields, WithFields } from '../base/compat';
 import { D, type RawObject } from '../base/decoding';
-import type { ISODateString } from '../base/date';
 import { EnvironmentSyncStatus } from './Variable';
 
-export interface SecretProviderFieldOption {
-	value: string;
-	label: string;
-}
+export type SecretProviderFieldOption = API.ProviderFieldOption;
 
-export interface SecretProviderField {
-	key: string;
-	label: string;
-	description?: string;
-	placeholder?: string;
-	defaultValue?: string;
-	options: SecretProviderFieldOption[];
-	when?: Record<string, string>;
-	required: boolean;
-	multiline: boolean;
-}
+export type SecretProviderField = RequiredFields<
+	API.ProviderField,
+	'multiline' | 'options' | 'required'
+>;
 
-export type SecretProviderKind = 'http' | 'container' | (string & {});
+export type SecretProviderKind = API.Provider['kind'];
 
-export interface SecretProviderDefinition {
-	id: string;
-	name: string;
-	description?: string;
-	kind: SecretProviderKind;
-	pathRequired: boolean;
-	inputs: SecretProviderField[];
-	credentials: SecretProviderField[];
-}
+export type SecretProviderDefinition = WithFields<
+	RequiredFields<API.ProviderDefinition, 'pathRequired'>,
+	{ inputs: SecretProviderField[]; credentials: SecretProviderField[] }
+>;
 
-export interface SecretProviderPreset {
-	source: string;
-	definition: SecretProviderDefinition;
-}
+export type SecretProviderPreset = WithFields<
+	API.ProviderPreset,
+	{ definition: SecretProviderDefinition }
+>;
 
-export interface SecretProvider {
-	id: string;
-	name: string;
-	kind: SecretProviderKind;
-	presetID?: string;
-	definition: SecretProviderDefinition;
-	inputs: Record<string, string>;
-	credentialKeys: string[];
-	path?: string;
-	keyPrefix?: string;
-	environmentIDs: string[];
-	allEnvironments: boolean;
-	injectIntoContainers: boolean;
-	enabled: boolean;
-	lastError?: string;
-	lastKeys: string[];
-	lastKeyCount: number;
-	lastSkippedKeyCount: number;
-	lastFetchedAt?: ISODateString;
-	createdAt: ISODateString;
-	updatedAt?: ISODateString;
-}
+export type SecretProvider = WithFields<API.Provider, { definition: SecretProviderDefinition }>;
 
-export interface SecretProviderInput {
-	name?: string;
-	presetID?: string;
-	definition?: string;
-	inputs?: Record<string, string>;
-	credentials?: Record<string, string>;
-	path?: string;
-	keyPrefix?: string;
-	environmentIDs?: string[];
-	allEnvironments?: boolean;
-	injectIntoContainers?: boolean;
-	enabled?: boolean;
-}
+export type SecretProviderInput = API.ProviderInput;
 
-export interface SecretProviderTestResult {
-	success: boolean;
-	keys: string[];
-	keyCount: number;
-	skippedKeyCount: number;
-	error?: string;
-}
+export type SecretProviderTestResult = API.ProviderTestResult;
 
-export interface SecretProviderMutationResponse {
-	provider?: SecretProvider;
-	syncResults: EnvironmentSyncStatus[];
-}
+export type SecretProviderMutationResponse = WithFields<
+	API.ProviderMutationResponse,
+	{ provider?: SecretProvider; syncResults: EnvironmentSyncStatus[] }
+>;
 
 function stringRecord(o: RawObject, key: string): Record<string, string> | undefined {
 	const raw = o[key];
@@ -106,7 +53,7 @@ export const SecretProviderField = {
 			label: D.optString(o, 'label') ?? D.string(o, 'key'),
 			description: D.optString(o, 'description') || undefined,
 			placeholder: D.optString(o, 'placeholder') || undefined,
-			defaultValue: D.optString(o, 'default') || undefined,
+			default: D.optString(o, 'default') || undefined,
 			options:
 				D.optArray(o, 'options', (item) => {
 					const option = D.object(item, 'SecretProviderFieldOption');
@@ -127,8 +74,13 @@ export const SecretProviderDefinition = {
 			id: D.optString(o, 'id') ?? '',
 			name: D.optString(o, 'name') ?? '',
 			description: D.optString(o, 'description') || undefined,
-			kind: D.optString(o, 'kind') ?? 'http',
+			kind: (D.optString(o, 'kind') ?? 'http') as SecretProviderDefinition['kind'],
 			pathRequired: D.optBoolean(o, 'pathRequired') ?? false,
+			version: D.optNumber(o, 'version') ?? 0,
+			image: D.optString(o, 'image') || undefined,
+			icon: D.optString(o, 'icon') || undefined,
+			iconLight: D.optString(o, 'iconLight') || undefined,
+			iconDark: D.optString(o, 'iconDark') || undefined,
 			inputs: D.optArray(o, 'inputs', SecretProviderField.decode) ?? [],
 			credentials: D.optArray(o, 'credentials', SecretProviderField.decode) ?? []
 		};
@@ -147,7 +99,7 @@ export const SecretProviderPreset = {
 
 export const SecretProvider = {
 	displayPreset(this: void, provider: SecretProvider): string {
-		return provider.definition.name || provider.presetID || 'Custom definition';
+		return provider.definition.name || provider.presetId || 'Custom definition';
 	},
 
 	decode(this: void, raw: unknown): SecretProvider {
@@ -158,14 +110,14 @@ export const SecretProvider = {
 		return {
 			id: D.string(o, 'id'),
 			name: D.optString(o, 'name') ?? '',
-			kind: D.optString(o, 'kind') ?? definition.kind,
-			presetID: D.optString(o, 'presetId') || undefined,
+			kind: (D.optString(o, 'kind') ?? definition.kind) as SecretProvider['kind'],
+			presetId: D.optString(o, 'presetId') || undefined,
 			definition,
 			inputs: stringRecord(o, 'inputs') ?? {},
 			credentialKeys: D.optArray(o, 'credentialKeys', D.str) ?? [],
 			path: D.optString(o, 'path') || undefined,
 			keyPrefix: D.optString(o, 'keyPrefix') || undefined,
-			environmentIDs: D.optArray(o, 'environmentIds', D.str) ?? [],
+			environmentIds: D.optArray(o, 'environmentIds', D.str) ?? [],
 			allEnvironments: D.optBoolean(o, 'allEnvironments') ?? false,
 			injectIntoContainers: D.optBoolean(o, 'injectIntoContainers') ?? false,
 			enabled: D.optBoolean(o, 'enabled') ?? true,
@@ -184,13 +136,13 @@ export const SecretProviderInput = {
 	encode(this: void, value: SecretProviderInput): Record<string, unknown> {
 		return {
 			name: value.name,
-			presetId: value.presetID,
+			presetId: value.presetId,
 			definition: value.definition,
 			inputs: value.inputs,
 			credentials: value.credentials,
 			path: value.path,
 			keyPrefix: value.keyPrefix,
-			environmentIds: value.environmentIDs,
+			environmentIds: value.environmentIds,
 			allEnvironments: value.allEnvironments,
 			injectIntoContainers: value.injectIntoContainers,
 			enabled: value.enabled

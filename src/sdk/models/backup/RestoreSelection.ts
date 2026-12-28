@@ -1,5 +1,3 @@
-export interface RestoreSelection {
-	paths?: string[];
-	selectAll?: boolean;
-	search?: string;
-}
+import type * as API from '@getarcaneapp/types';
+
+export type RestoreSelection = API.BackupRestoreSelection;

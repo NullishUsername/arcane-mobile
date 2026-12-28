@@ -1,6 +1,3 @@
-import type { SystemVolumeBackupCustomRun } from './SystemVolumeBackupCustomRun';
+import type * as API from '@getarcaneapp/types';
 
-export interface RunSystemVolumeBackupsRequest {
-	policyId?: string;
-	custom?: SystemVolumeBackupCustomRun;
-}
+export type RunSystemVolumeBackupsRequest = API.RunSystemVolumeBackupsRequest;

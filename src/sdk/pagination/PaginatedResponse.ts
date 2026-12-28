@@ -1,14 +1,13 @@
+import type * as API from '@getarcaneapp/types';
+import type { WithFields } from '../models/base/compat';
 import type { PaginationResponse } from '../models/base/pagination';
 
-export interface EnvironmentFailure {
-	environment: { id: string; name?: string };
-	message?: string;
-}
+export type EnvironmentFailure = WithFields<
+	API.EnvironmentFailure,
+	{ environment: EnvironmentRef; message?: string }
+>;
 
-export interface EnvironmentRef {
-	id: string;
-	name?: string;
-}
+export type EnvironmentRef = WithFields<API.EnvironmentRef, { name?: string }>;
 
 const itemEnvironments = new WeakMap<object, EnvironmentRef>();
 
