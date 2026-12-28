@@ -140,7 +140,6 @@ function AttentionSummaryPopover({
 			alignment="leading"
 			spacing={0}
 			modifiers={[
-				foregroundStyle(accent),
 				padding({ bottom: 6 }),
 				frame({ idealWidth: 320, maxWidth: 340, alignment: 'leading' })
 			]}
@@ -192,7 +191,7 @@ function AttentionSummaryPopover({
 						<Button
 							label="View all issues"
 							onPress={onOpenCenter}
-							modifiers={[padding({ horizontal: 16, vertical: 10 })]}
+							modifiers={[foregroundStyle(accent), padding({ horizontal: 16, vertical: 10 })]}
 						/>
 					) : null}
 				</VStack>

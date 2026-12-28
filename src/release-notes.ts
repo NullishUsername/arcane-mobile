@@ -33,7 +33,8 @@ export const releaseNotes: ReleaseNote[] = [
 			{ text: 'Memory usage missing for containers that just started.', appliesTo: 'v3' },
 			{ text: 'Downloads continuing after leaving the screen.', appliesTo: 'both' },
 			{ text: 'Failed downloads showing a raw HTTP status.', appliesTo: 'both' },
-			{ text: 'What’s New blocking the app after the session ended.', appliesTo: 'both' }
+			{ text: 'What’s New blocking the app after the session ended.', appliesTo: 'both' },
+			{ text: 'Needs Attention popover text all in the accent color on iOS.', appliesTo: 'both' }
 		]
 	},
 	{
