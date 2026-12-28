@@ -1,5 +1,6 @@
 export const AppSettingsRoutes = {
 	appearance: 'settings/app/appearance',
+	information: 'settings/app/information',
 	firebase: 'settings/app/firebase',
 	appIcon: 'settings/app/app-icon',
 	editTabs: 'settings/app/edit-tabs',

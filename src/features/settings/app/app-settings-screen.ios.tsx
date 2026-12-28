@@ -290,8 +290,20 @@ function LiveActivitiesSection({ model }: { model: AppSettingsModel }) {
 }
 
 function SupportSection() {
+	const navigation = useSettingsNavigation();
 	return (
 		<Section title="Support">
+			<Button onPress={() => navigation.push(AppSettingsRoutes.information)}>
+				<HStack>
+					<SettingsRow
+						title="App Information"
+						systemImage="info.circle.fill"
+						color={systemColors.gray}
+					/>
+					<Spacer />
+					<DisclosureChevron />
+				</HStack>
+			</Button>
 			{supportLinks.map((link) => (
 				<Link key={link.url} destination={link.url}>
 					<SettingsExternalRow

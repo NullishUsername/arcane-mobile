@@ -16,6 +16,12 @@ export type ReleaseNote = {
 export const releaseNotes: ReleaseNote[] = [
 	{
 		version: '0.16.1',
+		new: [
+			{
+				text: 'App Information page with app, server and framework versions.',
+				appliesTo: 'both'
+			}
+		],
 		fixed: [
 			{ text: 'List titles covering rows while scrolling on iOS.', appliesTo: 'both' },
 			{ text: 'Memory usage missing for containers that just started.', appliesTo: 'v3' }

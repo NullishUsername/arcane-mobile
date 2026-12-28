@@ -138,6 +138,12 @@ export function AppSettingsScreen() {
 				</M3Section>
 
 				<M3Section title="Support">
+					<MaterialListItem
+						headline="App Information"
+						icon="info.circle.fill"
+						iconColor={systemColors.gray}
+						onPress={() => navigation.push(AppSettingsRoutes.information)}
+					/>
 					{supportLinks.map((link) => (
 						<MaterialListItem
 							key={link.url}

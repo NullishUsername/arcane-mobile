@@ -8,12 +8,8 @@ public class ArcaneSwiftUIExtrasModule: Module {
     Name("ArcaneSwiftUIExtras")
 
     OnCreate {
-      ViewModifierRegistry.register("symbolRenderingMode") { params, appContext, _ in
-        try SymbolRenderingModeModifier(from: params, appContext: appContext)
-      }
-      ViewModifierRegistry.register("appAccentNavigationBar") { params, appContext, _ in
-        try AppAccentNavigationBarModifier(from: params, appContext: appContext)
-      }
+      ViewModifierRegistry.register("symbolRenderingMode", SymbolRenderingModeModifier.self)
+      ViewModifierRegistry.register("appAccentNavigationBar", AppAccentNavigationBarModifier.self)
     }
 
     OnDestroy {

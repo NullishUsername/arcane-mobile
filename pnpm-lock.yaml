@@ -199,6 +199,7 @@ overrides:
 
 patchedDependencies:
   '@bacons/apple-targets@5.0.0': 0211d0bdf092fd5c9fb28a927779fe618cd3e0e913ab8a2aa0d2ebc76f8da7c7
+  expo-quick-actions@6.0.2: a869faf3d09e969b4de178398f505b1edab25d09050f9be6de6f0bebf2a5c06c
   react-native-screens: c683aba362775a4b76a41690011080327228cf448954f9ac2502b8936051b9d2
 
 importers:
@@ -279,7 +280,7 @@ importers:
         version: 59.0.3(expo@59.0.7)(react-native@0.89.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.89.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)
       expo-quick-actions:
         specifier: 6.0.2
-        version: 6.0.2(expo@59.0.7)(supports-color@8.1.1)
+        version: 6.0.2(patch_hash=a869faf3d09e969b4de178398f505b1edab25d09050f9be6de6f0bebf2a5c06c)(expo@59.0.7)(supports-color@8.1.1)
       expo-router:
         specifier: ~59.0.7
         version: 59.0.7(48e6a99ce7297b6d0d78302382a79ee3)
@@ -6531,7 +6532,7 @@ snapshots:
     dependencies:
       expo: 59.0.7(ee198a0c89975b6c9d5494d5663fce7e)
 
-  expo-quick-actions@6.0.2(expo@59.0.7)(supports-color@8.1.1):
+  expo-quick-actions@6.0.2(patch_hash=a869faf3d09e969b4de178398f505b1edab25d09050f9be6de6f0bebf2a5c06c)(expo@59.0.7)(supports-color@8.1.1):
     dependencies:
       '@expo/image-utils': 0.8.17(supports-color@8.1.1)
       expo: 59.0.7(ee198a0c89975b6c9d5494d5663fce7e)
