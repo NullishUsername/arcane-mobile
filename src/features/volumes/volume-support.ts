@@ -4,7 +4,6 @@ import * as Sharing from 'expo-sharing';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ActionSheetIOS, Platform } from 'react-native';
 
-import type { ArcaneAuthorizedRequest } from '@/sdk/client/ArcaneTransport';
 import type { EnvironmentID } from '@/sdk/client/environment';
 import { CancellationError } from '@/sdk/errors/ArcaneError';
 import type { UpdateBackupPolicy } from '@/sdk/models/backup/UpdateBackupPolicy';
@@ -62,6 +61,16 @@ export function useUnmounted() {
 		};
 	}, []);
 	return unmounted;
+}
+
+export function useUnmountSignal() {
+	const controller = useRef<AbortController | undefined>(undefined);
+	useEffect(() => {
+		const current = new AbortController();
+		controller.current = current;
+		return () => current.abort();
+	}, []);
+	return useCallback(() => controller.current?.signal, []);
 }
 
 export type BackupPolicyDraft = {
@@ -199,16 +208,6 @@ export function removeItem(item: File | Directory | undefined) {
 	try {
 		if (item?.exists) item.delete();
 	} catch {}
-}
-
-export async function downloadTo(
-	request: ArcaneAuthorizedRequest,
-	destination: File
-): Promise<File> {
-	return File.downloadFileAsync(request.url, destination, {
-		headers: request.headers,
-		idempotent: true
-	});
 }
 
 export async function shareFile(file: File) {
