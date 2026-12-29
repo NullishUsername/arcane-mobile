@@ -46,7 +46,9 @@ export const releaseNotes: ReleaseNote[] = [
 			{ text: 'Agent Tunnel and Branding pages.', appliesTo: 'v3' },
 			{ text: 'OIDC Role Mappings and Federated Credentials pages.', appliesTo: 'both' },
 			{ text: 'LDAP settings page.', appliesTo: 'v3' },
-			{ text: 'Goroutines, GC Pauses and Actors in Diagnostics.', appliesTo: 'both' }
+			{ text: 'Goroutines, GC Pauses and Actors in Diagnostics.', appliesTo: 'both' },
+			{ text: 'Initializing or joining a swarm.', appliesTo: 'both' },
+			{ text: 'Podman Kube page and Generate Kube YAML.', appliesTo: 'v3' }
 		],
 		fixed: [
 			{ text: 'List titles covering rows while scrolling on iOS.', appliesTo: 'both' },
@@ -61,7 +63,8 @@ export const releaseNotes: ReleaseNote[] = [
 			{ text: 'Failed form submissions showing no visible error.', appliesTo: 'both' },
 			{ text: 'Editing a project container not linking to its project.', appliesTo: 'both' },
 			{ text: 'Number fields hard to type in and stuck behind the keypad.', appliesTo: 'both' },
-			{ text: 'Discord asking for a webhook ID and token instead of the URL.', appliesTo: 'both' }
+			{ text: 'Discord asking for a webhook ID and token instead of the URL.', appliesTo: 'both' },
+			{ text: 'Old join tokens still showing after leaving a swarm.', appliesTo: 'both' }
 		]
 	},
 	{

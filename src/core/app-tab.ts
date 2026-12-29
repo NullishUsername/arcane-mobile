@@ -326,7 +326,6 @@ export function accessSurfaceIDs(tab: AppTab): string[] {
 			return [
 				'route.podman',
 				'route.podman.quadlets',
-				'route.podman.kube',
 				'route.podman.secrets',
 				'route.podman.autoupdate'
 			];
