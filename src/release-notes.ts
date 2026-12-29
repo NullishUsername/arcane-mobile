@@ -24,6 +24,7 @@ export const releaseNotes: ReleaseNote[] = [
 		],
 		changed: [
 			{ text: 'Redesigned Diagnostics with live charts and detail pages.', appliesTo: 'both' },
+			{ text: 'Matching charts, rings and usage bars across the app.', appliesTo: 'both' },
 			{ text: 'Material 3 Expressive menus on Android.', appliesTo: 'both' },
 			{ text: 'Local network permission prompt on Android 17.', appliesTo: 'both' },
 			{ text: 'Progress messages use the loading bar from Arcane on the web.', appliesTo: 'both' }
@@ -31,6 +32,7 @@ export const releaseNotes: ReleaseNote[] = [
 		fixed: [
 			{ text: 'List titles covering rows while scrolling on iOS.', appliesTo: 'both' },
 			{ text: 'Goroutines not loading in Diagnostics.', appliesTo: 'both' },
+			{ text: 'Demo time left hard to read and off center on iOS.', appliesTo: 'both' },
 			{ text: 'Confirmation dialogs opening behind sheets on iOS.', appliesTo: 'both' },
 			{ text: 'Memory usage missing for containers that just started.', appliesTo: 'v3' },
 			{ text: 'Downloads continuing after leaving the screen.', appliesTo: 'both' },
