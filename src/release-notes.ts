@@ -30,7 +30,10 @@ export const releaseNotes: ReleaseNote[] = [
 			{ text: 'Matching charts, rings and usage bars across the app.', appliesTo: 'both' },
 			{ text: 'Material 3 Expressive menus on Android.', appliesTo: 'both' },
 			{ text: 'Local network permission prompt on Android 17.', appliesTo: 'both' },
-			{ text: 'Progress messages use the loading bar from Arcane on the web.', appliesTo: 'both' },
+			{
+				text: 'Progress messages fill with the loading animation from Arcane on the web.',
+				appliesTo: 'both'
+			},
 			{
 				text: 'Activity History settings moved to Server Settings as Activity Retention.',
 				appliesTo: 'both'
