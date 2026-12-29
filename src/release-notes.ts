@@ -35,7 +35,8 @@ export const releaseNotes: ReleaseNote[] = [
 				text: 'Activity History settings moved to Server Settings as Activity Retention.',
 				appliesTo: 'both'
 			},
-			{ text: 'Builds became Build Image, without its server settings.', appliesTo: 'both' }
+			{ text: 'Builds became Build Image, without its server settings.', appliesTo: 'both' },
+			{ text: 'Full-screen Compose and .env editors in Create Project.', appliesTo: 'both' }
 		],
 		removed: [
 			{ text: 'Timeouts page.', appliesTo: 'both' },
