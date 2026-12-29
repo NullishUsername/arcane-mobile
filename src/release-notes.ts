@@ -34,7 +34,12 @@ export const releaseNotes: ReleaseNote[] = [
 			{
 				text: 'Activity History settings moved to Server Settings as Activity Retention.',
 				appliesTo: 'both'
-			}
+			},
+			{ text: 'Builds became Build Image, without its server settings.', appliesTo: 'both' }
+		],
+		removed: [
+			{ text: 'Timeouts page.', appliesTo: 'both' },
+			{ text: 'Agent Tunnel and Branding pages.', appliesTo: 'v3' }
 		],
 		removed: [{ text: 'Goroutines, GC Pauses and Actors in Diagnostics.', appliesTo: 'both' }],
 		fixed: [
