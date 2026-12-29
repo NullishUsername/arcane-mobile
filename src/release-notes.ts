@@ -44,6 +44,8 @@ export const releaseNotes: ReleaseNote[] = [
 		removed: [
 			{ text: 'Timeouts page.', appliesTo: 'both' },
 			{ text: 'Agent Tunnel and Branding pages.', appliesTo: 'v3' },
+			{ text: 'OIDC Role Mappings and Federated Credentials pages.', appliesTo: 'both' },
+			{ text: 'LDAP settings page.', appliesTo: 'v3' },
 			{ text: 'Goroutines, GC Pauses and Actors in Diagnostics.', appliesTo: 'both' }
 		],
 		fixed: [
